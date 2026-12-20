@@ -38,6 +38,11 @@
       "id": "your-rights",
       "title": "Your choices and rights",
       "body": "You can use the entire free tool without giving any personal data. You can block or delete cookies in your browser at any time. To ask what we hold about you, or to have a message or payment record deleted, write to us via the [contact page](/contact/) and we will action it. Paid subscriptions are governed by the [terms of service](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

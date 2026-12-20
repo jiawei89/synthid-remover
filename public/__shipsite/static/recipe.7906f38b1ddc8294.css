@@ -1,0 +1,22 @@
+:root {
+  --background: #0F222B;
+  --surface: #17333D;
+  --surface-alt: #1E3F4B;
+  --text: #EAF2F4;
+  --text-muted: #A9C2C9;
+  --accent: #F2A33C;
+  --on-accent: #10222B;
+  --clean: #7ADFC8;
+  --line: #2C4B57;
+  --radius: 14px;
+  --radius-control: 9px;
+}
+html { background: var(--background); color: var(--text); font-family: "Hanken Grotesk", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Gabarito", "Hanken Grotesk", sans-serif; letter-spacing: -0.01em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ 
+.signal-slot { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; background: var(--surface-alt); border-radius: var(--radius-control); }
+.signal-slot[data-state="found"] { box-shadow: inset 3px 0 0 var(--accent); }
+.signal-slot[data-state="clean"] { box-shadow: inset 3px 0 0 var(--clean); }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

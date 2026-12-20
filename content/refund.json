@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy – Synthid Remover",
-  "description": "Full refund within 3 days of any charge on Synthid Remover. Cancel anytime to stop future charges. Here is how to request one.",
+  "description": "Full refund within 7 days of any charge on Synthid Remover. Cancel anytime to stop future charges. Here is how to request one.",
   "h1": "Refund policy",
   "heroText": "",
   "ctas": [],
@@ -8,16 +8,16 @@
     {
       "id": "the-promise",
       "title": "The promise",
-      "body": "If a plan is not for you, tell us within 3 days of the charge and we refund it in full, no questions asked. This covers the first $1 month for new customers, every Pro and Studio renewal, and the Batch Pass. Requests go through the message form on our [contact page](/contact/) — include the email you paid with."
+      "body": "If a plan is not for you, tell us within 7 days of the charge and we refund it in full, no questions asked. This covers the first $1 month for new customers, every Pro and Studio renewal, and the Batch Pass. Requests go through the message form on our [contact page](/contact/) — include the email you paid with."
     },
     {
       "id": "plans-covered",
       "title": "What each plan costs and how it refunds",
-      "body": "Every paid option on the [pricing page](/pricing/) carries the same 3-day refund promise:",
+      "body": "Every paid option on the [pricing page](/pricing/) carries the same 7-day refund promise:",
       "items": [
         {
           "title": "Pro",
-          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. New customers pay $1 for their first month; that first $1 is refunded in full if you ask within 3 days."
+          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. New customers pay $1 for their first month; that first $1 is refunded in full if you ask within 7 days."
         },
         {
           "title": "Studio",
@@ -25,13 +25,13 @@
         },
         {
           "title": "Batch Pass",
-          "body": "$9 once for 30 days, 50 files per job. Refundable within 3 days of purchase whether you have used it or not."
+          "body": "$9 once for 30 days, 50 files per job. Refundable within 7 days of purchase whether you have used it or not."
         }
       ]
     },
     {
       "id": "after-3-days",
-      "title": "After 3 days",
+      "title": "After the first week",
       "body": "Renewals you did not want can still be stopped: cancel the subscription any time and it simply will not charge again. Past that, charges are not refunded automatically, but if a renewal took you by surprise or the tool failed you in a way we could not fix, write to us anyway and we will look at it case by case."
     },
     {
@@ -47,11 +47,11 @@
     },
     {
       "question": "Is the $1 first month really refundable?",
-      "answer": "Yes. The $1 intro price for new customers carries the same 3-day refund promise as every full-price charge. Ask within 3 days of that first charge and we refund it."
+      "answer": "Yes. The $1 intro price for new customers carries the same 7-day refund promise as every full-price charge. Ask within 7 days of that first charge and we refund it."
     },
     {
       "question": "I used the Batch Pass. Can I still get a refund?",
-      "answer": "Yes. The Batch Pass is refundable within 3 days of purchase whether you have used it or not, because 3 days is the window we judge it by, not how much you ran through it."
+      "answer": "Yes. The Batch Pass is refundable within 7 days of purchase whether you have used it or not, because 7 days is the window we judge it by, not how much you ran through it."
     }
   ],
   "schema": {
@@ -81,7 +81,7 @@
             "name": "Is the $1 first month really refundable?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The $1 intro price for new customers carries the same 3-day refund promise as every full-price charge."
+              "text": "Yes. The $1 intro price for new customers carries the same 7-day refund promise as every full-price charge."
             }
           },
           {
@@ -89,7 +89,7 @@
             "name": "I used the Batch Pass. Can I still get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The Batch Pass is refundable within 3 days of purchase whether you have used it or not."
+              "text": "Yes. The Batch Pass is refundable within 7 days of purchase whether you have used it or not."
             }
           }
         ]

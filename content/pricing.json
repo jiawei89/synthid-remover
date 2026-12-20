@@ -1,59 +1,24 @@
 {
   "title": "Pricing – Synthid Remover",
-  "description": "Compare the free browser tool with Pro, Studio and the Batch Pass. Monthly or yearly billing, larger batches and bigger files, paid securely through Stripe.",
+  "description": "The browser cleaner is free today. Pro, Studio and the Batch Pass add batch runs, bigger files and video — prices, limits and the launch waitlist, all in the open.",
   "h1": "Synthid Remover pricing",
-  "heroText": "The image cleaner is free for one image at a time. These plans are for people who clean images in batches: agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders. Pick a plan, pay through Stripe, start batching today.",
+  "heroText": "The image cleaner is free for one image at a time. The paid plans for batch work — agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders — open soon. The prices and limits below are final: join the waitlist and we write on launch day.",
   "ctas": [
     {
-      "label": "Start with Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy the Batch Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-pass",
-      "provider": "stripe"
+      "label": "Join the waitlist for launch day",
+      "href": "#waitlist",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Paid plans are for people who clean images in batches: agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders. Pick monthly for flexibility, yearly for the lower rate.",
+      "body": "The free tool on the home page is live today. The paid plans open soon — monthly or yearly, billed through Stripe once checkout goes live.",
       "items": [
         {
           "title": "Pro — $1 for your first month, then $7 a month",
-          "body": "For regular users. ~~$7~~ **$1** for your first month (new customers, one time), then $7 a month. Up to 20 images per job. Cancel anytime."
+          "body": "For regular users. **$1** for your first month (new customers, one time), then the regular **$7** a month. Up to 20 images per job. Cancel anytime."
         },
         {
           "title": "Pro yearly — $70 a year",
@@ -80,6 +45,7 @@
       "table": {
         "caption": "Plan comparison — every paid plan handles files up to 100 MB and 100 megapixels, and video clips up to 60 seconds",
         "columns": [
+          "What changes",
           "Free tool",
           "Pro",
           "Studio",
@@ -91,7 +57,8 @@
               "Images per job",
               "1",
               "20",
-              "100"
+              "100",
+              "50"
             ],
             "status": "working",
             "observedAt": "2026-12-20"
@@ -99,7 +66,8 @@
           {
             "cells": [
               "Max file size",
-              "—",
+              "50 MB",
+              "100 MB",
               "100 MB",
               "100 MB"
             ],
@@ -109,7 +77,8 @@
           {
             "cells": [
               "Max resolution",
-              "—",
+              "40 MP",
+              "100 MP",
               "100 MP",
               "100 MP"
             ],
@@ -121,6 +90,7 @@
               "Video clip length",
               "—",
               "60 seconds",
+              "60 seconds",
               "60 seconds"
             ],
             "status": "working",
@@ -131,7 +101,8 @@
               "Billing",
               "free tool",
               "monthly or yearly",
-              "monthly or yearly"
+              "monthly or yearly",
+              "$9 once, 30 days"
             ],
             "status": "working",
             "observedAt": "2026-12-20"
@@ -148,8 +119,12 @@
   ],
   "faq": [
     {
+      "question": "When do paid plans open?",
+      "answer": "Soon — the free tool is live today, and checkout for Pro, Studio and the Batch Pass opens with the launch. Join the waitlist above and the launch note reaches you the day it opens."
+    },
+    {
       "question": "How does the $1 first month work?",
-      "answer": "New customers pay $1 for the first month of Pro, once. From the second month the plan renews at the regular $7 monthly rate unless you cancel before the first period ends. The offer does not apply to yearly Pro, Studio or the Batch Pass."
+      "answer": "New customers pay $1 for the first month of Pro, once, from the day it opens. From the second month the plan renews at the regular $7 monthly rate unless you cancel before the first period ends. The offer does not apply to yearly Pro, Studio or the Batch Pass."
     },
     {
       "question": "Can I cancel a subscription?",
@@ -157,7 +132,7 @@
     },
     {
       "question": "Do you offer refunds?",
-      "answer": "If a plan does not work for you, contact us through the form on our contact page within the first week of a new subscription and we will sort it out. One-time passes and renewals already partly used are handled case by case."
+      "answer": "Yes — every charge carries a 7-day refund promise. If a plan does not work for you, contact us through the form on our contact page within 7 days of the charge and we refund it in full."
     },
     {
       "question": "How do I pay?",

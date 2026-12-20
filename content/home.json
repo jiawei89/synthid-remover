@@ -1,7 +1,7 @@
 {
   "title": "SynthID Remover – Free Online, Private, No Sign-Up",
   "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
-  "h1": "SynthID watermark remover",
+  "h1": "Synthid Remover: clean the SynthID watermark from your images",
   "heroText": "Drop in an AI-generated image and clean it on this page. SynthID Remover scans for the SynthID watermark, C2PA content credentials and EXIF metadata, strips every signal it finds, repairs the visible corner watermark, and hands back a clean file at the original resolution. The image never leaves your browser, there is no sign-up, and cleaning is free with no per-image limit.",
   "ctas": [
     {
