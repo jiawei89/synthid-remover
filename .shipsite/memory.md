@@ -14,10 +14,10 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-20 · Maker chose build: The production build passes: lib/shipsite-funnel.js is present in the tree (written by the platform build kit from the selling-funnel.v1 contract per owner-acco — why: The failed build check is purely a missing platform-owned module: two imports of lib/shipsite-funnel (components/SiteEvents.tsx:13, lib/shipsite-events.ts:15) failed because the build kit had not written that delegate into the tree. The pla (from run_8d00e132-af1)
 
 ## Open issues
-_(none yet)_
+- 2026-12-20 · build 失败根因是平台托管的 lib/shipsite-funnel.js 未被构建套件写入树中，属平台侧文件；工程师永远不要手写或复制这个 delegate（owner-accounts.md:120 明文禁止），只能等构建套件在 prebuild 写入后重跑构建。 — why: run_8d00e132-af1 构建检查在 SiteEvents.tsx:13 与 shipsite-events.ts:15 报 Module not found；方案规定该文件由平台从 selling-funnel.v1 契约每次构建时写入，缺它只能重跑构建，不是产品/文案/设计问题。 (from run_8d00e132-af1)
 
 ## Lessons
 - 2026-12-20 · 首页 render_draft 实测阻断项：手机页眉必须有菜单按钮（汉堡＋抽屉）承载导航链接；页眉/页脚分隔不用细线，用色阶与空间（页脚整块降一档底色）。后续任何页面改动都要保住这两点。 — why: t1 渲染 measured_broken 报出 [design-tell:hairline] 与手机无导航两个 blocking，修复已写回 design_system 并复检通过；重犯会再被拦。 (from run_649a7aa3-af2-design)
