@@ -32,6 +32,17 @@ export default function RemoveSynthidFromImagePage({ content, config }: NativeRo
 
         <ColsRow left={stack.map((section) => <StackSection key={section.id} section={section} t={t} />)} />
 
+        <section className="sr-section" aria-label="Related pages">
+          <div className="sr-band">
+            <div className="sr-prose">
+              <p>
+                Coming from Google Gemini? The same cleaner is preset for Gemini files on the{" "}
+                <a href="/gemini-watermark-remover/">Gemini Watermark Remover</a> page.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <Faq items={faq} t={t} />
 
         {start && cta ? <Closing section={start} cta={{ label: cta.label }} href={cta.href} /> : null}

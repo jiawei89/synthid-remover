@@ -11,6 +11,7 @@ import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
+import GeminiWatermarkRemoverPage from "./GeminiWatermarkRemoverPage";
 import RemoveSynthidFromImagePage from "./RemoveSynthidFromImagePage";
 import TermsPage from "./TermsPage";
 
@@ -26,6 +27,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/gemini-watermark-remover/": GeminiWatermarkRemoverPage,
   "/acceptable-use/": AcceptableUsePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

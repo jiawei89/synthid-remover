@@ -266,6 +266,17 @@
       "copyContractRef": "copy:c52a400f769ee233c16380ec5b941da715e9cfb0242b5e6fa94aa425412d4601",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/gemini-watermark-remover/",
+      "contentKey": "gemini-watermark-remover",
+      "role": "tool_variant",
+      "title": "Gemini Watermark Remover – Clean Gemini Images Online",
+      "description": "Remove the visible Gemini watermark and strip SynthID-related metadata from Gemini-generated images, right in your browser. Private, free to try, no sign-up.",
+      "index": true,
+      "navLabel": "Gemini Watermark Remover",
+      "lastModified": "2026-12-20",
+      "canonical": "/gemini-watermark-remover/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Image Remover",
       "href": "/remove-synthid-from-image/"
+    },
+    {
+      "label": "Gemini Watermark Remover",
+      "href": "/gemini-watermark-remover/"
     }
   ],
   "navGroups": [],
