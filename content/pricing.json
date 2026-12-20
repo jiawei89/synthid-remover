@@ -1,0 +1,218 @@
+{
+  "title": "Pricing – Synthid Remover",
+  "description": "Compare the free browser tool with Pro, Studio and the Batch Pass. Monthly or yearly billing, larger batches and bigger files, paid securely through Stripe.",
+  "h1": "Synthid Remover pricing",
+  "heroText": "The image cleaner is free for one image at a time. These plans are for people who clean images in batches: agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders. Pick a plan, pay through Stripe, start batching today.",
+  "ctas": [
+    {
+      "label": "Start with Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the Batch Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-pass",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Paid plans are for people who clean images in batches: agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders. Pick monthly for flexibility, yearly for the lower rate.",
+      "items": [
+        {
+          "title": "Pro — $1 for your first month, then $7 a month",
+          "body": "For regular users. ~~$7~~ **$1** for your first month (new customers, one time), then $7 a month. Up to 20 images per job. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly — $70 a year",
+          "body": "The same 20 images per job as monthly Pro, at $70 a year — that works out at $5.83 a month, about 17% below the monthly rate. Billed once a year."
+        },
+        {
+          "title": "Studio — $15 a month",
+          "body": "For teams and high-volume work. Up to 100 images per job. Cancel anytime."
+        },
+        {
+          "title": "Studio yearly — $150 a year",
+          "body": "The same 100 images per job as monthly Studio, at $150 a year — $12.50 a month, about 17% below the monthly rate. Billed once a year."
+        },
+        {
+          "title": "Batch Pass — $9 once",
+          "body": "A one-time pass for a single project: up to 50 images per job. It lasts 30 days and never renews."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "The only rows that change between plans are these.",
+      "table": {
+        "caption": "Plan comparison — every paid plan handles files up to 100 MB and 100 megapixels, and video clips up to 60 seconds",
+        "columns": [
+          "Free tool",
+          "Pro",
+          "Studio",
+          "Batch Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Images per job",
+              "1",
+              "20",
+              "100"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "—",
+              "100 MB",
+              "100 MB"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Max resolution",
+              "—",
+              "100 MP",
+              "100 MP"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Video clip length",
+              "—",
+              "60 seconds",
+              "60 seconds"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Billing",
+              "free tool",
+              "monthly or yearly",
+              "monthly or yearly"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered plainly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "New customers pay $1 for the first month of Pro, once. From the second month the plan renews at the regular $7 monthly rate unless you cancel before the first period ends. The offer does not apply to yearly Pro, Studio or the Batch Pass."
+    },
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime. Cancelling stops the next charge, and your plan stays active until the end of the period you have already paid for. The Batch Pass needs no cancelling: it is a one-time payment that simply expires after 30 days."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "If a plan does not work for you, contact us through the form on our contact page within the first week of a new subscription and we will sort it out. One-time passes and renewals already partly used are handled case by case."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "All plans check out through Stripe with a credit or debit card. Your card details go to Stripe, not to us — the site never sees or stores them."
+    },
+    {
+      "question": "What happens to my files?",
+      "answer": "The cleaning runs in your browser, so your images never leave your device on any plan, free or paid. There is no server-side copy to delete because none is ever created."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Synthid Remover Pro",
+        "description": "Paid plan for the Synthid Remover image cleaner: up to 20 images per job, files up to 100 MB and 100 MP, video up to 60 seconds.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "70.00",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next charge and your plan stays active until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All plans check out through Stripe with a credit or debit card."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

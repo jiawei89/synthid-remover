@@ -1,0 +1,155 @@
+{
+  "title": "Remove SynthID from Image – Free & In-Browser | Synthid Remover",
+  "description": "Scan an image for the SynthID watermark, C2PA and EXIF metadata, clean it and download the result at full resolution. Free, runs in your browser, no sign-up.",
+  "h1": "Remove SynthID from an image",
+  "heroText": "Drop in an AI-generated image and the scan runs right here in your browser: it checks for Google's invisible SynthID watermark, C2PA metadata and EXIF/XMP tags, then hands you back a clean file at the original resolution. Nothing is uploaded, and no sign-up is needed. The free tool handles one image at a time.",
+  "ctas": [
+    {
+      "label": "Remove SynthID now",
+      "href": "/remove-synthid-from-image/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans for batches",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The image cleaner",
+      "body": "Give it an image file from Gemini or another AI image tool. It scans for the hidden watermark, lists every metadata signal it finds, strips that metadata, repairs the visible corner watermark and returns a clean copy. The original pixels are kept: you download at the same resolution you started with."
+    },
+    {
+      "id": "what-it-reports",
+      "title": "What the scan reports",
+      "body": "Three separate signals can sit in one AI image. The scan names each one it finds, so you know exactly what was in the file before it was cleaned.",
+      "items": [
+        {
+          "title": "SynthID watermark",
+          "body": "Google's invisible watermark added when the image was created in Gemini and other Google AI tools. It is a frequency domain watermark woven into the pixels, so it stays even after the file is re-saved."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to clean an image",
+      "body": "Four steps, and the whole job happens on your device.",
+      "steps": [
+        {
+          "title": "Pick your image",
+          "body": "Select the file from your computer or drag it in. Nothing is sent anywhere: the scan reads the file locally in your browser."
+        },
+        {
+          "title": "Read the scan report",
+          "body": "You get a plain list: whether an invisible watermark signal was found, whether C2PA metadata is present, and which EXIF/XMP tags the file carries."
+        },
+        {
+          "title": "Clean and repair",
+          "body": "One click removes the metadata and fixes the visible corner watermark, working from the image itself rather than covering it with a patch."
+        },
+        {
+          "title": "Download the clean file",
+          "body": "The result downloads at the original resolution, with the metadata gone. Repeat as often as you like on the free tool, one image at a time."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it does and does not remove",
+      "body": "Honest limits, so you know what the output is before you use it.",
+      "items": [
+        {
+          "title": "Metadata removal is complete",
+          "body": "EXIF/XMP tags and C2PA metadata are written data stored in the file. When they are stripped, they are gone — a reader cannot recover them from the cleaned file."
+        },
+        {
+          "title": "The corner watermark is repaired",
+          "body": "The visible Gemini-style mark in a corner is rebuilt from the surrounding image, not painted over, so the fix holds up when the image is cropped or resized."
+        },
+        {
+          "title": "The invisible watermark is a different story",
+          "body": "Google designed SynthID to survive edits like cropping, filters and compression, so removal cannot be guaranteed for every image and a later scan may still flag the file. That is a property of the watermark itself, not of this tool. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly."
+        },
+        {
+          "title": "Need more than one at a time",
+          "body": "The free tool processes a single image per pass. Paid plans add larger batches and bigger files — the numbers live on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Clean your first image",
+      "body": "The scan, the clean-up and the download all sit at the top of this page. Pick your image and see what the file has been carrying."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this SynthID remover really free?",
+      "answer": "Yes. The scan, the metadata removal and the corner-watermark repair all run on the free tier, one image at a time, with no account. The paid plans on our pricing page exist for batches — many images per job — not to unlock the basic result."
+    },
+    {
+      "question": "Does my image get uploaded?",
+      "answer": "No. The whole job runs in your browser: the file is read locally, scanned, cleaned and returned to you without ever leaving your device. That is also why there is no sign-up."
+    },
+    {
+      "question": "Which images carry a SynthID watermark?",
+      "answer": "Images created with Google's AI tools, such as Gemini, get the invisible watermark added the moment they are generated. Other AI tools may carry C2PA Content Credentials or plain EXIF/XMP tags instead — the scan reports whatever the file actually contains."
+    },
+    {
+      "question": "Will cleaning change how the image looks?",
+      "answer": "The metadata removal does not touch pixels at all, so the picture is identical. The corner-watermark repair rebuilds that small area from nearby image content, which is usually unnoticeable — check the preview before you download."
+    },
+    {
+      "question": "Can I use cleaned images however I want?",
+      "answer": "Removing a watermark does not change who owns the image or what its licence allows. Google's own terms and the rights attached to an AI image still apply — see our acceptable use page for how this site expects the tool to be used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Scans images in the browser for the SynthID watermark, C2PA metadata and EXIF/XMP tags, removes the metadata, repairs the visible corner watermark and returns a clean file at the original resolution.",
+        "name": "Synthid Remover",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "operatingSystem": "Any (browser-based)"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this SynthID remover really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The scan, the metadata removal and the corner-watermark repair all run on the free tier, one image at a time, with no account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my image get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The whole job runs in your browser and the file never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which images carry a SynthID watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Images created with Google's AI tools, such as Gemini, get the invisible watermark added the moment they are generated."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Acceptable Use – Synthid Remover",
+  "description": "What you may and may not do with Synthid Remover. Use it on images and audio you made or have the rights to, and keep it that way.",
+  "h1": "Acceptable use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-is",
+      "title": "What this policy covers",
+      "body": "Synthid Remover strips metadata, content credentials and AI watermark signals from files. This page sets the one rule that governs that power: you may clean only files you made or have the right to change. The full legal terms live in our [terms of service](/terms/)."
+    },
+    {
+      "id": "allowed",
+      "title": "What you may do",
+      "body": "The tool exists so that people can publish their own work the way they intend. That includes:",
+      "items": [
+        {
+          "title": "Your own AI images",
+          "body": "You generated an image in Gemini or a similar model, it carries a made with AI flag you did not choose, and you want your own picture back without it."
+        },
+        {
+          "title": "The visible corner mark",
+          "body": "A Gemini corner watermark sits on your own export. Cleaning it from your own file before you post it is the tool's core job."
+        },
+        {
+          "title": "Your own audio",
+          "body": "An audio watermark embedded in a track you generated with an AI music tool, cleaned from the file you hold the rights to."
+        },
+        {
+          "title": "Privacy cleanup",
+          "body": "Removing EXIF and XMP metadata, such as GPS location, from photos you took, before you share them."
+        }
+      ]
+    },
+    {
+      "id": "not-allowed",
+      "title": "What you may not do",
+      "body": "The rule is simple, and the [image remover](/remove-synthid-from-image/) is built for the allowed side of it:",
+      "items": [
+        {
+          "title": "Someone else's work",
+          "body": "Do not remove watermarks, content credentials or rights metadata from a file you did not create and do not hold rights to. A watermark is often the only sign of who made a picture."
+        },
+        {
+          "title": "Misrepresenting origin",
+          "body": "Do not use a cleaned file to claim a synthetic image is a real photograph where that deception harms someone, or to pass someone else's work off as yours."
+        },
+        {
+          "title": "Illegal content",
+          "body": "Do not process material that is illegal where you live, or use a cleaned file for defamation, fraud or harassment."
+        },
+        {
+          "title": "Circumvention at scale",
+          "body": "Do not automate the tool to strip provenance from large volumes of files you did not make, such as a publisher's archive."
+        }
+      ]
+    },
+    {
+      "id": "enforcement",
+      "title": "If you break the rules",
+      "body": "We cannot see what you process, because files stay in your browser and are never uploaded. What we can do is refuse service: accounts used against this policy can be closed, and paid plans cancelled without refund beyond what the [refund policy](/refund/) promises. If you are unsure whether your use is allowed, ask us through the [contact page](/contact/) before you rely on it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Acceptable use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover"
+    }
+  }
+}

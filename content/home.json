@@ -1,0 +1,266 @@
+{
+  "title": "SynthID Remover – Free Online, Private, No Sign-Up",
+  "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
+  "h1": "SynthID watermark remover",
+  "heroText": "Drop in an AI-generated image and clean it on this page. SynthID Remover scans for the SynthID watermark, C2PA content credentials and EXIF metadata, strips every signal it finds, repairs the visible corner watermark, and hands back a clean file at the original resolution. The image never leaves your browser, there is no sign-up, and cleaning is free with no per-image limit.",
+  "ctas": [
+    {
+      "label": "Clean an image now",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the step-by-step guide",
+      "href": "/remove-synthid-from-image/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Clean an image without uploading it",
+      "body": "The tool below runs entirely in your browser. Pick an image, get a scan report, then download the cleaned file — the original file never touches a server.",
+      "steps": [
+        {
+          "title": "1. Choose your image",
+          "body": "Drag a PNG, JPEG or WebP into the tool, or pick one from your device. Work on one image at a time, as many images as you like."
+        },
+        {
+          "title": "2. Read the scan report",
+          "body": "Before anything changes, the tool reports what it found: whether a SynthID watermark is present, whether C2PA content credentials or EXIF/XMP metadata are attached, and whether a visible corner watermark is drawn on the image."
+        },
+        {
+          "title": "3. Clean",
+          "body": "One action strips all metadata and repairs the visible corner watermark. The pixels you care about stay at the original resolution."
+        },
+        {
+          "title": "4. Download",
+          "body": "Save the clean file. If the result is not what you expected, [write to us](/contact/) with the image details and what you saw."
+        }
+      ]
+    },
+    {
+      "id": "what-it-removes",
+      "title": "What it finds and what it removes",
+      "body": "AI-generated images can carry four kinds of marks. Google's SynthID embeds an invisible watermark into images made with its models, designed to survive cropping, filters and compression ([Google DeepMind](https://deepmind.google/technologies/synthid/)). Images may also carry C2PA Content Credentials, an open provenance standard adopted by Adobe, Google, OpenAI and others ([C2PA](https://c2pa.org/)), plus ordinary EXIF/XMP metadata written by the camera or the app that made the file.",
+      "table": {
+        "caption": "The four signals, and what SynthID Remover does with each",
+        "columns": [
+          "Signal",
+          "What it is",
+          "What the tool does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID watermark",
+              "An invisible pixel watermark Google embeds in images generated with its AI models",
+              "Scans for it and reports the result, then strips all attached metadata from the file"
+            ],
+            "status": "working",
+            "recordKey": "signal-synthid-watermark",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://deepmind.google/technologies/synthid/"
+          },
+          {
+            "cells": [
+              "Visible corner watermark",
+              "A small badge some tools draw on generated images, such as the Veo watermark on video frames",
+              "Repairs the marked corner area so the badge no longer shows"
+            ],
+            "status": "working",
+            "recordKey": "signal-corner-watermark",
+            "evidenceRefs": [
+              "ev_060"
+            ],
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://deepmind.google/technologies/synthid/"
+          },
+          {
+            "cells": [
+              "C2PA content credentials",
+              "A signed provenance record of which model made the image and how it was edited",
+              "Removes it from the file"
+            ],
+            "status": "working",
+            "recordKey": "signal-c2pa",
+            "evidenceRefs": [
+              "ev_061"
+            ],
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://c2pa.org/"
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Camera and app data stored inside the file: device, timestamps, software, sometimes GPS",
+              "Strips it completely"
+            ],
+            "status": "working",
+            "recordKey": "signal-exif-metadata",
+            "evidenceRefs": [
+              "ev_061"
+            ],
+            "observedAt": "2026-12-20",
+            "sourceUrl": "https://c2pa.org/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the cleaning works",
+      "body": "Everything happens on your device, which is why it is free and why there is no queue.",
+      "steps": [
+        {
+          "title": "Local scan",
+          "body": "The browser reads the file's pixel data and its metadata blocks and checks them for the SynthID watermark, C2PA records and EXIF/XMP tags. No upload, so nothing to intercept and nothing retained."
+        },
+        {
+          "title": "Metadata strip",
+          "body": "The tool rebuilds the file without any metadata blocks, which also removes the AI image detector signals some platforms read straight from the file."
+        },
+        {
+          "title": "Corner repair",
+          "body": "Where a visible badge sits, the marked corner is repaired from the surrounding pixels so the image reads as one continuous picture."
+        },
+        {
+          "title": "Full-resolution output",
+          "body": "You get the same dimensions and the same image quality you started with. The tool never resizes or recompresses your picture to shrink it."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Free scope and honest limits",
+      "body": "Cleaning images in your browser is free, unlimited, and needs no account. That covers everything one image needs: the scan, the metadata strip, the corner repair and the download.",
+      "items": [
+        {
+          "title": "Images only in the free tool",
+          "body": "The free page handles images. Batch runs of many files at once, larger files and video are what the paid plans add."
+        },
+        {
+          "title": "File types",
+          "body": "PNG, JPEG and WebP in and out, always at the original resolution."
+        },
+        {
+          "title": "No detector guarantee",
+          "body": "The tool removes the marks listed above. It does not promise any specific AI image detector verdict, and it does not detect every watermark format on the market. Use it within our [acceptable use rules](/acceptable-use/)."
+        },
+        {
+          "title": "When to move to a paid plan",
+          "body": "If you clean dozens of files a week or work with video, [the plans](/pricing/) add batch processing and video support on top of the free cleaning."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Clean your first image",
+      "body": "The tool is at the top of this page. [Clean an image now](/#tool) — it is free, and your file never leaves your browser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is SynthID Remover really free?",
+      "answer": "Yes. Cleaning an image — scan, metadata strip, corner repair, download — is free and unlimited in your browser, with no sign-up. Paid plans exist for work the free tool does not cover: processing many files in one batch, larger files, and video."
+    },
+    {
+      "question": "Does my image get uploaded anywhere?",
+      "answer": "No. The scan and the cleaning run inside your browser, and the file never leaves your device. That is also why the tool works offline once the page has loaded. Details are in our [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Will the cleaned image look different?",
+      "answer": "No. The output keeps the original resolution, and only two things change: the metadata inside the file is gone, and a visible corner watermark is repaired from the surrounding pixels. Image quality is unchanged."
+    },
+    {
+      "question": "Will an AI image detector still flag my image?",
+      "answer": "We do not promise that. Detectors use different methods: some read the file's metadata, which this tool strips, while others analyse the pixels themselves, and their verdicts vary. Removing the SynthID watermark and metadata is not a guarantee about any detector's result."
+    },
+    {
+      "question": "Is removing a SynthID watermark allowed?",
+      "answer": "That depends on what you do with the image and the rights you hold in it. This tool is for creators cleaning up their own AI-generated work before publishing. Our [terms of service](/terms/) set out what the service may be used for."
+    },
+    {
+      "question": "Why is the cleaned file smaller than the original?",
+      "answer": "Mostly because the metadata is gone. EXIF/XMP records, C2PA content credentials and embedded thumbnails can take up a noticeable share of an AI-generated file's size. Stripping them shrinks the file without touching a single visible pixel."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SynthID Remover",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "description": "Scans images for SynthID watermarks, C2PA content credentials and EXIF/XMP metadata, strips them, repairs visible corner watermarks, and returns a clean file at the original resolution. Runs in the browser; no upload and no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Synthid Remover"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is SynthID Remover really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cleaning an image — scan, metadata strip, corner repair, download — is free and unlimited in your browser, with no sign-up. Paid plans exist for work the free tool does not cover: processing many files in one batch, larger files, and video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my image get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The scan and the cleaning run inside your browser, and the file never leaves your device. That is also why the tool works offline once the page has loaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the cleaned image look different?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The output keeps the original resolution, and only two things change: the metadata inside the file is gone, and a visible corner watermark is repaired from the surrounding pixels. Image quality is unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will an AI image detector still flag my image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We do not promise that. Detectors use different methods: some read the file's metadata, which this tool strips, while others analyse the pixels themselves, and their verdicts vary. Removing the SynthID watermark and metadata is not a guarantee about any detector's result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is removing a SynthID watermark allowed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That depends on what you do with the image and the rights you hold in it. This tool is for creators cleaning up their own AI-generated work before publishing. Our terms of service set out what the service may be used for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the cleaned file smaller than the original?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mostly because the metadata is gone. EXIF/XMP records, C2PA content credentials and embedded thumbnails can take up a noticeable share of an AI-generated file's size. Stripping them shrinks the file without touching a single visible pixel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

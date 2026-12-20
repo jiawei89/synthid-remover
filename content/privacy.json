@@ -1,0 +1,52 @@
+{
+  "title": "Privacy Policy – Synthid Remover",
+  "description": "Synthid Remover processes your files in your browser. Nothing is uploaded, no account is needed, and this page lists the small amount of data the site itself handles.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-short-version",
+      "title": "The short version",
+      "body": "Your files never leave your device. Scanning for SynthID signals, C2PA content credentials and EXIF metadata, stripping metadata and repairing a corner watermark all run locally in your browser. There is no upload, no account and no file storage on our side."
+    },
+    {
+      "id": "what-we-handle",
+      "title": "What the site handles",
+      "body": "The free tool needs nothing from you, so it collects nothing beyond the technical basics any website sees:",
+      "items": [
+        {
+          "title": "Server logs",
+          "body": "When you load a page, our hosting records your IP address, browser type and the pages you requested, for security and to keep the site working. Logs are kept for a short period and then deleted."
+        },
+        {
+          "title": "Payment data",
+          "body": "If you buy a plan, our payment processor handles the payment. We never see your full card number. We keep a record of your subscription status so the tool can apply your plan's limits."
+        },
+        {
+          "title": "Messages you send",
+          "body": "If you write to us through the contact page, we keep your message and your email address only long enough to answer it."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "We do not sell data, we do not run advertising trackers, and we do not build profiles of visitors. The only cookies are the ones described on our [cookies page](/cookies/). We do not know what images you clean, because the processing happens on your device."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and rights",
+      "body": "You can use the entire free tool without giving any personal data. You can block or delete cookies in your browser at any time. To ask what we hold about you, or to have a message or payment record deleted, write to us via the [contact page](/contact/) and we will action it. Paid subscriptions are governed by the [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover"
+    }
+  }
+}

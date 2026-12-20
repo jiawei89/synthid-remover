@@ -1,0 +1,38 @@
+{
+  "title": "Cookies – Synthid Remover",
+  "description": "The only cookies Synthid Remover sets are for keeping you signed in on a paid plan and privacy-friendly analytics. No ad trackers.",
+  "h1": "Cookies",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What we set and why",
+      "body": "Synthid Remover keeps cookies to a minimum. The free tool works with cookies fully blocked:",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "Set only when you sign in to a paid plan, so the tool knows your plan between page loads. Deleted when you sign out."
+        },
+        {
+          "title": "Analytics cookie",
+          "body": "A first-party analytics cookie that counts visits and which pages are used, so we know what to improve. It holds no identifier we can link back to you as a person."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-set",
+      "title": "What we never set",
+      "body": "No advertising cookies, no cross-site trackers, no social network pixels. Because image processing happens entirely in your browser, nothing about the files you clean can end up in a cookie. Details of everything else we handle are on the [privacy policy](/privacy/) page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookies",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover"
+    }
+  }
+}
