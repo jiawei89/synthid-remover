@@ -1207,6 +1207,7 @@
     }
   ],
   "footerNote": "Synthid Remover is an independent tool, not affiliated with Google. The first version strips metadata and repairs visible marks; it does not remove the invisible SynthID pixel signal, and the pages say so plainly.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1214,7 +1215,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-QWVBDDKML7"
   },
