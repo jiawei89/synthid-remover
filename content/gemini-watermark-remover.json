@@ -1,0 +1,113 @@
+{
+  "title": "Gemini Watermark Remover – Clean Gemini Images Online",
+  "description": "Remove the visible Gemini watermark and strip SynthID-related metadata from Gemini-generated images, right in your browser. Private, free to try, no sign-up.",
+  "h1": "Gemini Watermark Remover",
+  "heroText": "Images generated in Google Gemini carry provenance marks: an invisible SynthID pattern woven into the pixels and, on some outputs, a visible corner badge. This page's cleaner is preset for exactly those files — drop in your image, see what the scan finds, clean it and download, all in your browser with nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Remove the Gemini watermark",
+      "href": "/gemini-watermark-remover/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans for batches",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The Gemini image cleaner",
+      "body": "The cleaner on this page is the site's own single-screen tool, preset for Gemini images: the placeholder and examples speak to Gemini files. A typical Gemini scan reports a SynthID signal, C2PA content credentials and EXIF/XMP tags in one file. Drag in a PNG, JPEG or WebP and the whole job runs locally — no account, no upload."
+    },
+    {
+      "id": "what-is-the-gemini-watermark",
+      "title": "What the Gemini watermark is",
+      "body": "When you generate an image in Google Gemini — through Imagen or Nano Banana — Google adds SynthID provenance marking at the moment of creation. SynthID is Google's system for marking AI content: in images it has two faces, an invisible pattern woven into the pixels and, on some outputs, a visible corner badge on the finished picture. Platforms that read these marks can label the file as AI-generated before you post or deliver it."
+    },
+    {
+      "id": "two-different-marks",
+      "title": "The visible badge and the invisible watermark are two different problems",
+      "body": "The corner badge is an edit to the image itself: a small visible mark that has to be repaired pixel by pixel. SynthID is the opposite — a pattern hidden in the image data, paired with C2PA/EXIF metadata written into the file. That pairing is why the usual workarounds fail: cropping or screenshotting deals with the visible corner, but the invisible pattern and much of the metadata travel with the image anyway. A purpose-built cleaner handles both at once."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to clean a Gemini image",
+      "body": "Four steps, and every one of them happens on your device.",
+      "items": [
+        {
+          "title": "Drop in your image",
+          "body": "Drag the PNG, JPEG or WebP into the tool at the top of this page. The file is read locally in your browser — nothing is sent anywhere."
+        },
+        {
+          "title": "Read the scan report",
+          "body": "The scan lists what the file actually carries: whether an invisible watermark signal was found, whether C2PA content credentials are present, and which EXIF/XMP tags it holds."
+        },
+        {
+          "title": "Clean in one action",
+          "body": "One click strips the metadata and repairs the visible corner watermark, rebuilding it from the surrounding image rather than painting a patch over it."
+        },
+        {
+          "title": "Download the clean file",
+          "body": "The cleaned copy downloads at the original dimensions. Repeat as often as you like on the free tool, one image at a time."
+        }
+      ]
+    },
+    {
+      "id": "what-cleaning-does",
+      "title": "What cleaning does — and doesn't — do for Gemini images",
+      "body": "Straight answers, so you know the output before you download it.",
+      "items": [
+        {
+          "title": "The visible corner watermark is repaired",
+          "body": "The Gemini corner badge is rebuilt from the pixels around it, so the fix holds up when the image is viewed at any size."
+        },
+        {
+          "title": "The metadata is stripped completely",
+          "body": "All EXIF/XMP and C2PA content credentials are removed from the file. That takes out the metadata-based AI signals platforms read when deciding to label a post."
+        },
+        {
+          "title": "Deep removal of the invisible SynthID is not offered",
+          "body": "Google designed SynthID to survive crops, filters and compression, so pulling the invisible pattern out of the pixels is not something this tool does, and no guarantee is made that any scan will come back clear. If you need that scope spelled out further, the general [SynthID removal page](/remove-synthid-from-image/) covers what the watermark is designed to withstand."
+        }
+      ]
+    },
+    {
+      "id": "what-stays-intact",
+      "title": "What stays intact",
+      "body": "The cleaned file keeps its original dimensions and image quality. The tool never resizes and never recompresses to shrink the file — you get back the same picture at the same resolution you dropped in."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Limits and fair use",
+      "body": "Clean only images you generated yourself or have the rights to — this tool is not for stripping marks from other people's work. It is also not affiliated with, or endorsed by, Google. Our [acceptable use page](/acceptable-use/) has the full rights and usage rules."
+    },
+    {
+      "id": "start",
+      "title": "Clean your Gemini image",
+      "body": "Scroll back to the cleaner, drop in the image you were about to post or deliver, and see what the scan finds — then clean it and download the result, free, right here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Gemini always watermark its images?",
+      "answer": "Images generated in Google Gemini, whether through Imagen or Nano Banana, get SynthID provenance marking when they are created — the invisible pattern is standard, and some outputs also carry the visible corner badge. Images from other tools may carry different signals, which the scan reports."
+    },
+    {
+      "question": "Will the cleaned file pass an AI image detector?",
+      "answer": "Honestly: no guarantee. The tool removes the metadata-based AI signals and repairs the visible corner badge, but the invisible SynthID pattern stays in the pixels, and a detector tuned to it may still flag the image. That is the honest scope of what cleaning does."
+    },
+    {
+      "question": "Does it work on the sparkle corner logo?",
+      "answer": "Yes. The visible sparkle-style corner mark is repaired by rebuilding that small area from the surrounding image content, not by covering it with a patch, so it holds up when the picture is viewed or cropped at different sizes."
+    },
+    {
+      "question": "Does cleaning change the image quality?",
+      "answer": "No. The metadata strip does not touch pixels at all, and the corner repair rebuilds only the small badge area from nearby content. The output keeps the original dimensions and quality, with no resizing or recompression."
+    },
+    {
+      "question": "Do I need an account or do I pay for this?",
+      "answer": "No account, and the clean-and-download flow runs free, one image at a time. Paid plans exist for larger batches and bigger files — the details are on the pricing page."
+    }
+  ]
+}
