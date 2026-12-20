@@ -272,16 +272,6 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
       <div className="sr-tool-body">
         <div
           className={`sr-drop${dragOver ? " drag-over" : ""}`}
-          role="button"
-          tabIndex={0}
-          aria-label={t.dropzoneLabel}
-          onClick={() => inputRef.current?.click()}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              inputRef.current?.click();
-            }
-          }}
           onDragOver={(e) => {
             e.preventDefault();
             setDragOver(true);
@@ -296,19 +286,22 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
               <figcaption>{result ? t.previewLabel : fileName}</figcaption>
             </figure>
           ) : (
-            <>
+            <label className="sr-drop-prompt" htmlFor="sr-file">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16" />
               </svg>
               <span>{t.dropTitle}</span>
               <span className="sr-choose">{t.chooseImage}</span>
               <span className="sr-formats">{t.formatsNote}</span>
-            </>
+            </label>
           )}
           <input
             ref={inputRef}
+            id="sr-file"
             type="file"
             name="sr-file"
+            data-tool-input="sr-file"
+            aria-label={t.dropzoneLabel}
             accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
             className="sr-file-input"
             onChange={(e) => handleFile(e.target.files && e.target.files[0])}

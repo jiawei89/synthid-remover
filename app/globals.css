@@ -199,6 +199,7 @@ p { text-wrap: pretty; }
   gap: clamp(2rem, 4vw, 3.5rem); align-items: start;
 }
 .sr-stack { display: grid; gap: 2.5rem; }
+.sr-stack > *, .sr-cols > *, .sr-doc > *, .sr-hero > *, .sr-hero-head, .sr-hero-intro { min-width: 0; }
 .sr-aside { min-width: 0; }
 
 .sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
@@ -331,9 +332,19 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
 }
 .sr-tool-body { display: grid; gap: 1.25rem; }
 .sr-stage { display: grid; gap: 1.25rem; }
+.sr-drop {
+  display: grid; gap: 0.7rem; justify-items: center; text-align: center;
+  min-width: 0;
+}
+.sr-drop svg { width: 32px; height: 32px; flex: none; }
+.sr-drop-prompt {
+  display: grid; gap: 0.7rem; justify-items: center; text-align: center;
+  cursor: pointer; min-width: 0;
+}
 .sr-file-input {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 0.7rem; text-align: center; padding: 2.25rem 1.5rem;
+  inline-size: 100%; max-inline-size: 100%; box-sizing: border-box; min-width: 0;
   background: var(--surface-alt); border: 1.5px dashed var(--field-line);
   border-radius: var(--radius-control); cursor: pointer;
 }

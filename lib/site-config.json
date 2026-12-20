@@ -270,10 +270,6 @@
   ],
   "nav": [
     {
-      "label": "SynthID Remover",
-      "href": "/"
-    },
-    {
       "label": "Pricing",
       "href": "/pricing/"
     },
