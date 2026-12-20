@@ -50,7 +50,7 @@ export default function ContactForm({ t, id }: { t: UiStrings; id: string }) {
   }
 
   return (
-    <form className="sr-form" id={id} onSubmit={send} noValidate>
+    <form className="sr-form" id={id} onSubmit={send} noValidate data-shipsite-contact>
       <div className="sr-form-field">
         <label className="sr-form-label" htmlFor={`${id}-name`}>{t.contactName}</label>
         <input

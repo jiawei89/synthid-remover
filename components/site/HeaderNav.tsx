@@ -1,36 +1,26 @@
 "use client";
 
-// The header's interactive half: the desktop link row, the phone menu button
-// and its drawer. The server wrapper (SiteChrome.tsx) passes links and words
-// in; nothing here imports site config.
+// The header's phone half: the menu button and its drawer. The desktop link row
+// lives in SiteChrome (it owns aria-current against the current path); the
+// links arrive here already annotated with `current`, so the drawer marks the
+// page it is on too. Nothing here imports site config.
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-export type NavLink = { href: string; label: string };
-
-function normalize(p: string): string {
-  return p.length > 1 ? p.replace(/\/+$/, "") || "/" : p;
-}
+export type NavLink = { href: string; label: string; current?: boolean };
 
 export default function HeaderNav({
   links,
   menuLabel,
   closeLabel,
-  skipLabel,
-  children,
 }: {
   links: NavLink[];
   menuLabel: string;
   closeLabel: string;
-  skipLabel: string;
-  children?: ReactNode;
 }) {
-  const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const here = normalize(pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -45,19 +35,9 @@ export default function HeaderNav({
     };
   }, [open]);
 
-  const current = (href: string) => (normalize(href) === here ? "page" : undefined);
-
   return (
     <>
-      <nav className="sr-header-links" aria-label="Main">
-        {links.map((l) => (
-          <a key={l.href} href={l.href} aria-current={current(l.href) ?? undefined}>
-            {l.label}
-          </a>
-        ))}
-      </nav>
       <div className="sr-header-end">
-        {children}
         <button
           ref={btnRef}
           className="sr-menu-btn"
@@ -87,14 +67,11 @@ export default function HeaderNav({
             </button>
             <nav className="sr-drawer-links" aria-label="Main">
               {links.map((l) => (
-                <a key={l.href} href={l.href} aria-current={current(l.href) ?? undefined} onClick={() => setOpen(false)}>
+                <a key={l.href} href={l.href} aria-current={l.current ? "page" : undefined} onClick={() => setOpen(false)}>
                   {l.label}
                 </a>
               ))}
             </nav>
-            <div className="sr-drawer-account">
-              {children}
-            </div>
           </div>
         </div>
       ) : null}

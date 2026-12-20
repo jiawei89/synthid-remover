@@ -1,13 +1,34 @@
+"use client";
+
+// The site's chrome: the top bar (brand, the nav row with aria-current on the
+// current path, the phone menu) and the footer (the config's link groups on a
+// ground one step darker, then the note and the year line). This site launches
+// free first (owner-accounts.md): no sign-in control anywhere, so the account
+// area stays out until the owner connects sign-in.
+
 import type { SiteConfig } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import HeaderNav from "./HeaderNav";
+import { usePathname } from "next/navigation";
 
-/** The site's top bar: brand, the nav row (config.nav), the account area.
- *  No hairline: the page ground carries the header, spacing does the rest. */
-export function SiteHeader({ config }: { config: SiteConfig }) {
+function normalizePath(p: string): string {
+  return p.length > 1 ? p.replace(/\/+$/, "") || "/" : p;
+}
+
+/** The site's top bar: brand, the nav row (config.nav) carrying aria-current on
+ *  the current path, the phone menu button and drawer. A caller that already
+ *  knows the path may pass currentPath; usePathname is the default, so
+ *  aria-current never depends on each page passing it. */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
+  const pathname = usePathname() ?? "/";
+  const here = normalizePath(currentPath ?? pathname);
+  const nav = config.nav.map((item) => ({
+    href: item.href,
+    label: item.label,
+    current: normalizePath(item.href) === here,
+  }));
   return (
     <>
       <a className="sr-skip" href="#main">{t.skipToContent}</a>
@@ -17,17 +38,14 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
             <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={28} height={28} />
             <span>{config.brandName}</span>
           </a>
-          <HeaderNav
-            links={config.nav.map((item) => ({ label: item.label, href: item.href }))}
-            menuLabel={t.menu}
-            closeLabel={t.closeMenu}
-            skipLabel={t.skipToContent}
-          >
-            <AccountArea layout="list" />
-          </HeaderNav>
-          <div className="sr-header-account">
-            <AccountArea />
-          </div>
+          <nav className="sr-header-links" aria-label="Main">
+            {nav.map((l) => (
+              <a key={l.href} href={l.href} aria-current={l.current ? "page" : undefined}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <HeaderNav links={nav} menuLabel={t.menu} closeLabel={t.closeMenu} />
         </div>
       </header>
       <SiteEvents />
