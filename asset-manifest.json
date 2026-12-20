@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/signal-synthid-watermark.svg",
+    "/images/entities/signal-corner-watermark.svg",
+    "/images/entities/signal-c2pa.svg",
+    "/images/entities/signal-exif-metadata.svg",
+    "/images/entities/images-per-job.svg",
+    "/images/entities/max-file-size.svg",
+    "/images/entities/max-resolution.svg",
+    "/images/entities/video-clip-length.svg",
+    "/images/entities/billing.svg"
+  ],
+  "missing": []
+}

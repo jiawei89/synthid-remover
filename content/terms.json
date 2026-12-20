@@ -1,0 +1,49 @@
+{
+  "title": "Terms of Service – Synthid Remover",
+  "description": "The terms that govern your use of Synthid Remover: what the service does, what plans cost, and the limits of our responsibility.",
+  "h1": "Terms of service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Synthid Remover is a web tool that scans images for AI watermark signals, content credentials and camera metadata, removes metadata, repairs visible corner marks and returns a clean file at original resolution. The free tool runs in your browser; paid plans add larger batch limits, bigger files and video support as described on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "your-account",
+      "title": "Accounts and plans",
+      "body": "The free tool needs no account. Paid plans are billed through our payment processor, renew at the interval shown at checkout, and can be cancelled at any time; cancellation stops future charges. Refunds follow the [refund policy](/refund/). Plan limits (files per job, file size and video length) are the ones stated on the pricing page at the time you buy."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "How you may use it",
+      "body": "You may process only files you made or have the right to change. The full rules are on our [acceptable use](/acceptable-use/) page, and they form part of these terms."
+    },
+    {
+      "id": "no-warranty",
+      "title": "The service is provided as is",
+      "body": "We work hard to make removal complete and undetectable, but no tool can guarantee a file passes every AI image detector, now or after future model updates. Detection methods change, and a signal a scan reports today may be read differently by a platform tomorrow. We provide the service without warranties of any kind, to the extent the law allows."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, Synthid Remover is not liable for indirect or consequential loss, including lost revenue, a platform's decision about your content, or a claim about a file you processed. Our total liability for any claim is limited to the amount you paid us in the twelve months before it, or $20 if you never paid."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes. The date at the top of this page shows the current version, and continued use of the site after a change means you accept it. Questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service",
+    "dateModified": "2026-12-20",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover"
+    }
+  }
+}

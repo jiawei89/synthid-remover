@@ -1,0 +1,53 @@
+{
+  "title": "Contact Synthid Remover",
+  "description": "Write to Synthid Remover about a scan result, a feature idea, a billing question or a privacy request. The message form reaches the site's owner directly.",
+  "h1": "Contact Synthid Remover",
+  "heroText": "This site is run independently by its owner. The message form below goes straight to that inbox — no ticket system, no bot. Tell us what you were doing and we will read it and reply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these. Whichever it is, include the details listed so we can act on it straight away.",
+      "items": [
+        {
+          "title": "A scan result that looks wrong",
+          "body": "Attach or describe the image, the file type, what the scan reported, and the result you expected. Without the input we can only guess."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what job you were trying to finish and what got in the way. Requests that come up repeatedly get built first."
+        },
+        {
+          "title": "A billing question",
+          "body": "Name the plan and the date of the charge. Questions about the plans themselves are answered on the pricing page."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask for the privacy policy to see what the site stores, which is close to nothing: images are processed in your browser and never uploaded."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "A few things fall outside what the owner of this tool can do.",
+      "items": [
+        {
+          "title": "Legal advice on image rights",
+          "body": "Whether a cleaned image may be published, sold or passed off as original work is a rights question for a lawyer, and the acceptable use page explains how this tool expects to be used."
+        },
+        {
+          "title": "Recovering an original file",
+          "body": "Once metadata has been stripped or an original overwritten, it cannot be brought back. Keep your originals."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Synthid Remover",
+    "description": "Message form for scan results, feature requests, billing questions and privacy requests."
+  }
+}

@@ -1,0 +1,84 @@
+name = "shipsite-site-prj-9de59a62-4eb-synthid-remover"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-9de59a62-4eb-synthid-remover.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9de59a62-4eb"
+PAYMENT_PROVIDER = "stripe"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "synthid-remover-preview"
+database_id = "ce90e2e8-d919-411b-9156-4fe9af8f94a9"
+
+[env.preview]
+name = "shipsite-site-prj-9de59a62-4eb-synthid-remover-preview"
+workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "synthid-remover-preview"
+database_id = "ce90e2e8-d919-411b-9156-4fe9af8f94a9"
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-9de59a62-4eb-synthid-remover.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_9de59a62-4eb"
+PAYMENT_PROVIDER = "stripe"
+
+[env.production]
+name = "shipsite-site-prj-9de59a62-4eb-synthid-remover"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-9de59a62-4eb-synthid-remover.davidjw-deng-f9a.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9de59a62-4eb"
+PAYMENT_PROVIDER = "stripe"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "synthid-remover-production"
+database_id = "4c8003eb-e7fe-4e23-9ebb-f9907e01cfa2"

@@ -1,0 +1,1202 @@
+{
+  "title": "SynthID Remover – Free Online, Private, No Sign-Up",
+  "description": "Remove SynthID watermarks, C2PA Content Credentials and EXIF metadata from AI images in your browser. Free, no sign-up, nothing uploaded.",
+  "brandName": "Synthid Remover",
+  "domain": "synthid-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "SynthID Remover – Free Online, Private, No Sign-Up",
+      "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "SynthID Remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4126b3e05d90ec1e4462c34b1b7cb9952c8ff40f82fb7b74ed545135ae5b8bf1",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:9e99937b54ca1c6076bbac59d667b4bd83eab2d0fa823e6ad9d56e09bd8fa2b1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/remove-synthid-from-image/",
+      "contentKey": "remove-synthid-from-image",
+      "title": "Remove SynthID from Image – Free & In-Browser | Synthid Remover",
+      "description": "Scan an image for the SynthID watermark, C2PA and EXIF metadata, clean it and download the result at full resolution. Free, runs in your browser, no sign-up.",
+      "index": true,
+      "canonical": "/remove-synthid-from-image/",
+      "navLabel": "Image Remover",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/remove-synthid-from-image/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ef13c8be631e5faf02c9538b0b1a4e15db53c85c5bbc00625db1ecc873452e20",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:68e294cd6a8fc79b3949d0e4592683fa011603b303a71aa9888a4404807a5e85",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Synthid Remover",
+      "description": "Compare the free browser tool with Pro, Studio and the Batch Pass. Monthly or yearly billing, larger batches and bigger files, paid securely through Stripe.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f11dad7a3aacc89485a99e260793d61b9ed76b2506f8e8f17aa4f1473fb60c5b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f0b3656c0de081843820dcbdc6aa60188ba277ae786394f98d9d8e5b080fa1ab",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Synthid Remover",
+      "description": "Write to Synthid Remover about a scan result, a feature idea, a billing question or a privacy request. The message form reaches the site's owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0aeb2ace10c55891d23222d777dc3fdf22216de87270a7404214e2e20fa60d20",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cd32608562f72fa1fa1e61c31b7ab2eae6b797a003501460f951417f0fa4ea4e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/acceptable-use/",
+      "contentKey": "acceptable-use",
+      "title": "Acceptable Use – Synthid Remover",
+      "description": "What you may and may not do with Synthid Remover. Use it on images and audio you made or have the rights to, and keep it that way.",
+      "index": true,
+      "canonical": "/acceptable-use/",
+      "navLabel": "Acceptable Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/acceptable-use/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d2caefbb602199b0617363e38b5b2d4a80d89a01dc5d9a3db8abed1d5c54fe74",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:084ec7ff3c8b16f4e1215518accaf5bd885bd69464d9352686f8ec6252c9697a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Synthid Remover",
+      "description": "Synthid Remover processes your files in your browser. Nothing is uploaded, no account is needed, and this page lists the small amount of data the site itself handles.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "251b843ccca7678242e5b3887c32c0316cc555a1249a0da6c8cad360a384d0cd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f1748820955c127902e110e401bf2898f8aa63cb99e14681017ed7c4403931d6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Synthid Remover",
+      "description": "The terms that govern your use of Synthid Remover: what the service does, what plans cost, and the limits of our responsibility.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ddeeb796f95a4804c728907a0e5c03d014e26d83ac7a94e0be4a1ba7dab60485",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ca711e73aad5d0e955cc9ed5b2c3a4f4ad4bde60cd4bf9548f590a7de8d6a1c5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies – Synthid Remover",
+      "description": "The only cookies Synthid Remover sets are for keeping you signed in on a paid plan and privacy-friendly analytics. No ad trackers.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies – Synthid Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7cf36167e6360185813f000468ed6bee404e0453a7591f5c716a1ba4a898daa7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7f25b7392e01c3813d8ce3c902ed7e680b8f849c96c6f28ccc9c032e2680030b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Synthid Remover",
+      "description": "Full refund within 3 days of any charge on Synthid Remover. Cancel anytime to stop future charges. Here is how to request one.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Synthid Remover",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ca92508c07abb88eca3abd49581d9642370ce526edc4dcf14566a6c2f736d5f3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c52a400f769ee233c16380ec5b941da715e9cfb0242b5e6fa94aa425412d4601",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Image Remover",
+      "href": "/remove-synthid-from-image/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0f222b",
+    "surface": "#17333d",
+    "text": "#eaf2f4",
+    "accent": "#f2a33c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "what-it-removes",
+      "how-it-works",
+      "limits",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.36,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 70,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#0f222b",
+      "surface": "#17333d",
+      "text": "#eaf2f4",
+      "accent": "#f2a33c",
+      "secondary": "#7adfc8",
+      "gradient": {
+        "angle": 165,
+        "from": "#2a312d",
+        "to": "#534930"
+      },
+      "font": "\"Hanken Grotesk\", system-ui, sans-serif",
+      "headingFont": "\"Gabarito\", \"Hanken Grotesk\", sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "cards": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your image, minus the AI trail",
+      "lede": "Drop in an image, see what it carries, and download a clean file — free, in your browser, nothing uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line only, nothing above the tool",
+          "source": "tool"
+        },
+        {
+          "type": "tool",
+          "variant": "report deck: drop zone left, three signal-slot rows right, o",
+          "capability": "clean-image"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "what-it-removes"
+                    },
+                    {
+                      "type": "steps",
+                      "variant": "plain numbered steps at text size, no ornament digits",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "limits"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "media",
+                      "variant": "one column-width figure with a short caption",
+                      "source": "what-it-removes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one amber button saying the tool's own verb, linking back to",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/remove-synthid-from-image/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line naming the image variant, nothing abo"
+          },
+          {
+            "type": "tool",
+            "variant": "the home's report deck preset for images: image-only drop co",
+            "capability": "clean-image"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-it-reports"
+              },
+              {
+                "type": "steps",
+                "source": "how-it-works"
+              },
+              {
+                "type": "prose",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one amber button with the tool's own verb, linking to the re",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact pricing headline line"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side on one line, the recommended c",
+            "source": "plans"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "one comparison table grouped under small row headings, recom",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "source": "what-to-write",
+                    "capability": "send-contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/acceptable-use/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-is"
+              },
+              {
+                "type": "prose",
+                "source": "allowed"
+              },
+              {
+                "type": "prose",
+                "source": "not-allowed"
+              },
+              {
+                "type": "prose",
+                "source": "enforcement"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-short-version"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-handle"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-do-not-do"
+              },
+              {
+                "type": "prose",
+                "source": "your-rights"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "your-account"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-set"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-do-not-set"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-promise"
+              },
+              {
+                "type": "prose",
+                "source": "plans-covered"
+              },
+              {
+                "type": "prose",
+                "source": "after-3-days"
+              },
+              {
+                "type": "prose",
+                "source": "how-long"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line only, nothing above the tool",
+            "source": "tool"
+          },
+          {
+            "type": "tool",
+            "variant": "report deck: drop zone left, three signal-slot rows right, o",
+            "capability": "clean-image"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-it-removes"
+                      },
+                      {
+                        "type": "steps",
+                        "variant": "plain numbered steps at text size, no ornament digits",
+                        "source": "how-it-works"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "limits"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "one column-width figure with a short caption",
+                        "source": "what-it-removes"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one amber button saying the tool's own verb, linking back to",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "send-contact-message",
+      "title": "Contact form",
+      "summary": "联系表单：字段在浏览器端规整后经站点联系通道发给站长，状态行如实报告发送结果",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "消息仅用于回复，不加入任何营销列表",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Status line"
+        }
+      ],
+      "states": {
+        "idle": "表单空着，状态行不可见",
+        "working": "状态行显示 Sending…",
+        "success": "状态行确认已发送",
+        "error": "状态行说明失败与可重试",
+        "empty": "必填字段为空时指出缺哪个"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email 字段须含合法邮箱",
+          "message": "Enter a valid email address"
+        }
+      ],
+      "limits": {},
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "clean-image",
+      "title": "SynthID watermark remover",
+      "jtbd": "Scan an image in the visitor's browser for SynthID, C2PA and EXIF/XMP metadata, report each signal, strip all metadata, repair the visible corner watermark, and return a clean file at original resolution, with no upload and no sign-up.",
+      "inputs": [
+        {
+          "id": "sr-file",
+          "kind": "file",
+          "label": "Drop an image or choose one",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a 2–10 MB JPG or PNG generated by Gemini/Imagen, up to 100 MP"
+          }
+        }
+      ],
+      "output": {
+        "label": "Scan report and clean file",
+        "description": "Three signal rows (SynthID, C2PA, EXIF/XMP) each with found / not found / removed status, a repaired-image preview, and a Download clean file button at original resolution"
+      },
+      "acceptance": [
+        {
+          "id": "clean-png",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Nothing found"
+            },
+            {
+              "kind": "contains",
+              "value": "Download clean file"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "sr-file": {
+              "name": "clean.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        {
+          "id": "corrupt-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not a supported image"
+            }
+          ],
+          "files": {
+            "sr-file": {
+              "name": "broken.bin",
+              "mimeType": "application/octet-stream",
+              "base64": "bm90IGFuIGltYWdl"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is read and rewritten entirely in the browser; nothing is uploaded, and no account is needed."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Scan an image in the visitor's browser for SynthID, C2PA and EXIF/XMP metadata, report each signal, strip all metadata, repair the visible corner watermark, and return a clean file at original resolution, with no upload and no sign-up."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": null,
+  "assetPlan": [
+    {
+      "path": "/images/entities/signal-synthid-watermark.svg",
+      "subject": "SynthID watermark",
+      "purpose": "",
+      "alt": "SynthID watermark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-synthid-watermark",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-corner-watermark.svg",
+      "subject": "Visible corner watermark",
+      "purpose": "",
+      "alt": "Visible corner watermark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-corner-watermark",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-c2pa.svg",
+      "subject": "C2PA content credentials",
+      "purpose": "",
+      "alt": "C2PA content credentials",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-c2pa",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signal-exif-metadata.svg",
+      "subject": "EXIF / XMP metadata",
+      "purpose": "",
+      "alt": "EXIF / XMP metadata",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signal-exif-metadata",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/images-per-job.svg",
+      "subject": "Images per job",
+      "purpose": "",
+      "alt": "Images per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Images per job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-file-size.svg",
+      "subject": "Max file size",
+      "purpose": "",
+      "alt": "Max file size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Max file size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-resolution.svg",
+      "subject": "Max resolution",
+      "purpose": "",
+      "alt": "Max resolution",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Max resolution",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/video-clip-length.svg",
+      "subject": "Video clip length",
+      "purpose": "",
+      "alt": "Video clip length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Video clip length",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root {\n  --background: #0F222B;\n  --surface: #17333D;\n  --surface-alt: #1E3F4B;\n  --text: #EAF2F4;\n  --text-muted: #A9C2C9;\n  --accent: #F2A33C;\n  --on-accent: #10222B;\n  --clean: #7ADFC8;\n  --line: #2C4B57;\n  --radius: 14px;\n  --radius-control: 9px;\n}\nhtml { background: var(--background); color: var(--text); font-family: \"Hanken Grotesk\", system-ui, sans-serif; }\nh1, h2, h3 { font-family: \"Gabarito\", \"Hanken Grotesk\", sans-serif; letter-spacing: -0.01em; }\n::selection { background: var(--accent); color: var(--on-accent); }\na:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }\n \n.signal-slot { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; background: var(--surface-alt); border-radius: var(--radius-control); }\n.signal-slot[data-state=\"found\"] { box-shadow: inset 3px 0 0 var(--accent); }\n.signal-slot[data-state=\"clean\"] { box-shadow: inset 3px 0 0 var(--clean); }\n@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "send-contact-message",
+      "clean-image"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "SynthID Remover",
+          "href": "/"
+        },
+        {
+          "label": "Image Remover",
+          "href": "/remove-synthid-from-image/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Acceptable Use",
+          "href": "/acceptable-use/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Synthid Remover is an independent tool, not affiliated with Google. The first version strips metadata and repairs visible marks; it does not remove the invisible SynthID pixel signal, and the pages say so plainly.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
+}

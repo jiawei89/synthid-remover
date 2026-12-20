@@ -1,0 +1,348 @@
+{
+ "collection": "generators",
+ "observedAt": "2026-12-20T12:44:50.860Z",
+ "recordCount": 39,
+ "records": [
+  {
+   "name": "Google Veo 3 / Veo 3.1",
+   "fields": {
+    "media-type": "video",
+    "supported-formats": "MP4, WebM, MOV, AVI",
+    "visible-mark": "Google AI / Veo logo in the bottom-right corner"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "OpenAI Sora",
+   "fields": {
+    "media-type": "video",
+    "supported-formats": "MP4, WebM, MOV, AVI"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Runway Gen-3",
+   "fields": {
+    "media-type": "video",
+    "supported-formats": "MP4, WebM, MOV, AVI"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Kling AI",
+   "fields": {
+    "media-type": "video",
+    "supported-formats": "MP4, WebM, MOV, AVI"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Pika Labs",
+   "fields": {
+    "media-type": "video",
+    "supported-formats": "MP4, WebM, MOV, AVI"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Google Imagen 3",
+   "fields": {
+    "media-type": "image",
+    "supported-formats": "JPEG, PNG, WebP, GIF"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Midjourney",
+   "fields": {
+    "media-type": "image",
+    "supported-formats": "JPEG, PNG, WebP, GIF"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "DALL-E 3",
+   "fields": {
+    "media-type": "image",
+    "supported-formats": "JPEG, PNG, WebP, GIF"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Stable Diffusion",
+   "fields": {
+    "media-type": "image",
+    "supported-formats": "JPEG, PNG, WebP, GIF"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Adobe Firefly",
+   "fields": {
+    "media-type": "image",
+    "supported-formats": "JPEG, PNG, WebP, GIF",
+    "watermark-layers": "Adobe Content Credentials, XMP history",
+    "cleanup-path": "Deterministic local C2PA & XMP strip (0 B)",
+    "watermark-metadata-layers": "Adobe Content Credentials, XMP history"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Google MusicFX",
+   "fields": {
+    "media-type": "audio",
+    "supported-formats": "MP3, WAV, FLAC, OGG"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Suno AI",
+   "fields": {
+    "media-type": "audio",
+    "supported-formats": "MP3, WAV, FLAC, OGG"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Udio",
+   "fields": {
+    "media-type": "audio",
+    "supported-formats": "MP3, WAV, FLAC, OGG"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "ElevenLabs",
+   "fields": {
+    "media-type": "audio",
+    "supported-formats": "MP3, WAV, FLAC, OGG"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Mubert",
+   "fields": {
+    "media-type": "audio",
+    "supported-formats": "MP3, WAV, FLAC, OGG"
+   },
+   "sourceUrl": "https://nosynthid.com/"
+  },
+  {
+   "name": "Google Gemini",
+   "fields": {
+    "watermark-layers": "Visible sparkle, C2PA, IPTC, SynthID pixels",
+    "cleanup-path": "Reverse-alpha + 0 B metadata locally; opt-in Deep Mode",
+    "watermark-metadata-layers": "Visible sparkle, C2PA, IPTC, SynthID pixels"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google Imagen",
+   "fields": {
+    "versions": "2–4",
+    "watermark-layers": "C2PA Content Credentials, SynthID pixels",
+    "cleanup-path": "C2PA stripped locally; opt-in Deep Mode (SDXL + BW12)"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Nano Banana",
+   "fields": {
+    "variants": "Pro",
+    "watermark-layers": "Corner sparkle, C2PA, IPTC, invisible SynthID",
+    "cleanup-path": "Reverse-alpha sparkle repair locally; opt-in Deep Mode"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google Veo",
+   "fields": {
+    "versions": "2 & 3",
+    "watermark-layers": "Veo corner badge, MP4 metadata, frame/audio SynthID",
+    "cleanup-path": "Corner mask + Cloud HD or Deep Video up to 30s"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google AI Studio / Vertex",
+   "fields": {
+    "watermark-layers": "C2PA manifest, XMP/IPTC, SynthID",
+    "cleanup-path": "Metadata stripped to 0 B; 1:1 re-encode / Deep Mode",
+    "watermark-metadata-layers": "C2PA manifest, XMP/IPTC, SynthID"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google ImageFX & Whisk",
+   "fields": {
+    "watermark-layers": "IPTC DigitalSourceType, C2PA, SynthID",
+    "cleanup-path": "IPTC & C2PA stripped locally; opt-in Deep Mode",
+    "watermark-metadata-layers": "IPTC DigitalSourceType, C2PA, SynthID"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google Photos Reimagine",
+   "fields": {
+    "watermark-layers": "IPTC edited-with-AI, C2PA, SynthID",
+    "cleanup-path": "IPTC & C2PA stripped locally; opt-in Deep Mode",
+    "watermark-metadata-layers": "IPTC edited-with-AI, C2PA, SynthID"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "ChatGPT / GPT Image",
+   "fields": {
+    "watermark-layers": "OpenAI C2PA (JUMBF), PNG/WebP metadata",
+    "cleanup-path": "Deterministic local C2PA & metadata strip (0 B)",
+    "watermark-metadata-layers": "OpenAI C2PA (JUMBF), PNG/WebP metadata"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Midjourney / SD / ComfyUI",
+   "fields": {
+    "watermark-layers": "PNG prompt chunks, EXIF/XMP",
+    "cleanup-path": "Local prompt & parameter chunk strip",
+    "watermark-metadata-layers": "PNG prompt chunks, EXIF/XMP"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google SynthID checker",
+   "fields": {
+    "hidden-signal": "Pixel watermark",
+    "original-file": "Detected",
+    "after-removesynthid": "Clean"
+   },
+   "sourceUrl": "https://removesynthid.io/"
+  },
+  {
+   "name": "C2PA verifier",
+   "fields": {
+    "hidden-signal": "Content Credentials",
+    "original-file": "Present",
+    "after-removesynthid": "Removed"
+   },
+   "sourceUrl": "https://removesynthid.io/"
+  },
+  {
+   "name": "AI image detector",
+   "fields": {
+    "hidden-signal": "AI probability",
+    "original-file": "99% AI",
+    "after-removesynthid": "Not flagged"
+   },
+   "sourceUrl": "https://removesynthid.io/"
+  },
+  {
+   "name": "Platform upload scan",
+   "fields": {
+    "hidden-signal": "“Made with AI”",
+    "original-file": "Labeled",
+    "after-removesynthid": "No label"
+   },
+   "sourceUrl": "https://removesynthid.io/"
+  },
+  {
+   "name": "Google Imagen 2–4",
+   "fields": {
+    "watermark-metadata-layers": "C2PA Content Credentials, SynthID pixels",
+    "cleanup-path": "C2PA stripped locally; opt-in Deep Mode (SDXL + BW12)"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Nano Banana / Pro",
+   "fields": {
+    "watermark-metadata-layers": "Corner sparkle, C2PA, IPTC, invisible SynthID",
+    "cleanup-path": "Reverse-alpha sparkle repair locally; opt-in Deep Mode"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Google Veo 2 & 3",
+   "fields": {
+    "watermark-metadata-layers": "Veo corner badge, MP4 metadata, frame/audio SynthID",
+    "cleanup-path": "Corner mask + Cloud HD or Deep Video up to 30s"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Apple Image Playground",
+   "fields": {
+    "watermark-metadata-layers": "EXIF / IPTC / Apple metadata",
+    "cleanup-path": "Local metadata & EXIF strip (0 B)"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "NVIDIA Cosmos & Cameras",
+   "fields": {
+    "watermark-metadata-layers": "Container tags, EXIF, camera model, GPS",
+    "cleanup-path": "Local EXIF, GPS & container tag strip (0 B)"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Zero Server Uploads (Quick Local Mode)",
+   "fields": {
+    "synthidcleaner": "✓ Offline local cleaning + opt-in GPU processing",
+    "cloud-watermark-sites": "✗ Cloud upload required",
+    "manual-screenshot": "✓ Local",
+    "exiftool-comfyui": "✓ Local"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Invisible SynthID Removal",
+   "fields": {
+    "synthidcleaner": "✓ Deep Mode (3/3 controlled images & Veo cleared)",
+    "cloud-watermark-sites": "△ Varies; rarely verified",
+    "manual-screenshot": "✗ Survives screenshots",
+    "exiftool-comfyui": "△ Complex manual pipeline"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Strips C2PA, EXIF, XMP & GPS",
+   "fields": {
+    "synthidcleaner": "✓ Verified 0 B re-scan",
+    "cloud-watermark-sites": "△ Varies",
+    "manual-screenshot": "✓ Flattens file",
+    "exiftool-comfyui": "✓ Yes"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Visible Corner Watermark Cleanup",
+   "fields": {
+    "synthidcleaner": "✓ Reverse-alpha images · Fast Cloud HD up to 30s · Deep Video up to 30s",
+    "cloud-watermark-sites": "✓ Usually",
+    "manual-screenshot": "✗ Still visible",
+    "exiftool-comfyui": "✗ Manual setup"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Native Resolution Preserved",
+   "fields": {
+    "synthidcleaner": "✓ Full pixel size",
+    "cloud-watermark-sites": "△ Free downscales",
+    "manual-screenshot": "✗ Screen-limited",
+    "exiftool-comfyui": "✓ Full size"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  },
+  {
+   "name": "Works on iPhone / Android",
+   "fields": {
+    "synthidcleaner": "✓ Instant in browser",
+    "cloud-watermark-sites": "✓ Browser",
+    "manual-screenshot": "✓ Built-in",
+    "exiftool-comfyui": "✗ Desktop only"
+   },
+   "sourceUrl": "https://synthidcleaner.com/"
+  }
+ ]
+}
