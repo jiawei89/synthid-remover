@@ -30,7 +30,7 @@
         },
         {
           "title": "Studio yearly — $150 a year",
-          "body": "The same 100 images per job as monthly Studio, at $150 a year — $12.50 a month, about 17% below the monthly rate. Billed once a year."
+          "body": "The same 100 images per job as monthly Studio, at $150 a year, billed up front for the whole year."
         },
         {
           "title": "Batch Pass — $9 once",
@@ -107,8 +107,7 @@
             "status": "working",
             "observedAt": "2026-12-20"
           }
-        ],
-        "lastCheckedAt": "2026-12-20"
+        ]
       }
     },
     {

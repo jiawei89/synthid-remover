@@ -55,7 +55,7 @@ export function Band({ section, t }: { section: PageSection; t: UiStrings }) {
             {section.steps.map((step) => (
               <li key={step.title}>
                 <strong>{step.title}</strong>
-                <span>{step.body}</span>
+                <span><RichBody body={step.body} /></span>
               </li>
             ))}
           </ol>
@@ -89,7 +89,7 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
           {section.steps.map((step) => (
             <li key={step.title}>
               <strong>{step.title}</strong>
-              <span>{step.body}</span>
+              <span><RichBody body={step.body} /></span>
             </li>
           ))}
         </ol>
