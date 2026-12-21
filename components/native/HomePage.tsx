@@ -28,7 +28,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.heroText ? <div className="sr-hero-intro"><RichBody body={content.heroText} /></div> : null}
         </section>
 
-        {tool ? <Band section={tool} t={t} /> : null}
+        {tool ? <Band section={tool} t={t} id="how-it-works" /> : null}
 
         <ColsRow
           left={stack.map((section) => <StackSection key={section.id} section={section} t={t} />)}
