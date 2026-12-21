@@ -112,6 +112,7 @@
       {
         "@type": "SoftwareApplication",
         "applicationCategory": "UtilitiesApplication",
+        "dateModified": "2026-12-20",
         "description": "Scans images in the browser for the SynthID watermark, C2PA metadata and EXIF/XMP tags, removes the metadata, repairs the visible corner watermark and returns a clean file at the original resolution.",
         "name": "Synthid Remover",
         "offers": {
