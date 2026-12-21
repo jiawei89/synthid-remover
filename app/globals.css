@@ -75,7 +75,7 @@ p { text-wrap: pretty; }
   font-weight: 700; padding: 0.7rem 1.1rem; border-radius: 0 0 var(--radius-control) 0;
   text-decoration: none;
 }
-.sr-skip:focus { left: 0; }
+.sr-skip:focus { left: 0; top: 0; }
 
 .sr-header { padding-block: 0.85rem; }
 .sr-header-row {
@@ -217,7 +217,9 @@ p { text-wrap: pretty; }
 .sr-table th, .sr-table td {
   padding: 0.68rem 0.8rem; text-align: left; border-top: 1px solid var(--line);
   vertical-align: top;
+  min-width: 6rem;
 }
+.sr-table th:first-child, .sr-table td:first-child { min-width: 8rem; }
 .sr-table thead th { border-top: 0; color: var(--text-muted); font-size: 0.88rem; font-weight: 600; }
 .sr-table tbody td:first-child { font-weight: 600; color: var(--text); }
 .sr-table tbody td { color: var(--text-muted); }

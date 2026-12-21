@@ -302,6 +302,26 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
   return out.slice(0, MAX_FROZEN_CITATIONS);
 }
 
+/** The page's own last-updated date from its JSON-LD: the top-level
+ *  dateModified when the schema is a single record (legal pages) and the
+ *  latest one inside its nodes when it is an @graph (home's
+ *  SoftwareApplication carries it there). Mirrors the schema scan in
+ *  PageRenderer's latestCheckedAt, so both read the same field the same way. */
+export function pageDateModified(schema: unknown): string | null {
+  const dates: string[] = [];
+  const scan = (value: unknown): void => {
+    if (Array.isArray(value)) { value.forEach(scan); return; }
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+      if (key === "dateModified" && typeof child === "string") dates.push(child);
+      scan(child);
+    }
+  };
+  scan(schema);
+  dates.sort();
+  return dates.at(-1) ?? null;
+}
+
 export function buildSiteConfig(config: SiteConfig): string {
   return JSON.stringify(config, null, 2);
 }

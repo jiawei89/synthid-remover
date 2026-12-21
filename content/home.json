@@ -173,6 +173,7 @@
         "name": "SynthID Remover",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web browser",
+        "dateModified": "2026-12-20",
         "description": "Scans images for SynthID watermarks, C2PA content credentials and EXIF/XMP metadata, strips them, repairs visible corner watermarks, and returns a clean file at the original resolution. Runs in the browser; no upload and no sign-up.",
         "offers": {
           "@type": "Offer",
