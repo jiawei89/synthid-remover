@@ -33,7 +33,7 @@
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "We may update these terms as the service changes. The date at the top of this page shows the current version, and continued use of the site after a change means you accept it. Questions go through the [contact page](/contact/)."
+      "body": "We may update these terms as the service changes. The date at the top of this page shows the current version, and continued use of the site after a change means you accept it. Questions go through the [contact page](/contact/) or to hello@synthid-remover.online."
     }
   ],
   "schema": {
@@ -43,7 +43,8 @@
     "dateModified": "2026-12-20",
     "publisher": {
       "@type": "Organization",
-      "name": "Synthid Remover"
+      "name": "Synthid Remover",
+      "email": "hello@synthid-remover.online"
     }
   }
 }

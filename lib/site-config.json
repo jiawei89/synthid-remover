@@ -1184,6 +1184,10 @@
           "href": "/contact/"
         },
         {
+          "label": "hello@synthid-remover.online",
+          "href": "mailto:hello@synthid-remover.online"
+        },
+        {
           "label": "Acceptable Use",
           "href": "/acceptable-use/"
         },
@@ -1222,5 +1226,6 @@
       "domain": "synthid-remover.online"
     }
   },
-  "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
+  "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs",
+  "contactEmail": "hello@synthid-remover.online"
 }
