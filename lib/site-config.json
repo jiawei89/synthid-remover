@@ -1222,6 +1222,7 @@
   },
   "analyticsTags": {
     "ga4": "G-QWVBDDKML7",
+    "gtm": "GTM-P675GXNP",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "synthid-remover.online"
