@@ -171,6 +171,27 @@ export function publicHostRedirect(request, env) {
   return url.href;
 }
 
+// Once the site lives on its own domain, its workers.dev address is a leftover
+// entry point (old links, bookmarks, cards). Production answers that host with
+// a redirect to the same path and query on NEXT_PUBLIC_SITE_URL — 301 for
+// GET/HEAD, 308 for anything else so a POST keeps its body. The preview and
+// any dev Worker (SHIPSITE_ENVIRONMENT "preview") never redirect.
+export function workersDevRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  let url;
+  try { url = new URL(request.url); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || !site.hostname.includes(".") ||
+      /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  url.protocol = "https:";
+  url.hostname = site.hostname;
+  url.port = "";
+  return url.href;
+}
+
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
 async function retainedStyle(request, response, env, ctx) {
@@ -202,6 +223,8 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const workersDev = workersDevRedirect(request, env);
+    if (workersDev) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: workersDev, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const apiUrl = new URL(request.url);

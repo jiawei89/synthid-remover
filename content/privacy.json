@@ -37,7 +37,7 @@
     {
       "id": "your-rights",
       "title": "Your choices and rights",
-      "body": "You can use the entire free tool without giving any personal data. You can block or delete cookies in your browser at any time. To ask what we hold about you, or to have a message or payment record deleted, write to us via the [contact page](/contact/) and we will action it. Paid subscriptions are governed by the [terms of service](/terms/)."
+      "body": "You can use the entire free tool without giving any personal data. You can block or delete cookies in your browser at any time. To ask what we hold about you, or to have a message or payment record deleted, write to us at [hello@synthid-remover.online](mailto:hello@synthid-remover.online) or via the [contact page](/contact/) and we will action it. Paid subscriptions are governed by the [terms of service](/terms/)."
     },
     {
       "id": "your-files",
@@ -51,7 +51,8 @@
     "headline": "Privacy policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Synthid Remover"
+      "name": "Synthid Remover",
+      "email": "hello@synthid-remover.online"
     }
   }
 }

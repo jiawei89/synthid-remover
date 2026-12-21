@@ -2,7 +2,7 @@
   "title": "Contact Synthid Remover",
   "description": "Write to Synthid Remover about a scan result, a feature idea, a billing question or a privacy request. The message form reaches the site's owner directly.",
   "h1": "Contact Synthid Remover",
-  "heroText": "This site is run independently by its owner. The message form below goes straight to that inbox — no ticket system, no bot. Tell us what you were doing and we will read it and reply.",
+  "heroText": "This site is run independently by its owner. The message form below goes straight to that inbox — no ticket system, no bot. Tell us what you were doing and we will read it and reply. Prefer email? Write to [hello@synthid-remover.online](mailto:hello@synthid-remover.online) — the same inbox, no form.",
   "ctas": [],
   "sections": [
     {
@@ -48,6 +48,11 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact Synthid Remover",
-    "description": "Message form for scan results, feature requests, billing questions and privacy requests."
+    "description": "Message form for scan results, feature requests, billing questions and privacy requests.",
+    "about": {
+      "@type": "Organization",
+      "name": "Synthid Remover",
+      "email": "hello@synthid-remover.online"
+    }
   }
 }

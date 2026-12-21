@@ -8,7 +8,7 @@
     {
       "id": "the-promise",
       "title": "The promise",
-      "body": "If a plan is not for you, tell us within 7 days of the charge and we refund it in full, no questions asked. This covers the first $1 month for new customers, every Pro and Studio renewal, and the Batch Pass. Requests go through the message form on our [contact page](/contact/) — include the email you paid with."
+      "body": "If a plan is not for you, tell us within 7 days of the charge and we refund it in full, no questions asked. This covers the first $1 month for new customers, every Pro and Studio renewal, and the Batch Pass. Requests go through the message form on our [contact page](/contact/) or to hello@synthid-remover.online — include the email you paid with."
     },
     {
       "id": "plans-covered",
@@ -62,7 +62,8 @@
         "headline": "Refund policy",
         "publisher": {
           "@type": "Organization",
-          "name": "Synthid Remover"
+          "name": "Synthid Remover",
+          "email": "hello@synthid-remover.online"
         }
       },
       {
