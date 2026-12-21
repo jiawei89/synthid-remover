@@ -95,7 +95,7 @@
     },
     {
       "question": "Which images carry a SynthID watermark?",
-      "answer": "Images created with Google's AI tools, such as Gemini, get the invisible watermark added the moment they are generated. Other AI tools may carry C2PA Content Credentials or plain EXIF/XMP tags instead — the scan reports whatever the file actually contains. If your file came from Gemini, the [Gemini Watermark Remover](/gemini-watermark-remover/) is the same cleaner preset for Gemini files."
+      "answer": "The scan reports what your file actually carries. Images from other AI tools may hold C2PA Content Credentials or plain EXIF/XMP tags instead — the scan names each signal it finds."
     },
     {
       "question": "Will cleaning change how the image looks?",
@@ -145,7 +145,7 @@
             "name": "Which images carry a SynthID watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Images created with Google's AI tools, such as Gemini, get the invisible watermark added the moment they are generated."
+              "text": "The scan reports what the file actually carries; other AI tools may hold C2PA Content Credentials or plain EXIF/XMP tags instead."
             }
           }
         ]
