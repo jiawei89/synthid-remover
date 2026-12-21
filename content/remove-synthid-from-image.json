@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Remove SynthID now",
-      "href": "/remove-synthid-from-image/",
+      "href": "#tool",
       "primary": true
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "start",
       "title": "Clean your first image",
-      "body": "The scan, the clean-up and the download all sit at the top of this page. Pick your image and see what the file has been carrying."
+      "body": "Pick your image at the top of the page and see what the file has been carrying."
     }
   ],
   "faq": [

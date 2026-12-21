@@ -2,7 +2,7 @@
   "title": "SynthID Remover – Free Online, Private, No Sign-Up",
   "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
   "h1": "Synthid Remover: clean the SynthID watermark from your images",
-  "heroText": "Drop in an AI-generated image and clean it on this page. SynthID Remover scans for the SynthID watermark, C2PA content credentials and EXIF metadata, strips every signal it finds, repairs the visible corner watermark, and hands back a clean file at the original resolution. The image never leaves your browser, there is no sign-up, and cleaning is free with no per-image limit.",
+  "heroText": "Drop in an AI-generated image and clean it on this page. Everything runs in your browser: the image never leaves your device, there is no sign-up, and cleaning is free with no per-image limit. What the tool finds and removes is listed in full just below.",
   "ctas": [
     {
       "label": "Clean an image now",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Clean an image without uploading it",
-      "body": "The tool below runs entirely in your browser. Pick an image, get a scan report, then download the cleaned file — the original file never touches a server.",
+      "body": "The tool below runs entirely in your browser. Pick an image, get a scan report, then download the cleaned file — the original file never touches a server. Want the detail behind each stage? The [step-by-step guide](/remove-synthid-from-image/) covers how the cleaning works end to end.",
       "steps": [
         {
           "title": "1. Choose your image",
@@ -109,29 +109,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "how-it-works",
-      "title": "How the cleaning works",
-      "body": "Everything happens on your device, which is why it is free and why there is no queue.",
-      "steps": [
-        {
-          "title": "Local scan",
-          "body": "The browser reads the file's pixel data and its metadata blocks and checks them for the SynthID watermark, C2PA records and EXIF/XMP tags. No upload, so nothing to intercept and nothing retained."
-        },
-        {
-          "title": "Metadata strip",
-          "body": "The tool rebuilds the file without any metadata blocks, which also removes the AI image detector signals some platforms read straight from the file."
-        },
-        {
-          "title": "Corner repair",
-          "body": "Where a visible badge sits, the marked corner is repaired from the surrounding pixels so the image reads as one continuous picture."
-        },
-        {
-          "title": "Full-resolution output",
-          "body": "You get the same dimensions and the same image quality you started with. The tool never resizes or recompresses your picture to shrink it."
-        }
-      ]
     },
     {
       "id": "limits",
