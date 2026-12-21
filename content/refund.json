@@ -13,11 +13,11 @@
     {
       "id": "plans-covered",
       "title": "What each plan costs and how it refunds",
-      "body": "Every paid option on the [pricing page](/pricing/) carries the same 7-day refund promise:",
+      "body": "Here is what each paid option costs, all of it covered by the promise above. Full plan details live on the [pricing page](/pricing/):",
       "items": [
         {
           "title": "Pro",
-          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. New customers pay $1 for their first month; that first $1 is refunded in full if you ask within 7 days."
+          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. New customers pay $1 for their first month, under the same promise above."
         },
         {
           "title": "Studio",
@@ -25,7 +25,7 @@
         },
         {
           "title": "Batch Pass",
-          "body": "$9 once for 30 days, 50 files per job. Refundable within 7 days of purchase whether you have used it or not."
+          "body": "$9 once for 30 days, 50 files per job. Covered by the promise above, whether you have used it or not."
         }
       ]
     },
