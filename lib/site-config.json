@@ -1216,7 +1216,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-QWVBDDKML7"
+    "ga4": "G-QWVBDDKML7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "synthid-remover.online"
+    }
   },
   "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
 }
