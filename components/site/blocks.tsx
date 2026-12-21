@@ -43,10 +43,12 @@ function inlineLinks(body: string, keyBase: number): ReactNode[] {
   return parts;
 }
 
-/** A full-width prose band: heading, body, optional numbered steps. */
-export function Band({ section, t }: { section: PageSection; t: UiStrings }) {
+/** A full-width prose band: heading, body, optional numbered steps. `id`
+ *  gives the band its jump anchor when the section's own id is not the one
+ *  links point at (the home's how-it-works band). */
+export function Band({ section, t, id }: { section: PageSection; t: UiStrings; id?: string }) {
   return (
-    <section className="sr-section">
+    <section className="sr-section" id={id}>
       <div className="sr-band">
         <h2>{section.title}</h2>
         <div className="sr-prose"><RichBody body={section.body} /></div>
