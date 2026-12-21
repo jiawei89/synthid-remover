@@ -80,7 +80,7 @@ export function ColsRow({ left, figure }: { left: ReactNode; figure?: ReactNode 
 /** One prose section inside the stack. */
 export function StackSection({ section, t }: { section: PageSection; t: UiStrings }) {
   return (
-    <article className="sr-block">
+    <article className="sr-block" id={section.id}>
       <h2>{section.title}</h2>
       <div className="sr-prose"><RichBody body={section.body} /></div>
       {section.table ? <DataTable table={section.table} t={t} /> : null}
@@ -155,7 +155,7 @@ export function Faq({ items, t }: { items: { question: string; answer: string }[
  *  verb, pointing at this page's tool. */
 export function Closing({ section, cta, href }: { section: PageSection; cta: { label: string }; href: string }) {
   return (
-    <section className="sr-closing">
+    <section className="sr-closing" id={section.id}>
       <h2>{section.title}</h2>
       <div className="sr-prose sr-closing-prose"><RichBody body={section.body} /></div>
       <a className="sr-primary" href={href}>{cta.label}</a>
