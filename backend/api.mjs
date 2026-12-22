@@ -31,8 +31,14 @@ const ENC = new TextEncoder();
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
+// `extra` carries Set-Cookie lines as plain strings (cookieLine()); the Workers
+// runtime only accepts a sequence of [name, value] pairs in a headers init, so
+// each string line is wrapped here — a bare string in the array threw
+// "Incorrect type: the provided value is not of type 'Sequence'" and turned the
+// OAuth start, callback and logout redirects into 500s (production tail,
+// 2026-12-22). Duplicated set-cookie names are kept: the sequence init appends.
 const redirect = (location, status = 302, extra = []) =>
-  new Response(null, { status, headers: [["location", location], ...extra] });
+  new Response(null, { status, headers: [["location", location], ...extra.map((line) => (Array.isArray(line) ? line : ["set-cookie", line]))] });
 
 const hex = (bytes = 8) => [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -272,19 +278,24 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     }
     const returnTo = sameOriginReturn(apiUrl.searchParams.get("returnTo"), origin) ?? "/";
     const state = hex(16);
+    const nonce = hex(16);
     const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
     auth.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
     auth.searchParams.set("response_type", "code");
     auth.searchParams.set("scope", "openid email profile");
     auth.searchParams.set("state", state);
+    auth.searchParams.set("nonce", nonce);
     auth.searchParams.set("prompt", "select_account");
-    return redirect(auth.toString(), 302, [cookieLine(STATE_COOKIE, state, 600), cookieLine(RETURN_COOKIE, returnTo, 600, false)]);
+    return redirect(auth.toString(), 302, [cookieLine(STATE_COOKIE, `${state}.${nonce}`, 600), cookieLine(RETURN_COOKIE, returnTo, 600, false)]);
   }
 
   if (path === "/api/auth/google/callback" && method === "GET") {
     const code = apiUrl.searchParams.get("code");
     if (!code) return json({ error: "invalid_code" }, 400);
+    // CSRF: the state the visitor carries back must be the one we issued.
+    const [expectedState, expectedNonce] = (cookieOf(request, STATE_COOKIE) ?? "").split(".");
+    if (!expectedState || apiUrl.searchParams.get("state") !== expectedState) return json({ error: "invalid_state" }, 400);
     if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !db) return json({ error: "google_auth_not_configured" }, 503);
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -301,9 +312,11 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     const idToken = tokens?.id_token?.split(".")[1];
     if (!tokenRes.ok || !idToken) return json({ error: "invalid_code" }, 400);
     let claims = {};
-    try { claims = JSON.parse(atob(idToken.replace(/-/g, "+").replace(/_/g, "/"))); } catch { return json({ error: "invalid_code" }, 400); }
+    const b64 = idToken.replace(/-/g, "+").replace(/_/g, "/");
+    try { claims = JSON.parse(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4))); } catch { return json({ error: "invalid_code" }, 400); }
     const email = String(claims.email ?? "");
     if (!email) return json({ error: "invalid_code" }, 400);
+    if (expectedNonce && claims.nonce !== expectedNonce) return json({ error: "invalid_nonce" }, 400);
     const token = hex(24);
     await db.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, user_name, user_picture, expires_at, created_at) VALUES (?,?,?,?,?,?,?,?)")
       .bind(`acc_${hex(8)}`, await sha256hex(token), String(claims.sub ?? ""), email, String(claims.name ?? ""), /^https:\/\//.test(String(claims.picture ?? "")) ? String(claims.picture) : null, new Date(Date.now() + 30 * 86400e3).toISOString(), now())
