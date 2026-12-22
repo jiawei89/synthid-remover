@@ -252,6 +252,7 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
   const preview = result?.url ?? sourceUrl;
 
   return (
+    <>
     <section
       id={id}
       className="sr-tool"
@@ -309,7 +310,6 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             onChange={(e) => handleFile(e.target.files && e.target.files[0])}
           />
         </div>
-          <ProExampleCard t={t} />
         </div>
 
         <div className="sr-signal-rows" aria-live="polite">
@@ -421,5 +421,7 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
         {t.freeLimitNote} <a href="/pricing/">{t.planRaiseNote}</a>
       </p>
     </section>
+    <ProExampleCard t={t} />
+    </>
   );
 }
