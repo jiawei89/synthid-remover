@@ -100,6 +100,14 @@ const primary = {
   freeLimitNote: "Free plan: 1 image per job, up to 50 MB and 40 MP.",
   planRaiseNote: "Paid plans raise this to 20 images per job, 100 MB and 100 MP.",
   batchNoteLine: "Dropped more than one image? The free tool cleans one image per job.",
+  // Homepage Pro example card (Pro intro offer, pro-monthly-intro)
+  proExampleEyebrow: "Pro example",
+  proExampleTitle: "What Pro adds",
+  proExampleBatch: "Folder batch — clean up to 20 images in one job, download them as a ZIP",
+  proExampleFiles: "Bigger files — up to 100 MB and 100 MP per image",
+  proExampleVideo: "Video metadata cleaning — video files up to 60 seconds",
+  proExampleCta: "Get Pro — $1 first month",
+  proExampleTerms: "then $7/month",
   // Pricing page, free-first launch
   planLive: "Live today",
   planComingSoon: "Coming soon",

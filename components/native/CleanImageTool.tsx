@@ -6,6 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import ProExampleCard from "@/components/native/ProExampleCard";
 import {
   cleanImage,
   detectCornerBadge,
@@ -270,6 +271,7 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
       }
     >
       <div className="sr-tool-body">
+        <div className="sr-tool-lede">
         <div
           className={`sr-drop${dragOver ? " drag-over" : ""}`}
           onDragOver={(e) => {
@@ -306,6 +308,8 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             className="sr-file-input"
             onChange={(e) => handleFile(e.target.files && e.target.files[0])}
           />
+        </div>
+          <ProExampleCard t={t} />
         </div>
 
         <div className="sr-signal-rows" aria-live="polite">
