@@ -63,6 +63,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Optional short paragraph rendered after the steps (home's remove-synthid band). */
+  closing?: string;
 };
 
 export type PageContent = {

@@ -40,6 +40,26 @@
       ]
     },
     {
+      "id": "remove-synthid",
+      "title": "How to remove SynthID from an image in three steps",
+      "body": "",
+      "closing": "This page is the tool itself — the cleaner you just read about sits at the top of it. Try the removal right here: it is free, there is no sign-up, and your image never leaves your browser.",
+      "steps": [
+        {
+          "title": "1. Drop your image into the tool above",
+          "body": "It scans for SynthID, C2PA credentials and EXIF/XMP without uploading anything."
+        },
+        {
+          "title": "2. Read the scan report",
+          "body": "The report confirms what markings were found before anything is cleaned."
+        },
+        {
+          "title": "3. Click clean and download the file",
+          "body": "Full resolution is preserved, and the watermark pattern and metadata are stripped."
+        }
+      ]
+    },
+    {
       "id": "what-it-removes",
       "title": "What it finds and what it removes",
       "body": "AI-generated images can carry four kinds of marks. Google's SynthID embeds an invisible watermark into images made with its models, designed to survive cropping, filters and compression ([Google DeepMind](https://deepmind.google/technologies/synthid/)). Images may also carry C2PA Content Credentials, an open provenance standard adopted by Adobe, Google, OpenAI and others ([C2PA](https://c2pa.org/)), plus ordinary EXIF/XMP metadata written by the camera or the app that made the file.",
