@@ -2,8 +2,8 @@
   "title": "Gemini Watermark Remover – Clean Gemini Images Online",
   "description": "Remove the visible Gemini watermark and strip SynthID-related metadata from Gemini-generated images, right in your browser. Private, free to try, no sign-up.",
   "h1": "Gemini Watermark Remover",
-  "toolHint": "直接使用本页内的浏览器内 Gemini/SynthID 清除工具：扫描并去除角标、C2PA 与 EXIF，无需上传",
-  "faqHeading": "常见问题",
+  "toolHint": "Use the in-browser Gemini/SynthID cleaner on this page: scan and remove the badge, C2PA and EXIF metadata — nothing is uploaded.",
+  "faqHeading": "Frequently asked questions",
   "heroText": "Images generated in Google Gemini carry provenance marks: an invisible SynthID pattern woven into the pixels and, on some outputs, a visible corner badge. This page's cleaner is preset for exactly those files — drop in your image, see what the scan finds, clean it and download, all in your browser with nothing uploaded.",
   "ctas": [
     {
@@ -29,36 +29,36 @@
     },
     {
       "id": "two-different-marks",
-      "title": "Gemini 图片上的可见角标与不可见 SynthID 的区别",
-      "body": "在 Gemini（Imagen 或 Nano Banana）里生成一张图，Google 会在生成那一刻写入几类不同的标记，很多搜 gemini image watermark remover 的人把它们混为一谈，其实它们是不同的处理对象。\n\n**可见角标**是像素层面的编辑：一个小徽章画在图片角落，裁剪或截图能去掉它，但画面也被破坏。**不可见 SynthID** 则是织进像素的水印信号，设计上抗裁剪、抗滤波、抗压缩，肉眼完全看不到；同一文件通常还带 C2PA 内容凭证与 EXIF/XMP 元数据。想 remove gemini watermark，就要分别处理这几层：角标从周围像素重建修复，元数据完整剥离，不可见信号由扫描报告如实呈现——这正是本页工具在一步里做完的事。"
+      "title": "The visible Gemini badge vs. the invisible SynthID watermark",
+      "body": "When you generate an image in Gemini — through Imagen or Nano Banana — Google writes several different marks at the moment of generation. Many people searching gemini image watermark remover lump them together, but they are distinct things to handle.\n\n**The visible badge** is an edit at the pixel level: a small badge drawn in a corner of the picture. Cropping or screenshotting removes it, but it also damages the image. **The invisible SynthID** is a watermark signal woven into the pixels, designed to survive cropping, filtering and compression — completely invisible to the eye. The same file usually also carries C2PA content credentials and EXIF/XMP metadata. To remove a Gemini watermark you handle each layer separately: the badge is repaired by rebuilding it from the surrounding pixels, the metadata is stripped completely, and the invisible signal is reported honestly by the scan — which is exactly what the tool on this page does in a single step."
     },
     {
       "id": "gemini-worked-example-zh",
-      "title": "在页内工具上跑一个真实 Gemini 图片的清除示例",
-      "body": "下面用一张典型的 Gemini 输出走完整流程——从放进工具到复核结果，全程一屏、不离开本页、不把文件交给任何服务器。",
+      "title": "A worked example: cleaning a real Gemini image in the tool on this page",
+      "body": "Here is the full flow on a typical Gemini output — from dropping it into the tool to checking the result, all in one screen, without leaving this page and without handing the file to any server.",
       "steps": [
         {
-          "title": "1. 输入",
-          "body": "把 Gemini 生成的 PNG、JPEG 或 WebP 拖进页内工具，或从设备选择文件；图片在本地读取，不上传。"
+          "title": "1. Input",
+          "body": "Drag the Gemini-generated PNG, JPEG or WebP into the tool, or pick a file from your device; the image is read locally and never uploaded."
         },
         {
-          "title": "2. 扫描报告",
-          "body": "报告逐项列出：不可见水印信号是否检出、C2PA 内容凭证是否存在、EXIF/XMP 有哪些、是否画了可见角标。"
+          "title": "2. Scan report",
+          "body": "The report lists, item by item: whether the invisible watermark signal is detected, whether C2PA content credentials exist, what EXIF/XMP tags are present, and whether a visible badge is drawn."
         },
         {
-          "title": "3. 清除",
-          "body": "一键清除：元数据全部剥离，角标区域从周围像素重建，而不是盖一块补丁。"
+          "title": "3. Clean",
+          "body": "One click: all metadata is stripped, and the badge area is rebuilt from the surrounding pixels rather than covered with a patch."
         },
         {
-          "title": "4. 输出与复核",
-          "body": "按原始分辨率下载结果，再把结果拖回工具重扫一次，对照前后两份报告，并在系统属性里确认元数据字段已消失。"
+          "title": "4. Output and check",
+          "body": "Download the result at the original resolution, then drop it back into the tool for a second scan: compare the before and after reports and check the file properties on your system to confirm the metadata fields are gone."
         }
       ]
     },
     {
       "id": "gemini-verify-zh",
-      "title": "清除后的验证方法",
-      "body": "验证做三件事，全部在本地完成：一是把结果文件拖回页内工具重新扫描，对照前后两份报告，元数据应显示已剥离、角标应显示已修复；二是在系统里看文件属性——Windows 的「属性 → 详细信息」或 macOS 预览的「显示检查器」，确认设备、时间与软件字段已经消失；三是把前后两版放大对比，分辨率与画质应保持一致，角标区域应看不出修补痕迹。\n\n一点诚实的边界：织入像素的不可见 SynthID 模式，官方检测只在 Google 的检测器里进行，任何工具都不能替你拿到官方结论；本页的清除也不对任何 AI 检测器的结论做承诺。搜 remove gemini watermark 的访客可以把这当作验收标准：报告、属性、画质三处都对得上，这次清除才算完成。"
+      "title": "How to verify after cleaning",
+      "body": "Verification is three checks, all done locally: first, drop the result back into the tool for a re-scan and compare the before and after reports — the metadata should show as stripped and the badge as repaired; second, look at the file properties on your system — Windows' \"Properties → Details\" or macOS Preview's \"Show Inspector\" — and confirm the device, timestamp and software fields are gone; third, zoom into the before and after versions — the resolution and image quality should be identical, and the badge area should show no trace of repair.\n\nOne honest boundary: the invisible SynthID pattern woven into the pixels can only be detected officially on Google's own detector, and no tool can get you the official verdict; cleaning on this page makes no promise about any AI detector's result either. Visitors searching remove gemini watermark can treat this as the acceptance test: the clean is done only when the report, the properties and the image quality all check out."
     },
     {
       "id": "what-stays-intact",

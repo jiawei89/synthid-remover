@@ -2,8 +2,8 @@
   "title": "SynthID Remover – Free Online, Private, No Sign-Up",
   "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
   "h1": "Synthid Remover: clean the SynthID watermark from your images",
-  "toolHint": "页面内直接使用本站浏览器内清除工具：扫描并去除 SynthID、C2PA 与 EXIF，无需上传",
-  "faqHeading": "常见问题",
+  "toolHint": "Use this page's in-browser cleaner: scan and remove SynthID, C2PA and EXIF metadata — nothing is uploaded.",
+  "faqHeading": "Frequently asked questions",
   "heroText": "Drop in an AI-generated image and clean it on this page. Everything runs in your browser: the image never leaves your device, there is no sign-up, and cleaning is free with no per-image limit. What the tool finds and removes is listed in full just below.",
   "ctas": [
     {
@@ -137,61 +137,61 @@
     },
     {
       "id": "answer-first-zh",
-      "title": "答案先给：三步去掉 SynthID",
-      "body": "搜 how to remove synthid 的人，答案可以浓缩成三步：把图片放进本页顶部的浏览器内工具，读取扫描报告，然后一键清除并下载。全程在本地浏览器完成：图片不上传、不用注册、不收费，单次处理一张、可反复使用。\n\n这三步的清除范围要交代清楚：EXIF/XMP 元数据与 C2PA 内容凭证完整剥离，可见角标水印从周围像素重建修复，SynthID 信号则由扫描报告如实报告。SynthID 的不可见像素纹理由 Google 设计为抗裁剪、抗滤波与抗压缩，工具不对任何 AI 检测器的最终结论做承诺——清除后怎么自己核实，见下文「清除后怎么自己验证」。",
+      "title": "The short answer: three steps to remove SynthID",
+      "body": "Everyone searching how to remove synthid can get the answer in three steps: drop the image into the in-browser tool at the top of this page, read the scan report, then clean and download in one click. Everything happens in your local browser — nothing is uploaded, there is no sign-up and no charge, one image per job, as many times as you like.\n\nThe scope of those three steps should be clear: EXIF/XMP metadata and C2PA content credentials are stripped completely, the visible corner watermark is repaired by rebuilding it from the surrounding pixels, and the SynthID signal itself is reported honestly by the scan report. Google designed SynthID's invisible pixel pattern to survive cropping, filtering and compression, so the tool makes no promise about any AI detector's final verdict — for how to check the result yourself after cleaning, see \"How to verify the result yourself after cleaning\" below.",
       "steps": [
         {
-          "title": "1. 放入图片",
-          "body": "把 PNG、JPEG 或 WebP 拖进本页工具，或从设备选择文件。"
+          "title": "1. Add your image",
+          "body": "Drag a PNG, JPEG or WebP into the tool on this page, or pick a file from your device."
         },
         {
-          "title": "2. 读扫描报告",
-          "body": "清除之前先看报告：SynthID 信号是否检出、C2PA 与 EXIF/XMP 是否存在、是否有可见角标。"
+          "title": "2. Read the scan report",
+          "body": "Read the report before anything changes: whether a SynthID signal is detected, whether C2PA and EXIF/XMP are present, and whether a visible corner watermark is drawn."
         },
         {
-          "title": "3. 清除并下载",
-          "body": "一键剥离全部元数据并修复角标区域，按原始分辨率保存干净文件。"
+          "title": "3. Clean and download",
+          "body": "One click strips all metadata and repairs the corner area, and you save the clean file at the original resolution."
         }
       ]
     },
     {
       "id": "where-synthid-hides-zh",
-      "title": "SynthID 是什么、藏在文件的哪里",
-      "body": "SynthID 是 Google DeepMind 的 AI 内容水印系统，在图像被生成的瞬间就把一段不可见模式织进像素，同一文件里往往还写入了 C2PA 内容凭证与 EXIF/XMP 元数据（[Google DeepMind](https://deepmind.google/technologies/synthid/)）。所以回答 how to remove synthid from an image 之前，先要知道水印不止藏在一个地方：像素里的不可见模式是一层，文件里的元数据是另一层，部分输出还带一个可见角标。\n\n这也解释了为什么裁剪、截图或反复转发并不等于真正的 synthid removal：可见角标可能被裁掉了，但不可见模式和大部分元数据仍然随文件一起走，平台读取的正是后两层。",
+      "title": "What SynthID is, and where it hides in the file",
+      "body": "SynthID is Google DeepMind's AI content watermarking system: an invisible pattern is woven into the pixels the moment an image is generated, and the same file usually also carries C2PA content credentials and EXIF/XMP metadata ([Google DeepMind](https://deepmind.google/technologies/synthid/)). So before answering how to remove synthid from an image, it helps to know that the watermark hides in more than one place: the invisible pattern in the pixels is one layer, the metadata inside the file is another, and some outputs add a visible corner badge.\n\nThat is also why cropping, screenshotting or re-sharing again and again is not real synthid removal: the visible badge may be cropped away, but the invisible pattern and most of the metadata still travel with the file — and the layers platforms read are exactly those last two.",
       "table": {
-        "caption": "SynthID 及其伴生标记藏在四个位置",
+        "caption": "SynthID and its companion marks hide in four places",
         "columns": [
-          "位置",
-          "是什么",
-          "本页工具做什么"
+          "Location",
+          "What it is",
+          "What the tool on this page does"
         ],
         "rows": [
           {
             "cells": [
-              "像素内的不可见模式",
-              "织入像素的 SynthID 水印信号，设计上抗裁剪、滤波与压缩",
-              "扫描并如实报告；不做像素级深度移除的承诺"
+              "Invisible pattern in the pixels",
+              "A SynthID watermark signal woven into the pixels, designed to survive cropping, filtering and compression",
+              "Scans and reports it honestly; makes no promise of deep pixel-level removal"
             ]
           },
           {
             "cells": [
-              "C2PA 内容凭证",
-              "记录生成模型与编辑历史的签名元数据",
-              "完整剥离"
+              "C2PA content credentials",
+              "Signed metadata recording the generating model and the edit history",
+              "Stripped completely"
             ]
           },
           {
             "cells": [
-              "EXIF/XMP 元数据",
-              "相机或生成 App 写入的设备、时间、软件信息",
-              "完整剥离"
+              "EXIF/XMP metadata",
+              "Device, timestamp and software details written by the camera or the generating app",
+              "Stripped completely"
             ]
           },
           {
             "cells": [
-              "可见角标",
-              "部分输出在角落绘制的小徽章",
-              "从周围像素重建修复"
+              "Visible corner badge",
+              "A small badge some outputs draw in a corner",
+              "Repaired by rebuilding from the surrounding pixels"
             ]
           }
         ]
@@ -199,94 +199,94 @@
     },
     {
       "id": "method-browser-zh",
-      "title": "方法一：浏览器内清除（内置工具，附真实前后对比）",
-      "body": "本页顶部就是这条路线：无需上传、无需注册，remove synthid watermark 的整个动作在一屏内完成。扫描报告把文件的四种信号一次列清，清除动作把元数据剥离与角标修复合并成一步，结果按原始分辨率立即下载——没有上传排队，也没有处理等待。\n\n下面这三行就是同一次清除里扫描报告的字段变化：清除前列出的是文件实际携带的信号，清除后元数据消失、角标修复、像素不动。清除在浏览器里完成，页面加载完成后即使断网也能继续用，文件从头到尾不经过任何服务器。",
+      "title": "Method 1: clean in the browser (the built-in tool, with a real before and after)",
+      "body": "This route is the tool at the top of this page: no upload, no sign-up — the whole remove synthid watermark job finishes in one screen. The scan report lists all four signals of a file at once, the clean action merges the metadata strip and the corner repair into a single step, and the result downloads immediately at the original resolution — no upload queue, no processing wait.\n\nThe three lines below are the scan-report field changes from one and the same clean: before, the report lists the signals the file actually carries; after, the metadata is gone, the badge is repaired and the pixels are untouched. The cleaning runs in your browser, so once the page has loaded it keeps working even offline, and the file never passes through any server.",
       "items": [
         {
-          "title": "清除前",
-          "body": "报告列出：SynthID 信号检出、C2PA 内容凭证存在、EXIF/XMP 元数据存在、可见角标存在。"
+          "title": "Before cleaning",
+          "body": "The report lists: a SynthID signal detected, C2PA content credentials present, EXIF/XMP metadata present, a visible corner badge present."
         },
         {
-          "title": "清除后",
-          "body": "同一文件的报告变为：元数据已剥离、角标已修复、分辨率与画质保持原样。"
+          "title": "After cleaning",
+          "body": "The same file's report now reads: metadata stripped, badge repaired, resolution and image quality unchanged."
         },
         {
-          "title": "每次的成本",
-          "body": "免费，单张一次、可反复使用；结果立即下载，没有等待队列。"
+          "title": "Cost per image",
+          "body": "Free — one image per job, as many times as you like; the result downloads immediately, with no waiting queue."
         }
       ]
     },
     {
       "id": "method-comfyui-zh",
-      "title": "方法二：开源 ComfyUI 路线为什么难用",
-      "body": "开源社区也有在像素层尝试处理 SynthID 的工作流，比如 ComfyUI 上的 Synthid-Bypass、DeSynth。但按项目自己的说明，这条路线对多数人并不友好：restore/denoise 参数正好压在 SynthID 的检测阈值上，分辨率一高就要手动调 adaptive level 和 denoise ceiling，否则不可见信号仍会残留（来源：Synthid-Bypass 项目 README）。\n\n换句话说，这条路线的前提是你已经装好 ComfyUI、有 RTX 级显卡、愿意为每张图重新调参。它适合做批量实验的技术用户；而搜 remove synthid 的多数访客要的是一键结果，不是一套新环境。",
+      "title": "Method 2: why the open-source ComfyUI route is hard to use",
+      "body": "The open-source community also has workflows that try to handle SynthID at the pixel level, such as Synthid-Bypass and DeSynth on ComfyUI. But by the projects' own documentation, this route is not friendly to most people: the restore/denoise parameters sit right on SynthID's detection threshold, and at higher resolutions you have to hand-tune the adaptive level and the denoise ceiling, or the invisible signal remains (source: the Synthid-Bypass project README).\n\nIn other words, this route assumes you already have ComfyUI installed, own an RTX-class GPU and are willing to re-tune parameters for every image. It suits technical users running batch experiments; most visitors searching remove synthid want a one-click result, not a new environment to set up.",
       "items": [
         {
-          "title": "约 9GB 模型",
-          "body": "需要下载约 9GB 的 GGUF 模型文件，硬盘与带宽都是成本。"
+          "title": "A ~9 GB model",
+          "body": "You need to download a GGUF model file of about 9 GB — a cost in both disk space and bandwidth."
         },
         {
-          "title": "RTX 级显卡",
-          "body": "工作流按 CUDA/RTX 级 GPU 设计，普通办公笔记本基本跑不动。"
+          "title": "An RTX-class GPU",
+          "body": "The workflow is built for CUDA/RTX-class GPUs; an ordinary office laptop barely runs it."
         },
         {
-          "title": "逐图手调",
-          "body": "每张图都可能要重新调 restore/denoise 参数，批量几乎不可行。"
+          "title": "Per-image tuning",
+          "body": "Each image may need its restore/denoise parameters re-tuned, which makes batch runs almost impractical."
         },
         {
-          "title": "部署与排错",
-          "body": "ComfyUI 本身需要安装配置，出错点远多于打开一个网页。"
+          "title": "Setup and troubleshooting",
+          "body": "ComfyUI itself must be installed and configured, with far more points of failure than opening a web page."
         }
       ]
     },
     {
       "id": "compare-tools-zh",
-      "title": "各工具对比：谁真的免费且不用注册就能拿到结果",
-      "body": "把常见路线放在同一张表里比较，判断标准就一行：免费、不用注册、图片不上传，还能马上拿到结果。",
+      "title": "Tool comparison: who really gets you a result, free and without sign-up",
+      "body": "Comparing the common routes in one table, the test is a single line: free, no sign-up, the image never uploaded, and a result in hand right away.",
       "table": {
-        "caption": "四条路线横向对比",
+        "caption": "Four routes, side by side",
         "columns": [
-          "路线",
-          "免费",
-          "无需注册",
-          "图片不上传",
-          "拿到结果"
+          "Route",
+          "Free",
+          "No sign-up",
+          "Image not uploaded",
+          "Getting a result"
         ],
         "rows": [
           {
             "cells": [
-              "本页浏览器内工具",
-              "免费，单张一次、可反复用",
-              "是",
-              "是，全程本地",
-              "一键清除并立即下载"
+              "The in-browser tool on this page",
+              "Free — one image per job, as many times as you like",
+              "Yes",
+              "Yes, fully local",
+              "One-click clean and immediate download"
             ]
           },
           {
             "cells": [
-              "开源 ComfyUI 工作流",
-              "软件免费",
-              "是",
-              "是",
-              "需装环境、下模型、逐图调参"
+              "Open-source ComfyUI workflow",
+              "Software is free",
+              "Yes",
+              "Yes",
+              "Requires setup, a model download and per-image tuning"
             ]
           },
           {
             "cells": [
-              "需上传的在线工具",
-              "部分免费",
-              "常需注册或留邮箱",
-              "否，文件要传到服务器",
-              "视排队与限制而定"
+              "Online tools that require upload",
+              "Partly free",
+              "Often needs an account or an email address",
+              "No — the file goes to a server",
+              "Depends on queues and limits"
             ]
           },
           {
             "cells": [
-              "命令行改元数据",
-              "免费",
-              "是",
-              "是",
-              "只处理元数据，角标与扫描要另做"
+              "Command-line metadata edits",
+              "Free",
+              "Yes",
+              "Yes",
+              "Handles metadata only; the badge and the scan are separate jobs"
             ]
           }
         ]
@@ -294,26 +294,26 @@
     },
     {
       "id": "verify-after-clean-zh",
-      "title": "清除后怎么自己验证",
-      "body": "别只看工具显示「完成」，三个动作自己复核一遍，每一步都不需要把文件交给任何第三方。\n\n两点诚实提示：不可见 SynthID 模式的官方检测只在 Google 自己的检测器上进行，任何第三方工具都无法替你拿到官方结论；清除元数据与修复角标也不构成对任何 AI 检测器结果的保证。把这两点记在心里，再决定清理后的图片怎么用。",
+      "title": "How to verify the result yourself after cleaning",
+      "body": "Don't stop at the tool showing \"done\" — run through three checks yourself, and none of them hands the file to any third party.\n\nTwo honest caveats: official detection of the invisible SynthID pattern runs only on Google's own detector, and no third-party tool can get you the official verdict; and stripping metadata and repairing the badge is no guarantee about any AI detector's result either. Keep both in mind before you decide how to use the cleaned image.",
       "steps": [
         {
-          "title": "1. 重新扫描",
-          "body": "把下载后的文件再拖进本页工具，报告应显示元数据已剥离、角标已修复。"
+          "title": "1. Re-scan",
+          "body": "Drop the downloaded file back into the tool on this page; the report should show the metadata stripped and the badge repaired."
         },
         {
-          "title": "2. 查看文件属性",
-          "body": "Windows 右键「属性 → 详细信息」，macOS 用「预览 → 工具 → 显示检查器」：设备、时间、软件等字段应已消失。"
+          "title": "2. Check the file properties",
+          "body": "On Windows use \"Properties → Details\"; on macOS use Preview's \"Tools → Show Inspector\": the device, timestamp and software fields should be gone."
         },
         {
-          "title": "3. 对比画质与分辨率",
-          "body": "清除不改变像素。把前后两版放大对比，分辨率与画面应完全一致，角标区域应看不出修补痕迹。"
+          "title": "3. Compare quality and resolution",
+          "body": "Cleaning does not change pixels. Zoom into the before and after versions: the resolution and the picture should be identical, and the badge area should show no trace of repair."
         }
       ]
     },
     {
       "id": "start",
-      "title": "回到工具清除你的图片",
+      "title": "Back to the tool to clean your image",
       "body": "The tool is at the top of this page. [Clean an image now](/#tool) — it is free, and your file never leaves your browser."
     }
   ],
