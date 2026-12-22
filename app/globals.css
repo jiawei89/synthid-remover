@@ -360,6 +360,33 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
   background: rgba(232, 131, 107, 0.14); color: var(--bad-text);
 }
 .sr-fineprint { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Pro example card beside the drop zone (intro offer pro-monthly-intro) */
+.sr-tool-lede {
+  display: grid; gap: 1.25rem; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.sr-pro-card {
+  display: grid; gap: 0.55rem; align-content: start;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-control, 10px);
+}
+.sr-pro-eyebrow {
+  margin: 0; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.sr-pro-title { margin: 0; font-size: 1.05rem; }
+.sr-pro-facts {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 0.35rem;
+  font-size: 0.9rem; color: var(--text-muted);
+}
+.sr-pro-facts li { position: relative; padding-left: 1.05rem; }
+.sr-pro-facts li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+.sr-pro-cta { justify-self: start; margin-top: 0.2rem; }
+.sr-pro-terms { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 .sr-progress { display: grid; gap: 0.5rem; }
 .sr-bar { height: 10px; border-radius: 5px; background: var(--surface-alt); overflow: hidden; }
 .sr-bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 5px; transition: width 0.25s ease; }
