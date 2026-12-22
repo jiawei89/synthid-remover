@@ -55,6 +55,8 @@ const primary = {
   metaStripped: "Metadata stripped",
   downloadClean: "Download clean file",
   cleanAnother: "Clean another image",
+  feedbackInvite: "Did this do what you needed? Tell us what worked or what didn't —",
+  feedbackLink: "send us a note",
   previewLabel: "Cleaned preview",
   synthidHint:
     "The invisible SynthID pixel signal is not altered in this version — this report covers the watermark markers stored in the file.",

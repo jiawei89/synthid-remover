@@ -395,6 +395,9 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             </button>
           </div>
           {result.repairSkipped ? <p className="sr-fineprint">{t.repairUnavailable}</p> : null}
+          <p className="sr-fineprint">
+            {t.feedbackInvite} <a href="/contact/">{t.feedbackLink}</a>
+          </p>
           <p className="sr-fineprint">{t.synthidHint}</p>
         </div>
       ) : (
