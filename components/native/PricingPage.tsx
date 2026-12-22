@@ -1,9 +1,10 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichBody, DataTable } from "@/components/site/blocks";
 import WaitlistForm from "@/components/site/WaitlistForm";
-import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
+import { pageDateModified } from "@/lib/content";
 
 // The pricing page, free-first: the tool is live today and the paid ladder
 // stands at its final prices, marked coming soon until checkout opens. The
@@ -53,6 +54,7 @@ function PlanCard({ spec, t }: { spec: PlanSpec; t: UiStrings }) {
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
+  const modified = pageDateModified(content.schema);
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const plans = byId.get("plans");
@@ -87,6 +89,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <header className="sr-doc-head">
           <h1 className="sr-doc-h1">{content.h1}</h1>
           <div className="sr-doc-lede"><RichBody body={content.heroText} /></div>
+          {modified ? (
+            <p className="sr-doc-date">
+              <time dateTime={modified}>{formatMessage(t.docUpdated, { date: modified })}</time>
+            </p>
+          ) : null}
           {cta ? <a className="sr-primary" href={cta.href}>{cta.label}</a> : null}
         </header>
 
