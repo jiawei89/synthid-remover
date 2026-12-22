@@ -834,7 +834,7 @@
     {
       "id": "send-contact-message",
       "title": "Contact form",
-      "summary": "联系表单：字段在浏览器端规整后经站点联系通道发给站长，状态行如实报告发送结果",
+      "summary": "Contact form: fields are normalized in the browser and sent to the site owner through the site's contact channel; the status line reports the send result truthfully",
       "operation": "text-transform",
       "params": {
         "pipeline": [
@@ -845,7 +845,7 @@
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "消息仅用于回复，不加入任何营销列表",
+      "privacyNote": "Messages are used only to reply and are never added to any marketing list",
       "inputs": [
         {
           "id": "name",
@@ -873,16 +873,16 @@
         }
       ],
       "states": {
-        "idle": "表单空着，状态行不可见",
-        "working": "状态行显示 Sending…",
-        "success": "状态行确认已发送",
-        "error": "状态行说明失败与可重试",
-        "empty": "必填字段为空时指出缺哪个"
+        "idle": "Form empty, status line hidden",
+        "working": "Status line shows Sending…",
+        "success": "Status line confirms the message was sent",
+        "error": "Status line explains the failure and how to retry",
+        "empty": "Names which required field is empty"
       },
       "validation": [
         {
           "id": "email-format",
-          "rule": "email 字段须含合法邮箱",
+          "rule": "email must contain a valid email address",
           "message": "Enter a valid email address"
         }
       ],
