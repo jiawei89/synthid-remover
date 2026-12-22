@@ -14,6 +14,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const modified = pageDateModified(content.schema);
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
+  const removeSynthid = byId.get("remove-synthid");
   const stackIds = ["what-it-removes", "how-it-works", "limits"];
   const stack = stackIds.map((id) => byId.get(id)).filter((s): s is PageSection => Boolean(s));
   const faq = content.faq ?? [];
@@ -36,6 +37,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </section>
 
         {tool ? <Band section={tool} t={t} id="how-it-works" /> : null}
+        {removeSynthid ? <Band section={removeSynthid} t={t} id="remove-synthid" /> : null}
 
         <ColsRow
           left={stack.map((section) => <StackSection key={section.id} section={section} t={t} />)}

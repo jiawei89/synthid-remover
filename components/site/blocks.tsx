@@ -51,7 +51,7 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
     <section className="sr-section" id={id}>
       <div className="sr-band">
         <h2>{section.title}</h2>
-        <div className="sr-prose"><RichBody body={section.body} /></div>
+        {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
         {section.steps?.length ? (
           <ol className="sr-steps">
             {section.steps.map((step) => (
@@ -62,6 +62,7 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
             ))}
           </ol>
         ) : null}
+        {section.closing ? <div className="sr-prose"><RichBody body={section.closing} /></div> : null}
       </div>
     </section>
   );
