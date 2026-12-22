@@ -1,6 +1,6 @@
 "use client";
 
-// The Pro example card beside the drop zone: a verified example of what the
+// The Pro example card below the tool: a verified example of what the
 // paid plan adds (folder batch with ZIP, bigger files, video metadata
 // cleaning), with the intro offer's single buy button. The card carries the
 // paywall marks, so the measurement kit emits paywall_shown for it; the card

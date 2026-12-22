@@ -5,7 +5,7 @@
   "heroText": "Drop in an AI-generated image and the scan runs right here in your browser: it checks for Google's invisible SynthID watermark, C2PA metadata and EXIF/XMP tags, then hands you back a clean file at the original resolution. Nothing is uploaded, and no sign-up is needed. The free tool handles one image at a time.",
   "ctas": [
     {
-      "label": "Remove SynthID now",
+      "label": "Clean an image now",
       "href": "#tool",
       "primary": true
     },
