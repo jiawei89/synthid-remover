@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { StackSection, RichBody } from "@/components/site/blocks";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import { pageDateModified } from "@/lib/content";
 import ContactForm from "@/components/site/ContactForm";
 import type { NativeRouteProps } from "./registry";
 
@@ -9,6 +10,7 @@ import type { NativeRouteProps } from "./registry";
 // the content's order.
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
+  const modified = pageDateModified(content.schema);
   return (
     <>
       <SiteHeader config={config} />
@@ -16,6 +18,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <header className="sr-doc-head">
           <h1 className="sr-doc-h1">{content.h1}</h1>
           {content.heroText ? <div className="sr-doc-lede"><RichBody body={content.heroText} /></div> : null}
+          {modified ? (
+            <p className="sr-doc-date">
+              <time dateTime={modified}>{formatMessage(t.docUpdated, { date: modified })}</time>
+            </p>
+          ) : null}
         </header>
         <div className="sr-contact-grid">
           <div className="sr-contact-form-panel">

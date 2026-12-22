@@ -47,6 +47,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "dateModified": "2026-12-21",
     "name": "Contact Synthid Remover",
     "description": "Message form for scan results, feature requests, billing questions and privacy requests.",
     "about": {
