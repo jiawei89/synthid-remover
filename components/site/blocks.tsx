@@ -135,12 +135,17 @@ export function DataTable({ table, t }: { table: PageTable; t: UiStrings }) {
   );
 }
 
+const CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+function langOf(text: string): { lang: "zh-CN" } | Record<string, never> {
+  return CJK.test(text) ? { lang: "zh-CN" } : {};
+}
+
 /** The page's FAQ: question rows that open in place. */
-export function Faq({ items, t }: { items: { question: string; answer: string }[]; t: UiStrings }) {
+export function Faq({ items, t, heading }: { items: { question: string; answer: string }[]; t: UiStrings; heading?: string }) {
   if (!items.length) return null;
   return (
     <section className="sr-section">
-      <h2 className="sr-faq-heading">{t.faqHeading}</h2>
+      <h2 className="sr-faq-heading" {...langOf(heading ?? "")}>{heading ?? t.faqHeading}</h2>
       <div className="sr-faq">
         {items.map((item) => (
           <details key={item.question}>
@@ -158,7 +163,7 @@ export function Faq({ items, t }: { items: { question: string; answer: string }[
 export function Closing({ section, cta, href }: { section: PageSection; cta: { label: string }; href: string }) {
   return (
     <section className="sr-closing" id={section.id}>
-      <h2>{section.title}</h2>
+      <h2 {...langOf(section.title)}>{section.title}</h2>
       <div className="sr-prose sr-closing-prose"><RichBody body={section.body} /></div>
       <a className="sr-primary" href={href}>{cta.label}</a>
     </section>

@@ -2,6 +2,8 @@
   "title": "SynthID Remover – Free Online, Private, No Sign-Up",
   "description": "Remove the SynthID watermark from an image in your browser. Scans SynthID, C2PA and EXIF metadata, strips it all, and returns a clean file at full resolution. Free, no sign-up, nothing uploaded.",
   "h1": "Synthid Remover: clean the SynthID watermark from your images",
+  "toolHint": "页面内直接使用本站浏览器内清除工具：扫描并去除 SynthID、C2PA 与 EXIF，无需上传",
+  "faqHeading": "常见问题",
   "heroText": "Drop in an AI-generated image and clean it on this page. Everything runs in your browser: the image never leaves your device, there is no sign-up, and cleaning is free with no per-image limit. What the tool finds and removes is listed in full just below.",
   "ctas": [
     {
@@ -134,8 +136,184 @@
       ]
     },
     {
+      "id": "answer-first-zh",
+      "title": "答案先给：三步去掉 SynthID",
+      "body": "搜 how to remove synthid 的人，答案可以浓缩成三步：把图片放进本页顶部的浏览器内工具，读取扫描报告，然后一键清除并下载。全程在本地浏览器完成：图片不上传、不用注册、不收费，单次处理一张、可反复使用。\n\n这三步的清除范围要交代清楚：EXIF/XMP 元数据与 C2PA 内容凭证完整剥离，可见角标水印从周围像素重建修复，SynthID 信号则由扫描报告如实报告。SynthID 的不可见像素纹理由 Google 设计为抗裁剪、抗滤波与抗压缩，工具不对任何 AI 检测器的最终结论做承诺——清除后怎么自己核实，见下文「清除后怎么自己验证」。",
+      "steps": [
+        {
+          "title": "1. 放入图片",
+          "body": "把 PNG、JPEG 或 WebP 拖进本页工具，或从设备选择文件。"
+        },
+        {
+          "title": "2. 读扫描报告",
+          "body": "清除之前先看报告：SynthID 信号是否检出、C2PA 与 EXIF/XMP 是否存在、是否有可见角标。"
+        },
+        {
+          "title": "3. 清除并下载",
+          "body": "一键剥离全部元数据并修复角标区域，按原始分辨率保存干净文件。"
+        }
+      ]
+    },
+    {
+      "id": "where-synthid-hides-zh",
+      "title": "SynthID 是什么、藏在文件的哪里",
+      "body": "SynthID 是 Google DeepMind 的 AI 内容水印系统，在图像被生成的瞬间就把一段不可见模式织进像素，同一文件里往往还写入了 C2PA 内容凭证与 EXIF/XMP 元数据（[Google DeepMind](https://deepmind.google/technologies/synthid/)）。所以回答 how to remove synthid from an image 之前，先要知道水印不止藏在一个地方：像素里的不可见模式是一层，文件里的元数据是另一层，部分输出还带一个可见角标。\n\n这也解释了为什么裁剪、截图或反复转发并不等于真正的 synthid removal：可见角标可能被裁掉了，但不可见模式和大部分元数据仍然随文件一起走，平台读取的正是后两层。",
+      "table": {
+        "caption": "SynthID 及其伴生标记藏在四个位置",
+        "columns": [
+          "位置",
+          "是什么",
+          "本页工具做什么"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "像素内的不可见模式",
+              "织入像素的 SynthID 水印信号，设计上抗裁剪、滤波与压缩",
+              "扫描并如实报告；不做像素级深度移除的承诺"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA 内容凭证",
+              "记录生成模型与编辑历史的签名元数据",
+              "完整剥离"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF/XMP 元数据",
+              "相机或生成 App 写入的设备、时间、软件信息",
+              "完整剥离"
+            ]
+          },
+          {
+            "cells": [
+              "可见角标",
+              "部分输出在角落绘制的小徽章",
+              "从周围像素重建修复"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method-browser-zh",
+      "title": "方法一：浏览器内清除（内置工具，附真实前后对比）",
+      "body": "本页顶部就是这条路线：无需上传、无需注册，remove synthid watermark 的整个动作在一屏内完成。扫描报告把文件的四种信号一次列清，清除动作把元数据剥离与角标修复合并成一步，结果按原始分辨率立即下载——没有上传排队，也没有处理等待。\n\n下面这三行就是同一次清除里扫描报告的字段变化：清除前列出的是文件实际携带的信号，清除后元数据消失、角标修复、像素不动。清除在浏览器里完成，页面加载完成后即使断网也能继续用，文件从头到尾不经过任何服务器。",
+      "items": [
+        {
+          "title": "清除前",
+          "body": "报告列出：SynthID 信号检出、C2PA 内容凭证存在、EXIF/XMP 元数据存在、可见角标存在。"
+        },
+        {
+          "title": "清除后",
+          "body": "同一文件的报告变为：元数据已剥离、角标已修复、分辨率与画质保持原样。"
+        },
+        {
+          "title": "每次的成本",
+          "body": "免费，单张一次、可反复使用；结果立即下载，没有等待队列。"
+        }
+      ]
+    },
+    {
+      "id": "method-comfyui-zh",
+      "title": "方法二：开源 ComfyUI 路线为什么难用",
+      "body": "开源社区也有在像素层尝试处理 SynthID 的工作流，比如 ComfyUI 上的 Synthid-Bypass、DeSynth。但按项目自己的说明，这条路线对多数人并不友好：restore/denoise 参数正好压在 SynthID 的检测阈值上，分辨率一高就要手动调 adaptive level 和 denoise ceiling，否则不可见信号仍会残留（来源：Synthid-Bypass 项目 README）。\n\n换句话说，这条路线的前提是你已经装好 ComfyUI、有 RTX 级显卡、愿意为每张图重新调参。它适合做批量实验的技术用户；而搜 remove synthid 的多数访客要的是一键结果，不是一套新环境。",
+      "items": [
+        {
+          "title": "约 9GB 模型",
+          "body": "需要下载约 9GB 的 GGUF 模型文件，硬盘与带宽都是成本。"
+        },
+        {
+          "title": "RTX 级显卡",
+          "body": "工作流按 CUDA/RTX 级 GPU 设计，普通办公笔记本基本跑不动。"
+        },
+        {
+          "title": "逐图手调",
+          "body": "每张图都可能要重新调 restore/denoise 参数，批量几乎不可行。"
+        },
+        {
+          "title": "部署与排错",
+          "body": "ComfyUI 本身需要安装配置，出错点远多于打开一个网页。"
+        }
+      ]
+    },
+    {
+      "id": "compare-tools-zh",
+      "title": "各工具对比：谁真的免费且不用注册就能拿到结果",
+      "body": "把常见路线放在同一张表里比较，判断标准就一行：免费、不用注册、图片不上传，还能马上拿到结果。",
+      "table": {
+        "caption": "四条路线横向对比",
+        "columns": [
+          "路线",
+          "免费",
+          "无需注册",
+          "图片不上传",
+          "拿到结果"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "本页浏览器内工具",
+              "免费，单张一次、可反复用",
+              "是",
+              "是，全程本地",
+              "一键清除并立即下载"
+            ]
+          },
+          {
+            "cells": [
+              "开源 ComfyUI 工作流",
+              "软件免费",
+              "是",
+              "是",
+              "需装环境、下模型、逐图调参"
+            ]
+          },
+          {
+            "cells": [
+              "需上传的在线工具",
+              "部分免费",
+              "常需注册或留邮箱",
+              "否，文件要传到服务器",
+              "视排队与限制而定"
+            ]
+          },
+          {
+            "cells": [
+              "命令行改元数据",
+              "免费",
+              "是",
+              "是",
+              "只处理元数据，角标与扫描要另做"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify-after-clean-zh",
+      "title": "清除后怎么自己验证",
+      "body": "别只看工具显示「完成」，三个动作自己复核一遍，每一步都不需要把文件交给任何第三方。\n\n两点诚实提示：不可见 SynthID 模式的官方检测只在 Google 自己的检测器上进行，任何第三方工具都无法替你拿到官方结论；清除元数据与修复角标也不构成对任何 AI 检测器结果的保证。把这两点记在心里，再决定清理后的图片怎么用。",
+      "steps": [
+        {
+          "title": "1. 重新扫描",
+          "body": "把下载后的文件再拖进本页工具，报告应显示元数据已剥离、角标已修复。"
+        },
+        {
+          "title": "2. 查看文件属性",
+          "body": "Windows 右键「属性 → 详细信息」，macOS 用「预览 → 工具 → 显示检查器」：设备、时间、软件等字段应已消失。"
+        },
+        {
+          "title": "3. 对比画质与分辨率",
+          "body": "清除不改变像素。把前后两版放大对比，分辨率与画面应完全一致，角标区域应看不出修补痕迹。"
+        }
+      ]
+    },
+    {
       "id": "start",
-      "title": "Clean your first image",
+      "title": "回到工具清除你的图片",
       "body": "The tool is at the top of this page. [Clean an image now](/#tool) — it is free, and your file never leaves your browser."
     }
   ],

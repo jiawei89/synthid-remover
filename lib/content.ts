@@ -70,6 +70,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  toolHint?: string;
+  faqHeading?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
@@ -187,6 +189,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
+    faqHeading: page.faqHeading ? sanitizeHeading(page.faqHeading) : page.faqHeading,
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
 }
