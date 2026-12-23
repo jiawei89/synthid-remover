@@ -21,7 +21,7 @@
       "body": "The cleaner on this page is the site's own single-screen tool, preset for Gemini images: the placeholder and examples speak to Gemini files. A typical Gemini scan reports a SynthID signal, C2PA content credentials and EXIF/XMP tags in one file. Drag in a PNG, JPEG or WebP and the whole job runs locally — no account, no upload."
     },
     {
-      "id": "what-gemini-adds",
+      "id": "what-is-the-gemini-watermark",
       "title": "What Gemini puts in your images: a visible badge and an invisible watermark",
       "body": "Generate a picture in Google Gemini — with Imagen or Nano Banana — and the file arrives already marked. On some outputs you can see one of the marks: a small badge stamped into a corner of the picture. The other mark you cannot see: SynthID, Google's invisible watermark, woven into the pixel values themselves, with its markers also written into the file's metadata next to C2PA content credentials and EXIF/XMP tags. Any platform that reads those marks can label your post or delivery as AI-generated, which is exactly why a Gemini image watermark remover online has to deal with the badge and the metadata in the same pass.",
       "items": [
@@ -74,7 +74,7 @@
       }
     },
     {
-      "id": "four-steps",
+      "id": "how-it-works",
       "title": "Four steps to clean a Gemini image, entirely on your device",
       "body": "To remove a watermark from a Gemini image, drop it in and follow the report — every step happens locally in your browser.",
       "steps": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "id": "scan-example",
+      "id": "two-different-marks",
       "title": "Real scan example: what a 1024×1024 PNG from Gemini reports, and what changes after cleaning",
       "body": "A fresh export from Gemini typically reports every signal at once. Here is the report for a 1024×1024 PNG generated in Gemini, before and after one clean pass — this is the same report the tool above draws for your own file.\n\nOne line to read carefully: the metadata markers for the invisible watermark are stripped from the file, but the pixel-woven SynthID pattern itself is not altered — the section below spells out that limit.",
       "table": {
@@ -147,7 +147,7 @@
       }
     },
     {
-      "id": "what-cleaning-changes",
+      "id": "what-cleaning-does",
       "title": "What cleaning changes — and what it does not",
       "body": "Straight answers, so you know the output before you download it.",
       "items": [
@@ -203,9 +203,14 @@
       }
     },
     {
-      "id": "why-screenshots-fail",
+      "id": "what-stays-intact",
       "title": "Why screenshots and cropping cannot remove the invisible watermark",
       "body": "The obvious workaround — screenshot the picture, or crop the badge out — deals only with the mark you can see.\n\nThe invisible part is the problem. SynthID is woven into the pixel values themselves, so a screenshot re-captures the pattern along with the picture: the watermark is built to survive exactly this kind of re-encode. Cropping keeps most of the pattern in whatever region remains. And the metadata travels too — whatever app re-saves the screenshot can attach its own EXIF/XMP tags, and a crop taken from the original file keeps the original C2PA record and metadata blocks intact.\n\nA screenshot also costs you the full resolution, trading picture quality for a watermark that is still there. The cleaner above does the job in one pass instead: metadata stripped, corner badge repaired, pixels otherwise untouched, at the resolution Gemini gave you."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Limits and fair use",
+      "body": "Clean only images you generated yourself or have the rights to — this tool is not for stripping marks from other people's work. It is also not affiliated with, or endorsed by, Google. Our [acceptable use page](/acceptable-use/) has the full rights and usage rules."
     },
     {
       "id": "start",
