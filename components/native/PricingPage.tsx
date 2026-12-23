@@ -23,7 +23,7 @@ type PlanSpec = {
   per?: string;
   was?: string;
   note?: string;
-  save?: boolean;
+  saveLabel?: string;
   flag?: "recommended" | "one-time";
   tier: string;
   cta: string;
@@ -46,7 +46,7 @@ function PlanCard({ spec, t }: { spec: PlanSpec; t: UiStrings }) {
         {spec.was ? <s className="sr-plan-was">{spec.was}</s> : null}
       </p>
       {spec.note ? <p className="sr-plan-price-note">{spec.note}</p> : null}
-      {spec.save ? <span className="sr-plan-save">{t.cycleSave}</span> : null}
+      {spec.saveLabel ? <span className="sr-plan-save">{spec.saveLabel}</span> : null}
       <div className="sr-plan-body">
         <RichBody body={spec.body} />
       </div>
@@ -91,8 +91,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const yearly: PlanSpec[] = [];
   if (proY && stuY) {
     yearly.push(
-      { title: proY.title, body: proY.body, figure: "$5.83", per: "/mo", note: t.priceNoteProYearly, save: true, tier: "pro-annual", cta: t.planCtaProYearly },
-      { title: stuY.title, body: stuY.body, figure: "$12.50", per: "/mo", note: t.priceNoteStudioYearly, save: true, tier: "studio-annual", cta: t.planCtaStudioYearly },
+      { title: proY.title, body: proY.body, figure: "$5.83", per: "/mo", note: t.priceNoteProYearly, saveLabel: t.planSaveProYearly, tier: "pro-annual", cta: t.planCtaProYearly },
+      { title: stuY.title, body: stuY.body, figure: "$12.50", per: "/mo", note: t.priceNoteStudioYearly, saveLabel: t.planSaveStudioYearly, tier: "studio-annual", cta: t.planCtaStudioYearly },
     );
   }
 
