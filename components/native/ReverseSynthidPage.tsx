@@ -29,7 +29,7 @@ export default function ReverseSynthidPage({ content, config, route }: NativeRou
         </section>
 
         {flow.map((section) => (
-          <Band key={section.id} section={section} t={t} />
+          <Band key={section.id} section={section} t={t} id={section.id} />
         ))}
 
         <section className="sr-section" aria-label="Related pages">
