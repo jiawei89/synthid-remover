@@ -984,9 +984,9 @@
       "Scan an image in the visitor's browser for SynthID, C2PA and EXIF/XMP metadata, report each signal, strip all metadata, repair the visible corner watermark, and return a clean file at original resolution, with no upload and no sign-up."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1228,13 +1228,6 @@
   "footerNote": "Synthid Remover is an independent tool, not affiliated with Google. The first version strips metadata and repairs visible marks; it does not remove the invisible SynthID pixel signal, and the pages say so plainly.",
   "attribution": false,
   "contactEmail": "hello@synthid-remover.online",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-QWVBDDKML7",
     "clarity": "zwtgwogs7g",

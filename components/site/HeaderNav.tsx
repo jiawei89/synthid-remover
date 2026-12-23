@@ -13,10 +13,13 @@ export default function HeaderNav({
   links,
   menuLabel,
   closeLabel,
+  account,
 }: {
   links: NavLink[];
   menuLabel: string;
   closeLabel: string;
+  /** The account area's list form, shown in the drawer under the links. */
+  account?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -72,6 +75,7 @@ export default function HeaderNav({
                 </a>
               ))}
             </nav>
+            {account ? <div className="sr-drawer-account">{account}</div> : null}
           </div>
         </div>
       ) : null}
