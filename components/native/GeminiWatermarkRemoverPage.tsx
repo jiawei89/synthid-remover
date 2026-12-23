@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Band, ColsRow, StackSection, Faq, Closing, RichBody } from "@/components/site/blocks";
+import { Band, Faq, Closing, RichBody } from "@/components/site/blocks";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
@@ -21,15 +21,9 @@ export default function GeminiWatermarkRemoverPage({ content, config }: NativeRo
   const t = geminiStrings(uiStringsFor(config.language ?? "en"));
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
-  const stackIds = [
-    "what-is-the-gemini-watermark",
-    "two-different-marks",
-    "how-it-works",
-    "what-cleaning-does",
-    "what-stays-intact",
-    "acceptable-use",
-  ];
-  const stack = stackIds.map((id) => byId.get(id)).filter((s): s is PageSection => Boolean(s));
+  // Every content section renders below the tool band, in the content's own
+  // order; "start" is rendered by <Closing> at the end.
+  const flow = content.sections.filter((s) => s.id !== "tool" && s.id !== "start");
   const faq = content.faq ?? [];
   const start = byId.get("start");
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
@@ -46,7 +40,9 @@ export default function GeminiWatermarkRemoverPage({ content, config }: NativeRo
 
         {tool ? <Band section={tool} t={t} /> : null}
 
-        <ColsRow left={stack.map((section) => <StackSection key={section.id} section={section} t={t} />)} />
+        {flow.map((section) => (
+          <Band key={section.id} section={section} t={t} />
+        ))}
 
         <Faq items={faq} t={t} />
 

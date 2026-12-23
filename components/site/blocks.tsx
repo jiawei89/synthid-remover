@@ -52,6 +52,17 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
       <div className="sr-band">
         <h2>{section.title}</h2>
         {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
+        {section.table ? <DataTable table={section.table} t={t} /> : null}
+        {section.items?.length ? (
+          <ul className="sr-points">
+            {section.items.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                <span><RichBody body={item.body} /></span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {section.steps?.length ? (
           <ol className="sr-steps">
             {section.steps.map((step) => (

@@ -19,23 +19,31 @@
     {
       "id": "tool",
       "title": "The image cleaner",
-      "body": "Give it an image file from Gemini or another AI image tool. It scans for the hidden watermark, lists every metadata signal it finds, strips that metadata, repairs the visible corner watermark and returns a clean copy. The original pixels are kept: you download at the same resolution you started with."
+      "body": "Give it an image file from Gemini or another AI image tool. It scans for the hidden SynthID signal, lists every metadata signal it finds, strips that metadata, repairs the visible corner watermark and returns a clean copy. The original pixels are kept: you download at the same resolution you started with."
     },
     {
-      "id": "what-it-reports",
-      "title": "What the scan reports",
-      "body": "Three separate signals can sit in one AI image. The scan names each one it finds, so you know exactly what was in the file before it was cleaned.",
+      "id": "three-signals",
+      "title": "The three signals the scan report lists",
+      "body": "Three separate signals can sit in one AI-generated photo. This SynthID remover for images checks all three in your browser and names the ones it finds, so you know exactly what the file was carrying before it was cleaned.",
       "items": [
         {
           "title": "SynthID watermark",
           "body": "Google's invisible watermark added when the image was created in Gemini and other Google AI tools. It is a frequency domain watermark woven into the pixels, so it stays even after the file is re-saved."
+        },
+        {
+          "title": "C2PA Content Credentials",
+          "body": "An industry-standard provenance manifest that records how the image was made: which model or app, when, and with what settings. Cameras and editors attach it too, so its presence alone does not prove AI origin. Strip C2PA metadata from an image and no reader can recover it from the cleaned file, because it is written data, not pixels."
+        },
+        {
+          "title": "EXIF / XMP metadata",
+          "body": "The ordinary tag block most cameras and generators write: capture settings, software names, timestamps, sometimes location. It says nothing about the picture itself, yet anyone who opens the file's properties can read it. The scan lists which tags your file carries so you can see exactly what a viewer would have seen."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How to clean an image",
-      "body": "Four steps, and the whole job happens on your device.",
+      "id": "four-steps",
+      "title": "Four steps to clean",
+      "body": "Four steps to remove a SynthID watermark from a photo, and the whole job happens on your device.",
       "steps": [
         {
           "title": "Pick your image",
@@ -56,8 +64,63 @@
       ]
     },
     {
-      "id": "limits",
-      "title": "What it does and does not remove",
+      "id": "scan-example",
+      "title": "Real example: a scan before/after on an AI-generated PNG",
+      "body": "Here is what the report looks like for a typical 1024 × 1024 PNG saved by an AI image generator: the invisible watermark signal is detected, both metadata blocks are listed, and the corner watermark is found. One clean pass later the file is a plain PNG again — whether your goal is to remove an AI watermark from an image before posting it or just to see what it was carrying, nothing else about the file changes.",
+      "table": {
+        "caption": "Scan report for a 1024 × 1024 AI-generated PNG, before and after cleaning",
+        "columns": [
+          "Scan report line",
+          "Before cleaning",
+          "After cleaning"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID watermark",
+              "Signal detected",
+              "Metadata markers stripped — the woven-in signal itself can survive (see below)"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "Present, manifest listed",
+              "Absent"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Generator tags listed",
+              "Removed"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner watermark",
+              "Detected in one corner",
+              "Repaired from surrounding pixels"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions and format",
+              "1024 × 1024 PNG",
+              "Unchanged: 1024 × 1024 PNG"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "why-screenshots-fail",
+      "title": "Why the invisible watermark survives screenshots and cropping",
+      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean."
+    },
+    {
+      "id": "what-it-can-clean",
+      "title": "What it can and cannot clean",
       "body": "Honest limits, so you know what the output is before you use it.",
       "items": [
         {
@@ -70,7 +133,7 @@
         },
         {
           "title": "The invisible watermark is a different story",
-          "body": "Google designed SynthID to survive edits like cropping, filters and compression, so removal cannot be guaranteed for every image and a later scan may still flag the file. That is a property of the watermark itself, not of this tool. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly."
+          "body": "Google designed SynthID to survive edits like cropping, filters and compression, so removal cannot be guaranteed for every image and a later scan may still flag the file. That is a property of the watermark itself, not of this tool."
         },
         {
           "title": "Need more than one at a time",
@@ -86,12 +149,12 @@
   ],
   "faq": [
     {
-      "question": "Is this SynthID remover really free?",
-      "answer": "Yes. The scan, the metadata removal and the corner-watermark repair all run on the free tier, one image at a time, with no account. The paid plans on our pricing page exist for batches — many images per job — not to unlock the basic result."
+      "question": "Can I see the scan report without cleaning anything?",
+      "answer": "Yes. You can scan an image for SynthID and the other signals on its own — the report runs first and cleaning is a separate click, so you can read what the file carries before anything is changed."
     },
     {
-      "question": "Does my image get uploaded?",
-      "answer": "No. The whole job runs in your browser: the file is read locally, scanned, cleaned and returned to you without ever leaving your device. That is also why there is no sign-up."
+      "question": "What file types does the remover accept?",
+      "answer": "PNG, JPEG and WebP. The cleaned file comes back in the format it arrived in, at the original resolution, and the free tool handles one image at a time."
     },
     {
       "question": "Which images carry a SynthID watermark?",
@@ -127,18 +190,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this SynthID remover really free?",
+            "name": "Can I see the scan report without cleaning anything?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The scan, the metadata removal and the corner-watermark repair all run on the free tier, one image at a time, with no account."
+              "text": "Yes. The scan runs first on its own and cleaning is a separate click, so you can read what the file carries before anything is changed."
             }
           },
           {
             "@type": "Question",
-            "name": "Does my image get uploaded?",
+            "name": "What file types does the remover accept?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The whole job runs in your browser and the file never leaves your device."
+              "text": "PNG, JPEG and WebP. The cleaned file comes back in its original format and resolution."
             }
           },
           {
@@ -147,6 +210,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The scan reports what the file actually carries; other AI tools may hold C2PA Content Credentials or plain EXIF/XMP tags instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will cleaning change how the image looks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Metadata removal does not touch pixels; the corner-watermark repair rebuilds only that small area from nearby image content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use cleaned images however I want?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — removing a watermark does not change ownership or licence; Google's terms and the rights attached to the image still apply."
             }
           }
         ]
