@@ -163,6 +163,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 </article>
               ) : null}
             </div>
+            <p className="sr-manage">
+              Already on a paid plan?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your subscription in the billing portal</a> — you sign in first if the portal asks.
+            </p>
           </section>
         ) : null}
 
@@ -178,6 +182,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <section className="sr-section" id="faq">
             <h2 className="sr-faq-heading">{faq.title}</h2>
             <div className="sr-prose"><RichBody body={faq.body} /></div>
+            {faq.table ? <DataTable table={faq.table} t={t} /> : null}
             <div className="sr-faq">
               {(content.faq ?? []).map((item) => (
                 <details key={item.question}>

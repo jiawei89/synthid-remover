@@ -37,7 +37,38 @@
           "title": "The visible corner mark, by eye",
           "body": "The Gemini-style corner watermark needs no tool. Open the image at full size and look at the corners, particularly the bottom-left where the mark is usually stamped. If a small visible logo is still there, the file still carries it — no detector needed. If the corner looks like ordinary image content, zoom in to confirm the area was rebuilt rather than blurred over before you call it clean."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three traces, where to check each, and what the result tells you",
+        "columns": [
+          "Trace",
+          "Where you check it",
+          "What the result tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The invisible SynthID watermark",
+              "Google's SynthID detector, with a Google account sign-in",
+              "The verdict on the woven-in pixel signal"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "The C2PA project's Verify tool at contentcredentials.org/verify",
+              "Whether a provenance manifest is present and what it records"
+            ]
+          },
+          {
+            "cells": [
+              "The visible corner mark",
+              "Your own eyes, at full size — corner first, then zoom in",
+              "Whether the mark is still there, or the area was rebuilt"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "removing-vs-detecting",
@@ -47,7 +78,46 @@
     {
       "id": "local-scan",
       "title": "The local scanner's report, field by field",
-      "body": "Before you upload anything to a public checker, the scanner on this site's homepage gives you a first pass entirely in your browser. The file never leaves your device, and the report lists the same traces the public tools test for, so you know what you are walking into. As always, check the live build for the exact fields — the report is a plain list, and this is what it names:\n\nWhether the invisible SynthID signal was found in the pixels, whether C2PA Content Credentials are present (with the manifest listed when they are), which EXIF/XMP metadata tags the file carries, whether a visible corner watermark was detected and in which corner, and the file's dimensions and format. Reading the report changes nothing: scanning and cleaning are separate steps, so you can look first and only run the cleanup when you choose to."
+      "body": "Before you upload anything to a public checker, the scanner on this site's homepage gives you a first pass entirely in your browser. The file never leaves your device, and the report lists the same traces the public tools test for, so you know what you are walking into. As always, check the live build for the exact fields — the report is a plain list, and this is what it names:\n\nReading the report changes nothing: scanning and cleaning are separate steps, so you can look first and only run the cleanup when you choose to.",
+      "table": {
+        "caption": "The report lines, and what each one names",
+        "columns": [
+          "Report line",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID signal",
+              "Whether the invisible watermark signal was found in the pixels"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "Whether the provenance manifest is present, with the manifest listed when it is"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Which metadata tags the file carries"
+            ]
+          },
+          {
+            "cells": [
+              "Corner watermark",
+              "Whether a visible corner watermark was detected, and in which corner"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions and format",
+              "The file's dimensions and format"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
@@ -71,7 +141,38 @@
     {
       "id": "limits",
       "title": "What detection can and cannot promise",
-      "body": "No detector in this workflow — Google's, the C2PA reader's, or the local scanner's — hands down a guaranteed verdict, and anyone who promises one is overselling. SynthID detection is probabilistic: Google's own material describes it as identifying the watermark with a confidence level, not a binary certainty. Aggressive edits, heavy recompression and re-encoding all change what the signal looks like by the time it reaches the detector, so the same image can read differently before and after processing. \"Detected\" does not measure how much of the watermark remains, and \"not detected\" does not certify that no trace ever existed.\n\nRead results the same way you would read any instrument: as a measurement with error bars. For a cleaned file, the practical bar is different from the theoretical one — metadata is either present or gone with no ambiguity, the corner mark is either visible or repaired, and the invisible watermark is the one line where the verdict carries uncertainty. Judge your file on the two certain checks, and treat the detector's watermark line as the honest residual risk rather than a pass/fail grade."
+      "body": "No detector in this workflow — Google's, the C2PA reader's, or the local scanner's — hands down a guaranteed verdict, and anyone who promises one is overselling. SynthID detection is probabilistic: Google's own material describes it as identifying the watermark with a confidence level, not a binary certainty. Aggressive edits, heavy recompression and re-encoding all change what the signal looks like by the time it reaches the detector, so the same image can read differently before and after processing. \"Detected\" does not measure how much of the watermark remains, and \"not detected\" does not certify that no trace ever existed.\n\nRead results the same way you would read any instrument: as a measurement with error bars. For a cleaned file, the practical bar is different from the theoretical one — metadata is either present or gone with no ambiguity, the corner mark is either visible or repaired, and the invisible watermark is the one line where the verdict carries uncertainty. Judge your file on the two certain checks, and treat the detector's watermark line as the honest residual risk rather than a pass/fail grade.",
+      "table": {
+        "caption": "Reading a result: the certain lines and the probabilistic one",
+        "columns": [
+          "Line",
+          "Kind of verdict",
+          "How to treat it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Metadata present or gone (C2PA, EXIF/XMP)",
+              "Certain",
+              "Written data is either there or it is not"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner mark present or repaired",
+              "Certain",
+              "You can see which it is"
+            ]
+          },
+          {
+            "cells": [
+              "Invisible watermark detected",
+              "Probabilistic",
+              "A confidence-level signal, not a pass/fail grade"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",

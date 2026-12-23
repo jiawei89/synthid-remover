@@ -38,7 +38,38 @@
           "title": "EXIF / XMP metadata",
           "body": "The ordinary tag block most cameras and generators write: capture settings, software names, timestamps, sometimes location. It says nothing about the picture itself, yet anyone who opens the file's properties can read it. The scan lists which tags your file carries so you can see exactly what a viewer would have seen."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three signals, and where each one sits",
+        "columns": [
+          "Signal",
+          "What it is",
+          "Where it lives"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID watermark",
+              "Google's invisible watermark added when the image was created in Gemini and other Google AI tools",
+              "The pixels — a frequency domain watermark that survives re-saving"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "A provenance manifest recording the image's origin",
+              "The file's metadata"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP tags",
+              "The ordinary metadata block most cameras and generators write",
+              "The file's metadata"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "four-steps",

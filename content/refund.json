@@ -17,7 +17,7 @@
       "items": [
         {
           "title": "Pro",
-          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. New customers pay $1 for their first month, under the same promise above."
+          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. Intro pricing for a new customer's first month sits under the same promise above."
         },
         {
           "title": "Studio",
@@ -43,7 +43,7 @@
   "faq": [
     {
       "question": "How do I cancel my subscription?",
-      "answer": "Cancel from your account, or ask us through the contact form if you cannot find it. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for. No phone call, no retention flow."
+      "answer": "Cancel any time in the [billing portal](/api/pay/portal) — sign in first if the portal asks — or ask us through the contact form if you cannot find it. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for. No phone call, no retention flow."
     },
     {
       "question": "Is the $1 first month really refundable?",
@@ -74,7 +74,7 @@
             "name": "How do I cancel my subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account, or ask us through the contact form. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for."
+              "text": "Cancel any time in the billing portal, or ask us through the contact form if you cannot find it. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for."
             }
           },
           {
