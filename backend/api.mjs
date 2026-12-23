@@ -396,7 +396,13 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       params["subscription_data[metadata][order_id]"] = orderId;
     }
     if (couponId) params["discounts[0][coupon]"] = couponId;
-    const made = await stripeCall(pay, "POST", "checkout/sessions", params);
+    let made = await stripeCall(pay, "POST", "checkout/sessions", params);
+    // Stripe refuses an unrestricted session while no payment methods are
+    // activated on the account ("No valid payment method types..."); retry once
+    // restricted to card so the hosted checkout page still opens.
+    if (!made.ok && /no valid payment method types/i.test(made.data?.error?.message ?? "")) {
+      made = await stripeCall(pay, "POST", "checkout/sessions", { ...params, "allowed_payment_method_types[]": "card" });
+    }
     if (!made.ok || !made.data.url) return json({ error: "checkout_failed" }, 502);
     await db.prepare("INSERT INTO shipsite_orders (id, account_id, stripe_customer_id, stripe_session_id, tier, billing_period, status, email, amount_usd, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
       .bind(orderId, session.id, customerId, made.data.id, tier, PERIOD_OF[tier] ?? null, "pending", session.user_email, (price.unit_amount ?? 0) / 100, now(), now())
