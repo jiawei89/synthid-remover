@@ -33,7 +33,45 @@
           "title": "The invisible SynthID pattern",
           "body": "Hidden in the pixel values and echoed in the file's metadata, where the scan and the metadata strip reach it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The marks in a Gemini export, at a glance",
+        "columns": [
+          "Mark",
+          "Visible?",
+          "Where it sits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Corner badge",
+              "Yes — a small badge stamped into a corner of the picture",
+              "The picture itself"
+            ]
+          },
+          {
+            "cells": [
+              "SynthID watermark",
+              "No — woven into the pixel values",
+              "The pixels, with markers echoed in the file's metadata"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA content credentials",
+              "No",
+              "The file's metadata"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF/XMP tags",
+              "No",
+              "The file's metadata"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "four-steps",
@@ -64,13 +102,47 @@
       "body": "A fresh export from Gemini typically reports every signal at once. Here is the report for a 1024×1024 PNG generated in Gemini, before and after one clean pass — this is the same report the tool above draws for your own file.\n\nOne line to read carefully: the metadata markers for the invisible watermark are stripped from the file, but the pixel-woven SynthID pattern itself is not altered — the section below spells out that limit.",
       "table": {
         "caption": "One clean pass on a 1024×1024 PNG generated in Gemini",
-        "columns": ["Scan report line", "Before cleaning", "After cleaning"],
+        "columns": [
+          "Scan report line",
+          "Before cleaning",
+          "After cleaning"
+        ],
         "rows": [
-          { "cells": ["SynthID watermark", "Detected — watermark markers present in the file's metadata", "Markers stripped from the file (the invisible pixel signal itself is not altered)"] },
-          { "cells": ["C2PA Content Credentials", "Present — content-credentials record inside the metadata", "Absent"] },
-          { "cells": ["EXIF / XMP metadata", "Listed — the file's metadata tags are named in the report", "Removed — no metadata blocks remain"] },
-          { "cells": ["Visible corner watermark", "Found — badge detected in the bottom-left corner", "Repaired — rebuilt pixel by pixel from the surrounding image"] },
-          { "cells": ["Dimensions", "1024 × 1024, PNG", "1024 × 1024, PNG — unchanged"] }
+          {
+            "cells": [
+              "SynthID watermark",
+              "Detected — watermark markers present in the file's metadata",
+              "Markers stripped from the file (the invisible pixel signal itself is not altered)"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "Present — content-credentials record inside the metadata",
+              "Absent"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Listed — the file's metadata tags are named in the report",
+              "Removed — no metadata blocks remain"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner watermark",
+              "Found — badge detected in the bottom-left corner",
+              "Repaired — rebuilt pixel by pixel from the surrounding image"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions",
+              "1024 × 1024, PNG",
+              "1024 × 1024, PNG — unchanged"
+            ]
+          }
         ]
       }
     },
@@ -95,7 +167,40 @@
           "title": "Not offered: deep removal of the invisible SynthID pattern",
           "body": "Google designed SynthID to survive crops, filters and compression, so pulling the invisible pattern out of the pixels is not something this tool does, and no guarantee is made that any later scan will come back clear. The general [SynthID removal page](/remove-synthid-from-image/) covers what the watermark is designed to withstand."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Changed, untouched, or not offered",
+        "columns": [
+          "Aspect of the file",
+          "What the clean does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Metadata (EXIF/XMP tags, C2PA content credentials)",
+              "Stripped completely, so the metadata-based AI signals platforms read are gone"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner badge",
+              "Rebuilt from the pixels around it"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions, format and quality",
+              "Untouched — original resolution, original format, no recompression"
+            ]
+          },
+          {
+            "cells": [
+              "Deep removal of the invisible SynthID pattern",
+              "Not offered"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "why-screenshots-fail",

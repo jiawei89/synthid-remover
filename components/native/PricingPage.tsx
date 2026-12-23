@@ -25,6 +25,9 @@ type PlanSpec = {
   note?: string;
   save?: boolean;
   flag?: "recommended" | "one-time";
+  tier: string;
+  cta: string;
+  offer?: string;
 };
 
 function planName(title: string): string {
@@ -47,7 +50,18 @@ function PlanCard({ spec, t }: { spec: PlanSpec; t: UiStrings }) {
       <div className="sr-plan-body">
         <RichBody body={spec.body} />
       </div>
-      <p className="sr-plan-flag-soon">{t.planComingSoon}</p>
+      <a
+        className="sr-primary sr-plan-cta"
+        href={`/api/pay/checkout?plan=${spec.tier}`}
+        data-shipsite-checkout
+        data-product={spec.tier}
+        data-shipsite-cta
+        data-shipsite-moment="page"
+        {...(spec.offer ? { "data-shipsite-offer": spec.offer } : {})}
+        rel="nofollow"
+      >
+        {spec.cta}
+      </a>
     </article>
   );
 }
@@ -70,15 +84,15 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const monthly: PlanSpec[] = [];
   if (proM && stuM) {
     monthly.push(
-      { title: proM.title, body: proM.body, figure: "$1", was: "$7", note: t.priceNoteProMonthly, flag: "recommended" },
-      { title: stuM.title, body: stuM.body, figure: "$15", per: "/mo", note: t.priceNoteStudioMonthly },
+      { title: proM.title, body: proM.body, figure: "$1", was: "$7", note: t.priceNoteProMonthly, flag: "recommended", tier: "pro-monthly", cta: t.planCtaPro, offer: "pro-first-month" },
+      { title: stuM.title, body: stuM.body, figure: "$15", per: "/mo", note: t.priceNoteStudioMonthly, tier: "studio-monthly", cta: t.planCtaStudio },
     );
   }
   const yearly: PlanSpec[] = [];
   if (proY && stuY) {
     yearly.push(
-      { title: proY.title, body: proY.body, figure: "$5.83", per: "/mo", note: t.priceNoteProYearly, save: true },
-      { title: stuY.title, body: stuY.body, figure: "$12.50", per: "/mo", note: t.priceNoteStudioYearly, save: true },
+      { title: proY.title, body: proY.body, figure: "$5.83", per: "/mo", note: t.priceNoteProYearly, save: true, tier: "pro-annual", cta: t.planCtaProYearly },
+      { title: stuY.title, body: stuY.body, figure: "$12.50", per: "/mo", note: t.priceNoteStudioYearly, save: true, tier: "studio-annual", cta: t.planCtaStudioYearly },
     );
   }
 
@@ -135,10 +149,24 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p className="sr-plan-price">$9</p>
                   <p className="sr-plan-price-note">{t.priceNoteBatch}</p>
                   <div className="sr-plan-body"><RichBody body={batch.body} /></div>
-                  <p className="sr-plan-flag-soon">{t.planComingSoon}</p>
+                  <a
+                    className="sr-primary sr-plan-cta"
+                    href="/api/pay/checkout?plan=batch-pass"
+                    data-shipsite-checkout
+                    data-product="batch-pass"
+                    data-shipsite-cta
+                    data-shipsite-moment="page"
+                    rel="nofollow"
+                  >
+                    {t.planCtaBatch}
+                  </a>
                 </article>
               ) : null}
             </div>
+            <p className="sr-manage">
+              Already on a paid plan?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your subscription in the billing portal</a> — you sign in first if the portal asks.
+            </p>
           </section>
         ) : null}
 
@@ -154,6 +182,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <section className="sr-section" id="faq">
             <h2 className="sr-faq-heading">{faq.title}</h2>
             <div className="sr-prose"><RichBody body={faq.body} /></div>
+            {faq.table ? <DataTable table={faq.table} t={t} /> : null}
             <div className="sr-faq">
               {(content.faq ?? []).map((item) => (
                 <details key={item.question}>

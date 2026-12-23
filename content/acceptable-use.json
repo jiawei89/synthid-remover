@@ -8,7 +8,7 @@
     {
       "id": "what-this-is",
       "title": "What this policy covers",
-      "body": "Synthid Remover strips metadata, content credentials and AI watermark signals from files. This page sets the one rule that governs that power: you may clean only files you made or have the right to change. The full legal terms live in our [terms of service](/terms/)."
+      "body": "Synthid Remover strips metadata, content credentials and AI watermark signals from files. This page sets the one rule that governs that power: you may clean only files you made or have the right to change. The full legal terms live in our [terms of service](/terms/). Not sure what a cleaned file still carries? The [Reverse SynthID](/reverse-synthid/) guide walks the public checks."
     },
     {
       "id": "allowed",

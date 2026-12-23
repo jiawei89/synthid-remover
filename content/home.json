@@ -131,7 +131,52 @@
           "title": "When to move to a paid plan",
           "body": "If you clean dozens of files a week or work with video, [the plans](/pricing/) add batch processing and video support on top of the free cleaning."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the free tool covers, and what the paid plans add",
+        "columns": [
+          "Job",
+          "Free tool",
+          "Paid plans"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Clean one image: scan, metadata strip, corner repair, download",
+              "Included — free and unlimited, no account",
+              "Included"
+            ]
+          },
+          {
+            "cells": [
+              "Many files in one batch run",
+              "Not on the free page",
+              "In the paid plans"
+            ]
+          },
+          {
+            "cells": [
+              "Larger files",
+              "Not on the free page",
+              "In the paid plans"
+            ]
+          },
+          {
+            "cells": [
+              "Video",
+              "Not in the free tool",
+              "In the paid plans"
+            ]
+          },
+          {
+            "cells": [
+              "File types and resolution",
+              "PNG, JPEG and WebP in and out, at the original resolution",
+              "Unchanged"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",

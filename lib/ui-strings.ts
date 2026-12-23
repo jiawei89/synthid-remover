@@ -113,6 +113,11 @@ const primary = {
   // Pricing page, free-first launch
   planLive: "Live today",
   planComingSoon: "Coming soon",
+  planCtaPro: "Get Pro",
+  planCtaProYearly: "Get Pro yearly",
+  planCtaStudio: "Get Studio",
+  planCtaStudioYearly: "Get Studio yearly",
+  planCtaBatch: "Buy the Batch Pass",
   planFreeName: "Free",
   planFreePrice: "$0",
   planFreeScope: "1 image per job, files up to 50 MB and 40 megapixels",
