@@ -277,6 +277,17 @@
       "navLabel": "Gemini Watermark Remover",
       "lastModified": "2026-12-20",
       "canonical": "/gemini-watermark-remover/"
+    },
+    {
+      "path": "/reverse-synthid/",
+      "contentKey": "reverse-synthid",
+      "role": "guide",
+      "title": "Reverse SynthID – Check If an Image Still Has Watermarks",
+      "description": "Learn how to check whether an image still carries SynthID watermarks, C2PA metadata or visible Gemini marks, and how to verify with public tools, honestly.",
+      "index": true,
+      "navLabel": "Reverse SynthID",
+      "lastModified": "2026-12-23",
+      "canonical": "/reverse-synthid/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
     {
       "label": "Gemini Watermark Remover",
       "href": "/gemini-watermark-remover/"
+    },
+    {
+      "label": "Reverse SynthID",
+      "href": "/reverse-synthid/"
     }
   ],
   "navGroups": [],

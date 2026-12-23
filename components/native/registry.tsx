@@ -13,6 +13,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import GeminiWatermarkRemoverPage from "./GeminiWatermarkRemoverPage";
 import RemoveSynthidFromImagePage from "./RemoveSynthidFromImagePage";
+import ReverseSynthidPage from "./ReverseSynthidPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/remove-synthid-from-image/": RemoveSynthidFromImagePage,
+  "/reverse-synthid/": ReverseSynthidPage,
   "/terms/": TermsPage,
 };
 
