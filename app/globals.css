@@ -510,6 +510,10 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
   align-items: stretch;
 }
 .sr-cycle { grid-column: 1 / -1; }
+@media (max-width: 599px) {
+  .sr-cycle { flex-direction: column; align-items: stretch; }
+  .sr-cycle-label { justify-content: center; }
+}
 .sr-cycle-wrap:has(#cycle-month:checked) .sr-plan-set-month { display: contents; }
 .sr-cycle-wrap:has(#cycle-year:checked) .sr-plan-set-year { display: contents; }
 #cycle-month:checked ~ .sr-plan-set-month { display: contents; }
