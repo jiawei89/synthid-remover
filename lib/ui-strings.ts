@@ -112,6 +112,9 @@ const primary = {
   proExampleVideo: "Video metadata cleaning — video files up to 60 seconds",
   proExampleCta: "Get Pro — $1 first month",
   proExampleTerms: "then $7/month",
+  // Upgrade cards at the tool's paywall moments (result, export; Pro intro offer)
+  momentResultTitle: "Cleaned and ready — Pro takes this on to the whole folder",
+  momentExportTitle: "Got your clean file? Pro handles the whole folder next",
   // Pricing page, free-first launch
   planLive: "Live today",
   planComingSoon: "Coming soon",

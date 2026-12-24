@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ProExampleCard from "@/components/native/ProExampleCard";
+import MomentUpgradeCard from "@/components/native/MomentUpgradeCard";
 import {
   cleanImage,
   detectCornerBadge,
@@ -52,6 +53,7 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
   const [dragOver, setDragOver] = useState(false);
   const [batchNote, setBatchNote] = useState(false);
   const [sourceUrl, setSourceUrl] = useState("");
+  const [exported, setExported] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scanRef = useRef<{
@@ -104,6 +106,7 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
     setFileName("");
     setBatchNote(false);
     setSourceUrl("");
+    setExported(false);
     if (inputRef.current) inputRef.current.value = "";
   }, [dropScan]);
 
@@ -384,7 +387,13 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             ) : null}
           </p>
           <div className="sr-result-row">
-            <a className="ss-primary" href={result.url} download={result.name} data-tool-download={extOf(result.format)}>
+            <a
+              className="ss-primary"
+              href={result.url}
+              download={result.name}
+              data-tool-download={extOf(result.format)}
+              onClick={() => setExported(true)}
+            >
               {t.downloadClean}
             </a>
             <span className="sr-size">
@@ -399,6 +408,8 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             {t.feedbackInvite} <a href="/contact/">{t.feedbackLink}</a>
           </p>
           <p className="sr-fineprint">{t.synthidHint}</p>
+          <MomentUpgradeCard t={t} moment="result" />
+          {exported ? <MomentUpgradeCard t={t} moment="export" /> : null}
         </div>
       ) : (
         <div className="sr-tool-actions">

@@ -164,6 +164,15 @@ function useMomentSlot(moment: PaywallMoment, experiment: PaywallExperiment | un
   return mine;
 }
 
+/** Claim a paywall moment for a card the page builds itself (the kit's cards
+ *  call this hook internally): true while this card holds the page's one slot
+ *  for the moment, so two cards never show for the same moment. Pass
+ *  eligible=false while the card is showing the kit's OfferCard instead, so
+ *  the OfferCard's own claim wins. */
+export function useMomentClaim(moment: PaywallMoment, eligible: boolean): boolean {
+  return useMomentSlot(moment, undefined, eligible);
+}
+
 // ---- Marks ----
 
 function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
