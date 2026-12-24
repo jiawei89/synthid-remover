@@ -217,7 +217,9 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-import { handleApiRequest } from "./backend/api.mjs";
+import { handleApiRequest, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -227,6 +229,12 @@ export default {
     if (workersDev) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: workersDev, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform kit first: the unified sign-in bridge and the payment relay own
+    // their routes before anything below (static fallback, catch-all, site API).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const apiUrl = new URL(request.url);
     const isBackend = apiUrl.pathname.startsWith("/api/")
       || Boolean(env.INDEXNOW_KEY && apiUrl.pathname === `/${env.INDEXNOW_KEY}.txt`);

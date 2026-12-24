@@ -120,7 +120,11 @@ async function priceForTier(pay, project, tier) {
   const query = `active:'true' AND metadata['shipsite_project_id']:'${project}' AND metadata['shipsite_tier_id']:'${tier}'`;
   const res = await stripeCall(pay, "GET", `prices/search?query=${encodeURIComponent(query)}&limit=10`);
   const list = (res.ok ? res.data.data : []).sort((a, b) => (b.created ?? 0) - (a.created ?? 0));
-  const value = list[0] ?? null;
+  // A price whose billing period does not match the tier (monthly/annual/one-time)
+  // is not the tier's price: treat it as missing, never charge it.
+  const wantInterval = tier === "batch-pass" ? null : tier.endsWith("-annual") ? "year" : tier.endsWith("-monthly") ? "month" : null;
+  const gotInterval = list[0]?.recurring?.interval ?? null;
+  const value = list[0] && gotInterval === wantInterval ? list[0] : null;
   if (value) priceCache.set(cacheKey, { value, at: Date.now() });
   return value;
 }
@@ -176,7 +180,7 @@ async function sessionRow(db, request) {
   if (!db) return null;
   const token = cookieOf(request, SESSION_COOKIE);
   if (!token) return null;
-  const row = await db.prepare("SELECT id, user_sub, user_email, user_name, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1").bind(await sha256hex(token)).first();
+  const row = await db.prepare("SELECT id, user_sub, user_email, user_name, user_picture, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1").bind(await sha256hex(token)).first();
   if (!row?.expires_at || row.expires_at <= now()) return null;
   return row;
 }
@@ -247,6 +251,48 @@ async function signatureOk(payloadText, header, secret) {
   let diff = hexed.length ^ (parts.v1 ?? "").length;
   for (let i = 0; i < Math.min(hexed.length, parts.v1.length); i++) diff |= hexed.charCodeAt(i) ^ parts.v1.charCodeAt(i);
   return diff === 0;
+}
+
+/* ---------- Stripe fulfillment, shared by webhook and platform relay ---------- */
+
+// Takes an ALREADY-VERIFIED Stripe event: no Stripe-Signature or OWNER_RELAY_SECRET
+// work here. Both entry points (site webhook, platform relay) share it, so dedupe
+// by Stripe event id and by business effect (order status guard, refund id) holds
+// across both. Returns {received:true} only after the DB writes commit; false when
+// the database is not bound; throws so the caller can answer 5xx.
+export async function fulfillStripeEvent(event, env) {
+  const db = env.DB ?? null;
+  if (!db) return false;
+  const pay = stripeOf(env);
+  const project = env.SHIPSITE_PROJECT_ID ?? "";
+  const type = event?.type ?? "";
+  const object = event?.data?.object ?? {};
+  // A project tag that is not ours: acknowledge without side effects.
+  if (object.metadata?.shipsite_project_id && object.metadata.shipsite_project_id !== project) return { received: true };
+  // Duplicate delivery of the same Stripe event: no second grant.
+  if (event?.id) {
+    const seen = await db.prepare("SELECT id FROM shipsite_events WHERE name = 'stripe_event' AND props LIKE ? LIMIT 1").bind(`%"${event.id}"%`).first();
+    if (seen) return { received: true };
+  }
+  if (type === "checkout.session.completed") {
+    const order = await db.prepare("SELECT * FROM shipsite_orders WHERE stripe_session_id = ? LIMIT 1").bind(object.id).first();
+    if (order) await grantOnce(db, order, object.customer, object.subscription, pay?.mode ?? "test");
+  } else if (type === "customer.subscription.deleted") {
+    await db.prepare("UPDATE shipsite_orders SET status = 'canceled', updated_at = ? WHERE stripe_subscription_id = ? AND status = 'complete'").bind(now(), object.id).run();
+  } else if (type === "charge.refunded") {
+    const orderId = object.metadata?.order_id;
+    const refundId = object.refunds?.data?.[0]?.id ?? object.id;
+    if (orderId) {
+      const seen = await db.prepare("SELECT id FROM shipsite_events WHERE name = 'refund' AND props LIKE ? LIMIT 1").bind(`%"${(refundId ?? "").slice(0, 40)}"%`).first();
+      if (!seen) {
+        await db.prepare("UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE id = ?").bind(now(), orderId).run();
+        await writeEvent(db, "evs_", "refund", "/api/pay/webhook", { order_id: orderId, refund_id: refundId, plan_id: object.metadata?.shipsite_tier_id, amount_usd: (object.amount_refunded ?? 0) / 100, provider: "stripe", mode: pay?.mode ?? "test" });
+      }
+    }
+  }
+  // Mark the event done only after the writes above committed.
+  if (event?.id) await writeEvent(db, "evs_", "stripe_event", "/api/pay/webhook", { event_id: event.id, type });
+  return { received: true };
 }
 
 /* ---------- routes ---------- */
@@ -327,12 +373,12 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
 
   if (path === "/api/auth/me" && method === "GET") {
     const session = await sessionRow(db, request);
-    if (!session) return json({ signed_in: false, signedIn: false });
+    if (!session) return json({ signed_in: false, signedIn: false }, 401);
     const plan = await activePlan(db, session.id);
     return json({
       signed_in: true,
       signedIn: true,
-      user: { email: session.user_email, name: session.user_name ?? null, picture: null },
+      user: { email: session.user_email, name: session.user_name ?? null, picture: session.user_picture ?? null },
       email: session.user_email,
       plan: plan?.tier ?? "free",
       subscription: Boolean(plan && SUBSCRIPTION_TIERS.has(plan.tier)),
@@ -341,6 +387,10 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
 
   if (path === "/api/auth/logout" && method === "POST") {
     const clear = [`${SESSION_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure; HttpOnly`, `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure`, `${RETURN_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure`];
+    // Revoke the row, not only the cookie: a session written by the platform
+    // auth module (same table) must stop working on every entry point.
+    const token = cookieOf(request, SESSION_COOKIE);
+    if (token && db) await db.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256hex(token)).run();
     if (wantsJson(request)) return json({ signed_in: false }, 200, clear);
     return redirect(sameOriginReturn(request.headers.get("Referer"), origin) ?? "/", 303, clear);
   }
@@ -394,6 +444,12 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       params["subscription_data[metadata][shipsite_project_id]"] = project;
       params["subscription_data[metadata][shipsite_tier_id]"] = tier;
       params["subscription_data[metadata][order_id]"] = orderId;
+    } else {
+      // One-off purchases carry the same trio on the payment intent, so the
+      // charge.refunded webhook can find the order without a session lookup.
+      params["payment_intent_data[metadata][shipsite_project_id]"] = project;
+      params["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
+      params["payment_intent_data[metadata][order_id]"] = orderId;
     }
     if (couponId) params["discounts[0][coupon]"] = couponId;
     let made = await stripeCall(pay, "POST", "checkout/sessions", params);
@@ -439,34 +495,11 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     if (!db) return json({ error: "database_not_bound" }, 503);
     let event = {};
     try { event = JSON.parse(payloadText); } catch { return json({ error: "bad_request" }, 400); }
-    const type = event?.type ?? "";
-    const object = event?.data?.object ?? {};
-    if (object.metadata?.shipsite_project_id && object.metadata.shipsite_project_id !== project) return json({});
-    if (type === "checkout.session.completed") {
-      const order = await db.prepare("SELECT * FROM shipsite_orders WHERE stripe_session_id = ? LIMIT 1").bind(object.id).first();
-      if (order) {
-        if (order.stripe_session_id && object.metadata?.shipsite_project_id !== project && object.client_reference_id) { /* fallthrough grant */ }
-        await grantOnce(db, order, object.customer, object.subscription, pay?.mode ?? "test");
-      }
-      return json({});
-    }
-    if (type === "customer.subscription.deleted") {
-      await db.prepare("UPDATE shipsite_orders SET status = 'canceled', updated_at = ? WHERE stripe_subscription_id = ? AND status = 'complete'").bind(now(), object.id).run();
-      return json({});
-    }
-    if (type === "charge.refunded") {
-      const orderId = object.metadata?.order_id;
-      const refundId = object.refunds?.data?.[0]?.id ?? object.id;
-      if (orderId) {
-        const seen = await db.prepare("SELECT id FROM shipsite_events WHERE name = 'refund' AND props LIKE ? LIMIT 1").bind(`%"${(refundId ?? "").slice(0, 40)}"%`).first();
-        if (!seen) {
-          await db.prepare("UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE id = ?").bind(now(), orderId).run();
-          await writeEvent(db, "evs_", "refund", "/api/pay/webhook", { order_id: orderId, refund_id: refundId, plan_id: object.metadata?.shipsite_tier_id, amount_usd: (object.amount_refunded ?? 0) / 100, provider: "stripe", mode: pay?.mode ?? "test" });
-        }
-      }
-      return json({});
-    }
-    return json({});
+    // The signature above is the only trust step here: fulfillment itself is
+    // shared with the platform relay, so both entry points behave identically.
+    const done = await fulfillStripeEvent(event, env);
+    if (done === false) return json({ error: "fulfill_failed" }, 500);
+    return json({ received: true });
   }
 
   if (path === "/api/pay/plan" && method === "GET") {
