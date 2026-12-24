@@ -85,14 +85,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   if (proM && stuM) {
     monthly.push(
       { title: proM.title, body: proM.body, figure: "$1", was: "$7", note: t.priceNoteProMonthly, flag: "recommended", tier: "pro-monthly", cta: t.planCtaPro, offer: "pro-first-month" },
-      { title: stuM.title, body: stuM.body, figure: "$15", per: "/mo", note: t.priceNoteStudioMonthly, tier: "studio-monthly", cta: t.planCtaStudio },
+      { title: stuM.title, body: stuM.body, figure: "$15", note: t.priceNoteStudioMonthly, tier: "studio-monthly", cta: t.planCtaStudio },
     );
   }
   const yearly: PlanSpec[] = [];
   if (proY && stuY) {
     yearly.push(
-      { title: proY.title, body: proY.body, figure: "$5.83", per: "/mo", note: t.priceNoteProYearly, saveLabel: t.planSaveProYearly, tier: "pro-annual", cta: t.planCtaProYearly },
-      { title: stuY.title, body: stuY.body, figure: "$12.50", per: "/mo", note: t.priceNoteStudioYearly, saveLabel: t.planSaveStudioYearly, tier: "studio-annual", cta: t.planCtaStudioYearly },
+      { title: proY.title, body: proY.body, figure: "$5.83", note: t.priceNoteProYearly, saveLabel: t.planSaveProYearly, tier: "pro-annual", cta: t.planCtaProYearly },
+      { title: stuY.title, body: stuY.body, figure: "$12.50", note: t.priceNoteStudioYearly, saveLabel: t.planSaveStudioYearly, tier: "studio-annual", cta: t.planCtaStudioYearly },
     );
   }
 
