@@ -44,6 +44,12 @@ export default function ProExampleCard({ t }: { t: UiStrings }) {
   }, []);
 
   const press = () => {
+    // Record the buy click before the link navigates; track enqueues without
+    // awaiting, so navigation is not delayed. This beside-the-drop-zone card
+    // is the tool-moment paywall; its tags must match the anchor's
+    // data-shipsite-* attributes exactly, so the kit's own report of the same
+    // click dedupes against this one.
+    track("cta_click", { moment: "tool", offer_id: OFFER_ID, variant: "b" });
     setBusy(true);
     if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
     busyTimer.current = window.setTimeout(() => setBusy(false), 3000);
@@ -54,7 +60,7 @@ export default function ProExampleCard({ t }: { t: UiStrings }) {
       className="sr-pro-card"
       aria-label={t.proExampleTitle}
       data-shipsite-paywall
-      data-shipsite-moment="limit"
+      data-shipsite-moment="tool"
       data-shipsite-offer={OFFER_ID}
       data-shipsite-variant="b"
     >
@@ -71,7 +77,7 @@ export default function ProExampleCard({ t }: { t: UiStrings }) {
           href={CHECKOUT_URL}
           rel="nofollow"
           data-shipsite-cta
-          data-shipsite-moment="limit"
+          data-shipsite-moment="tool"
           data-shipsite-offer={OFFER_ID}
           data-shipsite-variant="b"
           data-product="pro-monthly"

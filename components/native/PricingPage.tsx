@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichBody, DataTable } from "@/components/site/blocks";
 import WaitlistForm from "@/components/site/WaitlistForm";
+import PlanCta from "./PlanCta";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
@@ -50,18 +51,7 @@ function PlanCard({ spec, t }: { spec: PlanSpec; t: UiStrings }) {
       <div className="sr-plan-body">
         <RichBody body={spec.body} />
       </div>
-      <a
-        className="sr-primary sr-plan-cta"
-        href={`/api/pay/checkout?plan=${spec.tier}`}
-        data-shipsite-checkout
-        data-product={spec.tier}
-        data-shipsite-cta
-        data-shipsite-moment="page"
-        {...(spec.offer ? { "data-shipsite-offer": spec.offer } : {})}
-        rel="nofollow"
-      >
-        {spec.cta}
-      </a>
+      <PlanCta tier={spec.tier} cta={spec.cta} offer={spec.offer} />
     </article>
   );
 }
@@ -84,7 +74,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const monthly: PlanSpec[] = [];
   if (proM && stuM) {
     monthly.push(
-      { title: proM.title, body: proM.body, figure: "$1", was: "$7", note: t.priceNoteProMonthly, flag: "recommended", tier: "pro-monthly", cta: t.planCtaPro, offer: "pro-first-month" },
+      { title: proM.title, body: proM.body, figure: "$1", was: "$7", note: t.priceNoteProMonthly, flag: "recommended", tier: "pro-monthly", cta: t.planCtaPro, offer: "pro-monthly-intro" },
       { title: stuM.title, body: stuM.body, figure: "$15", note: t.priceNoteStudioMonthly, tier: "studio-monthly", cta: t.planCtaStudio },
     );
   }
@@ -149,17 +139,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <p className="sr-plan-price">$9</p>
                   <p className="sr-plan-price-note">{t.priceNoteBatch}</p>
                   <div className="sr-plan-body"><RichBody body={batch.body} /></div>
-                  <a
-                    className="sr-primary sr-plan-cta"
-                    href="/api/pay/checkout?plan=batch-pass"
-                    data-shipsite-checkout
-                    data-product="batch-pass"
-                    data-shipsite-cta
-                    data-shipsite-moment="page"
-                    rel="nofollow"
-                  >
-                    {t.planCtaBatch}
-                  </a>
+                  <PlanCta tier="batch-pass" cta={t.planCtaBatch} />
                 </article>
               ) : null}
             </div>
