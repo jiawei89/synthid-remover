@@ -94,9 +94,9 @@ const primary = {
   planRecommended: "Recommended",
   planOneTime: "One-time",
   priceNoteProMonthly: "first month, then $7 a month",
-  priceNoteProYearly: "per month, billed $70 a year",
-  priceNoteStudioMonthly: "per month",
-  priceNoteStudioYearly: "per month, billed $150 a year",
+  priceNoteProYearly: "a month, billed $70 a year",
+  priceNoteStudioMonthly: "a month",
+  priceNoteStudioYearly: "a month, billed $150 a year",
   priceNoteBatch: "once, for 30 days",
   docUpdated: "Last updated {date}",
   // Free-plan limits on the tool
