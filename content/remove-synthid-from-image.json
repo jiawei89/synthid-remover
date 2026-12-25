@@ -95,6 +95,29 @@
       ]
     },
     {
+      "id": "free-guide",
+      "title": "How to remove SynthID from an image for free",
+      "body": "The cleaner on this page is the free version of [Synthid Remover](/), and every step below runs in your browser: no upload, no account and no limit on how many images you clean — one file at a time. If your image came out of Google Gemini, the same engine is preset for Gemini files on the [Gemini Watermark Remover](/gemini-watermark-remover/) page.",
+      "steps": [
+        {
+          "title": "Open the free tool — no sign-up",
+          "body": "Use the cleaner at the top of this page, or reach it from the [homepage](/). There is nothing to install and no account to create: the free tool is ready the moment the page loads."
+        },
+        {
+          "title": "Select or drop your image",
+          "body": "Pick a PNG, JPEG or WebP from your computer or drag it in. The scan reads the file locally in your browser, so the image is never uploaded to a server."
+        },
+        {
+          "title": "Clean in one click",
+          "body": "The report lists every signal the file carries, then one click strips the metadata and repairs the visible corner watermark — all processed on your device."
+        },
+        {
+          "title": "Download and repeat, free",
+          "body": "The clean file downloads at the original resolution. Use the free tool as often as you like: no sign-up, no upload, one image per pass, repeated as many times as you need."
+        }
+      ]
+    },
+    {
       "id": "scan-example",
       "title": "Real example: a scan before/after on an AI-generated PNG",
       "body": "Here is what the report looks like for a typical 1024 × 1024 PNG saved by an AI image generator: the invisible watermark signal is detected, both metadata blocks are listed, and the corner watermark is found. One clean pass later the file is a plain PNG again — whether your goal is to remove an AI watermark from an image before posting it or just to see what it was carrying, nothing else about the file changes.",
@@ -180,6 +203,14 @@
   ],
   "faq": [
     {
+      "question": "Is there a free SynthID remover?",
+      "answer": "Yes — the image cleaner on this page is free. It scans and cleans an image entirely in your browser: nothing is uploaded, no sign-up is needed, and you can use it on as many images as you like, one at a time. The paid plans only add batch processing and larger files."
+    },
+    {
+      "question": "Does the free version remove SynthID from images completely?",
+      "answer": "Everything written into the file is removed completely: C2PA Content Credentials and EXIF/XMP tags are stripped and cannot be recovered from the cleaned file, and the visible corner watermark is repaired from the surrounding image. The invisible SynthID pixel watermark is a different case — Google designed it to survive edits like cropping, filters and re-saving, so no tool can guarantee its removal on every image. This tool reports honestly what its scan finds instead of promising more than the watermark's design allows."
+    },
+    {
       "question": "Can I see the scan report without cleaning anything?",
       "answer": "Yes. You can scan an image for SynthID and the other signals on its own — the report runs first and cleaning is a separate click, so you can read what the file carries before anything is changed."
     },
@@ -257,6 +288,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No — removing a watermark does not change ownership or licence; Google's terms and the rights attached to the image still apply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free SynthID remover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — the image cleaner on this page is free. It scans and cleans an image entirely in your browser: nothing is uploaded, no sign-up is needed, and you can use it on as many images as you like, one at a time. The paid plans only add batch processing and larger files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the free version remove SynthID from images completely?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything written into the file is removed completely: C2PA Content Credentials and EXIF/XMP tags are stripped and cannot be recovered from the cleaned file, and the visible corner watermark is repaired from the surrounding image. The invisible SynthID pixel watermark is a different case — Google designed it to survive edits like cropping, filters and re-saving, so no tool can guarantee its removal on every image. This tool reports honestly what its scan finds instead of promising more than the watermark's design allows."
             }
           }
         ]
