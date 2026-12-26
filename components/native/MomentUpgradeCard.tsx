@@ -25,6 +25,7 @@ function payStatus() {
     .catch(() => null);
   return statusPromise;
 }
+export { payStatus };
 
 export default function MomentUpgradeCard({ t, moment }: { t: UiStrings; moment: "result" | "export" }) {
   const [ready, setReady] = useState(false);

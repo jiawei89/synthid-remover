@@ -36,7 +36,7 @@ export default function RemoveSynthidFromImagePage({ content, config }: NativeRo
           ) : null}
         </section>
 
-        {tool ? <Band section={tool} t={t} id={tool.id} /> : null}
+        {tool ? <Band section={tool} t={t} /> : null}
 
         {flow.map((section) => (
           <Band key={section.id} section={section} t={t} id={section.id} />

@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type DragEvent } from "react"
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ProExampleCard from "@/components/native/ProExampleCard";
 import MomentUpgradeCard from "@/components/native/MomentUpgradeCard";
+import LimitUpgradeCard from "@/components/native/LimitUpgradeCard";
 import {
   cleanImage,
   detectCornerBadge,
@@ -352,6 +353,9 @@ export default function CleanImageTool({ t, id = "tool" }: { t: UiStrings; id?: 
             <p className="sr-fineprint">
               {t.batchNoteLine} <a href="/pricing/">{t.planRaiseNote}</a>
             </p>
+          ) : null}
+          {errorKind === "toolarge" || errorKind === "topixels" || (batchNote && errorKind === null) ? (
+            <LimitUpgradeCard t={t} title={errorKind ? errorMessage : t.batchNoteLine} />
           ) : null}
           {errorKind !== null ? (
             <div className="sr-retry-row">
