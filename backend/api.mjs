@@ -621,7 +621,7 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     const vk = await visitorKeyOf(request, db);
     if (await rateLimited(db, "shipsite_waitlist_signups", "visitor_key", vk, 10 * 60000, 8)) return json({ error: "rate_limited" }, 429);
     try {
-      await db.prepare("INSERT INTO shipsite_waitlist_signups (email, source, visitor_key, created_at) VALUES (?,?,?,?)").bind(email, source || undefined, vk, now()).run();
+      await db.prepare("INSERT INTO shipsite_waitlist_signups (email, source, visitor_key, created_at) VALUES (?,?,?,?)").bind(email, source, vk, now()).run();
     } catch (error) {
       if (!String(error?.message ?? "").includes("UNIQUE")) throw error;
     }
