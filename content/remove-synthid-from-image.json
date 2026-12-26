@@ -78,19 +78,19 @@
       "steps": [
         {
           "title": "Pick your image",
-          "body": "Select the file from your computer or drag it in. Nothing is sent anywhere: the scan reads the file locally in your browser."
+          "body": "Select the file or drag it in — the scan reads it locally, nothing is sent anywhere."
         },
         {
           "title": "Read the scan report",
-          "body": "You get a plain list: whether an invisible watermark signal was found, whether C2PA metadata is present, and which EXIF/XMP tags the file carries."
+          "body": "A plain list: watermark signal found or not, C2PA metadata, EXIF/XMP tags."
         },
         {
           "title": "Clean and repair",
-          "body": "One click removes the metadata and fixes the visible corner watermark, working from the image itself rather than covering it with a patch."
+          "body": "One click removes the metadata and fixes the visible corner watermark."
         },
         {
           "title": "Download the clean file",
-          "body": "The result downloads at the original resolution, with the metadata gone. Repeat as often as you like on the free tool, one image at a time."
+          "body": "Original resolution, metadata gone — free, one image at a time."
         }
       ],
       "table": {
@@ -114,19 +114,19 @@
       "steps": [
         {
           "title": "Open the free tool — no sign-up",
-          "body": "Use the cleaner at the top of this page, or reach it from the [homepage](/). There is nothing to install and no account to create: the free tool is ready the moment the page loads."
+          "body": "The cleaner at the top of this page: nothing to install, no account."
         },
         {
           "title": "Select or drop your image",
-          "body": "Pick a PNG, JPEG or WebP from your computer or drag it in. The scan reads the file locally in your browser, so the image is never uploaded to a server."
+          "body": "Pick a PNG, JPEG or WebP — the scan reads it locally, never uploaded."
         },
         {
           "title": "Clean in one click",
-          "body": "The report lists every signal the file carries, then one click strips the metadata and repairs the visible corner watermark — all processed on your device."
+          "body": "One click strips the metadata and repairs the corner watermark — on your device."
         },
         {
           "title": "Download and repeat, free",
-          "body": "The clean file downloads at the original resolution. Use the free tool as often as you like: no sign-up, no upload, one image per pass, repeated as many times as you need."
+          "body": "Downloads at the original resolution — free to repeat, one image per pass."
         }
       ]
     },
@@ -183,7 +183,7 @@
     {
       "id": "why-screenshots-fail",
       "title": "Why the invisible watermark survives screenshots and cropping",
-      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean. Posting the cleaned image to Instagram? The [Instagram story guide](/remove-ai-info-from-instagram-story/) walks through stopping the \"Made with AI\" label before you post.",
+      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone.\n\n**It does strip the readable metadata** — but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression, including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly.\n\n**That is why this tool scans the pixels for the signal** and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean.\n\nPosting the cleaned image to Instagram? The [Instagram story guide](/remove-ai-info-from-instagram-story/) walks through stopping the \"Made with AI\" label before you post.",
       "table": {
         "caption": "Every workaround, and what it leaves behind",
         "columns": [
