@@ -183,7 +183,7 @@
     {
       "id": "why-screenshots-fail",
       "title": "Why the invisible watermark survives screenshots and cropping",
-      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean.",
+      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean. Posting the cleaned image to Instagram? The [Instagram story guide](/remove-ai-info-from-instagram-story/) walks through stopping the \"Made with AI\" label before you post.",
       "table": {
         "caption": "Every workaround, and what it leaves behind",
         "columns": [

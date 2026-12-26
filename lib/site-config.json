@@ -288,6 +288,17 @@
       "navLabel": "Reverse SynthID",
       "lastModified": "2026-12-23",
       "canonical": "/reverse-synthid/"
+    },
+    {
+      "path": "/remove-ai-info-from-instagram-story/",
+      "contentKey": "remove-ai-info-from-instagram-story",
+      "role": "guide",
+      "title": "Remove AI Info From an Instagram Story – C2PA & Metadata",
+      "description": "Strip C2PA and EXIF metadata from an AI image in your browser before posting, so your Instagram story is not labelled from attached AI provenance data.",
+      "index": true,
+      "navLabel": "Remove AI info from Instagram story",
+      "lastModified": "2026-12-26",
+      "canonical": "/remove-ai-info-from-instagram-story/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "Reverse SynthID",
       "href": "/reverse-synthid/"
+    },
+    {
+      "label": "Remove AI info from Instagram story",
+      "href": "/remove-ai-info-from-instagram-story/"
     }
   ],
   "navGroups": [],

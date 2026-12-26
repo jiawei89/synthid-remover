@@ -13,6 +13,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import GeminiWatermarkRemoverPage from "./GeminiWatermarkRemoverPage";
 import RemoveSynthidFromImagePage from "./RemoveSynthidFromImagePage";
+import RemoveAiInfoFromInstagramStoryPage from "./RemoveAiInfoFromInstagramStoryPage";
 import ReverseSynthidPage from "./ReverseSynthidPage";
 import TermsPage from "./TermsPage";
 
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/remove-synthid-from-image/": RemoveSynthidFromImagePage,
+  "/remove-ai-info-from-instagram-story/": RemoveAiInfoFromInstagramStoryPage,
   "/reverse-synthid/": ReverseSynthidPage,
   "/terms/": TermsPage,
 };

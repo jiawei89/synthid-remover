@@ -1,0 +1,100 @@
+{
+  "title": "Remove AI Info From an Instagram Story – C2PA & Metadata",
+  "description": "Strip C2PA and EXIF metadata from an AI image in your browser before posting, so your Instagram story is not labelled from attached AI provenance data.",
+  "h1": "How to Remove AI Info From an Instagram Story",
+  "heroText": "Instagram adds its \"Made with AI\" label when the file you upload carries AI provenance data — chiefly a C2PA Content Credentials manifest and EXIF/XMP metadata written by the tool that generated it. Strip that metadata from the file before posting and the label has nothing in the file to read. The cleaner on the homepage does this entirely in your browser: drag the image in, let it scan, run the cleanup, and download a file with the provenance metadata gone. This page walks through the whole job, from checking what your file carries to posting the cleaned result.",
+  "ctas": [
+    {
+      "label": "Clean your image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Also remove the invisible SynthID watermark",
+      "href": "/remove-synthid-from-image/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-the-label-appears",
+      "title": "Why Instagram stories get a \"Made with AI\" label",
+      "body": "When an image comes out of Gemini, Imagen, ChatGPT's image tools or most other AI generators, the file itself arrives with written provenance attached. Two kinds travel together:\n\nC2PA Content Credentials. A structured manifest embedded in the file that records which model made the image, when, and what edits were applied afterwards. Think of it as a signed birth certificate riding inside the JPEG or PNG.\n\nEXIF and XMP metadata. The older tag systems cameras and editors use. AI generators write their own tags into these blocks too — model names, software fields, generation parameters.\n\nWhen you upload a photo to Instagram, the platform reads the file before it publishes your story. If it finds a C2PA manifest or metadata tags pointing to an AI generator, it applies the \"Made with AI\" label on its own initiative. The label is not a judgment Instagram made about how your picture looks — it is a reaction to text stored inside the file. That is why the same image, exported clean from a photo editor, can post without a label while the original upload gets one."
+    },
+    {
+      "id": "what-metadata-decides",
+      "title": "What the attached data decides — and what it doesn't",
+      "body": "Here is the honest framing, because it shapes what any cleanup can promise.\n\nWhat the file decides: if your image carries C2PA credentials or AI-specific EXIF/XMP tags, that is a direct, machine-readable signal Instagram can act on. Remove it and that particular route to the label is closed. This is the part you control, and it is the part this page's workflow handles.\n\nWhat the file does not decide: Instagram also runs its own AI classifiers that look at the image content itself, and platforms may label based on other signals — for example, provenance data arriving through their own servers rather than your file. So a stripped file is not a guaranteed label-free post, and conversely a file left untouched will not always be labelled. What metadata removal gives you is a file that no longer announces itself, which is the strongest position a cleaned file can be in. No tool can promise a specific outcome on someone else's platform, and this one doesn't."
+    },
+    {
+      "id": "step-by-step",
+      "title": "Step by step: clean your image before posting",
+      "body": "The whole job happens on the homepage of this site, in one screen, before Instagram is ever opened. Work through it in this order:",
+      "items": [
+        {
+          "title": "1. Save the image from your AI tool",
+          "body": "Download the finished image from Gemini or your generator at the resolution you intend to post. Don't screenshot it — a screenshot loses resolution and starts a new file, while the original download is what you want to clean."
+        },
+        {
+          "title": "2. Drag it into the cleaner",
+          "body": "Open the homepage and drop the file onto the tool. Nothing uploads: the file is read directly in your browser tab."
+        },
+        {
+          "title": "3. Read the scan",
+          "body": "The scanner reports what the file actually carries: whether a SynthID signal was found in the pixels, whether C2PA Content Credentials are present, which EXIF/XMP tags it holds, and whether a visible corner watermark was detected. For the story-labeling question, the lines that matter are the metadata ones — the tags Instagram reads at upload."
+        },
+        {
+          "title": "4. Run the cleanup",
+          "body": "One action strips the metadata: the C2PA manifest, the EXIF block and the XMP data are all removed from the file in a single pass. The pixels themselves are not recompressed, so what you get back looks identical to what you put in."
+        },
+        {
+          "title": "5. Download the cleaned file",
+          "body": "Save the result to your device. This new file — not the original — is what you post to your story."
+        }
+      ]
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How the cleanup strips the metadata",
+      "body": "The cleaner rewrites the image container without the provenance blocks. C2PA credentials, EXIF and XMP are stored as data sections alongside the pixels; the tool rebuilds the file keeping the pixels and dropping those sections entirely, so there is no manifest left for Instagram's reader to find. It also clears visible corner watermarks stamped onto the image, rebuilding that area of the picture rather than blurring it.\n\nEverything runs locally in your browser tab. There is no sign-up, the file never leaves your device, and the tool is free with no per-image limit — you can clean your whole batch of story images in one sitting. Because the processing happens on your machine, the result also does not depend on a server round-trip: what you download is the file your browser produced, directly."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, start to finish",
+      "body": "Say you generated a poster image in Gemini and saved it as poster.jpg. You drag it into the cleaner, and the scan reports: a C2PA manifest present (recording the generating model), an EXIF block with software tags, XMP metadata describing the generation, and a visible Gemini-style mark in the bottom-left corner. The SynthID line also reports a signal found — more on that in the next section.\n\nYou run the cleanup and download poster-clean.jpg. Checking the output, the report on the new file shows no C2PA credentials, no EXIF tags and no XMP block: the written provenance is gone, and the corner mark has been rebuilt away. Opened side by side with the original, the image looks unchanged — same dimensions, same detail, because the pixels were never recompressed. This is the file you upload to your story. If you want independent confirmation beyond the tool's own report, the verification steps on [/reverse-synthid/](/reverse-synthid/) show how to check a file with public tools, including the C2PA project's Verify reader, which will simply find no manifest on a stripped file."
+    },
+    {
+      "id": "synthid-note",
+      "title": "One limit to know: the invisible SynthID watermark",
+      "body": "Metadata removal does not touch Google's invisible SynthID watermark, because SynthID is not written data — it is woven into the pixel values themselves. A file can be perfectly clean of C2PA and EXIF and still carry the hidden signal.\n\nFor a story label, metadata is the signal Instagram reads in your uploaded file, which is why this cleanup is the right job for that question. But if your concern extends to the invisible watermark — for client deliverables, other platforms, or your own verification — that is a separate job with a separate method. The guide at [/remove-synthid-from-image/](/remove-synthid-from-image/) covers it, and the deeper Gemini-specific approach lives at [/gemini-watermark-remover/](/gemini-watermark-remover/). Do both jobs and you have a file with neither the written provenance nor the woven-in signal."
+    },
+    {
+      "id": "post-to-story",
+      "title": "Posting the cleaned file to your story",
+      "body": "The posting itself needs nothing new. With the cleaned file saved:\n\nOpen Instagram and start a story as usual. Add the cleaned image from your device's gallery — make sure you pick the cleaned download, not the original still sitting next to it. Rename the file before saving if that helps you tell them apart.\n\nAdd your stickers, text and music exactly as you normally would, then share. Nothing in the posting flow changes: Instagram edits and re-encodes the image for display as it always does, but the provenance data it would have read from your file is no longer there to read."
+    },
+    {
+      "id": "check-afterwards",
+      "title": "Checking the result — and the honest limits",
+      "body": "Once the story is live, look at it the way your audience sees it. If the \"Made with AI\" label appeared because of your file's metadata, it will not appear now — the file no longer carries it.\n\nIf a label still shows, the remaining possibilities are the ones in the honest framing above: Instagram's own classifiers decided from the image content, or the signal arrived through a channel your file doesn't control. That outcome is not a failed cleanup — the file is genuinely stripped, and you can verify that independently. What no tool can do is reach into Instagram's servers and switch off classifiers, and any page promising a guaranteed label-free post is promising more than the mechanism allows.\n\nThere is one more honest limit worth restating once: if you cleaned an image that still carries SynthID in its pixels, the metadata work here is complete but the invisible watermark remains. The removal guide linked above is the job for that."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Only clean images you made or have the rights to",
+      "body": "This tool is for your own creative workflow: images you generated yourself, or images you have the rights to modify. It is not for stripping provenance from other people's work, and this site's acceptable-use rules say so plainly — cleaning a watermark or credential from content you don't own is exactly the use the tool is not offered for. The provenance data in an AI image is part of how its origin is recorded; removing it from your own generated image before posting is a normal publishing decision, removing it from someone else's image is not. If you're a designer delivering AI-assisted work to clients, the same rule covers the handoff: clean what you made, deliver it clean."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will screenshotting the image remove the AI info instead?",
+      "answer": "A screenshot starts a new file without the original's metadata, but it also loses resolution, applies your device's own recompression and re-capture, and adds fresh metadata from the screenshotting tool. Cleaning the original download keeps the full-quality pixels and gives you a known-clean result, so it's the better route for a story image."
+    },
+    {
+      "question": "Does cleaning the metadata change how the image looks?",
+      "answer": "No. The cleanup strips the data sections alongside the pixels and rebuilds the file without recompressing the image, so the download is visually identical to the original — same dimensions, same detail."
+    },
+    {
+      "question": "Do I need to clean the image again if I edit it after downloading?",
+      "answer": "Yes, if your editor writes new metadata. Some editors add their own EXIF/XMP tags on export. Run the cleaned file through the scanner once more after editing, and strip again if tags have reappeared — the tool has no per-image limit, so re-checking costs you nothing."
+    }
+  ]
+}
