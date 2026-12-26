@@ -45,11 +45,12 @@ function inlineLinks(body: string, keyBase: number): ReactNode[] {
 
 /** A full-width prose band: heading, body, optional numbered steps. `id`
  *  gives the band its jump anchor when the section's own id is not the one
- *  links point at (the home's how-it-works band). */
-export function Band({ section, t, id }: { section: PageSection; t: UiStrings; id?: string }) {
-  return (
-    <section className="sr-section" id={id}>
-      <div className="sr-band">
+ *  links point at (the home's how-it-works band). `figure` puts a drawn
+ *  figure in a right column beside the prose, on the layout kit's sr-cols
+ *  grid — used where a long prose stretch needs something for the eye. */
+export function Band({ section, t, id, figure }: { section: PageSection; t: UiStrings; id?: string; figure?: ReactNode }) {
+  const inner = (
+    <>
         <h2>{section.title}</h2>
         {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
         {section.items?.length && section.table && section.items.length >= 2 ? (
@@ -97,6 +98,17 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
           <DataTable table={section.table} t={t} />
         ) : null}
         {section.closing ? <div className="sr-prose"><RichBody body={section.closing} /></div> : null}
+    </>
+  );
+  return (
+    <section className="sr-section" id={id}>
+      <div className="sr-band">
+        {figure ? (
+          <div className="sr-cols sr-band-cols">
+            <div className="sr-band-main">{inner}</div>
+            <div className="sr-band-aside">{figure}</div>
+          </div>
+        ) : inner}
       </div>
     </section>
   );
@@ -232,6 +244,49 @@ export function SignalBandsFigure({ caption }: { caption: string }) {
         <g fill="none" strokeLinecap="square">
           <path d="M420 330 h96 M516 330 v96" stroke="#F2A33C" strokeWidth="7" />
           <path d="M468 330 v26 M516 376 h-26" stroke="#0F222B" strokeWidth="10" />
+        </g>
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** The report figure, drawn in code: the tool's own scan report — one slot
+ *  row per signal, found marks in the accent colour — then the clean file.
+ *  Shown beside the home's how-it-works band so the eye lands on what the
+ *  four steps produce. */
+export function ScanReportFigure({ caption }: { caption: string }) {
+  const font = `"Hanken Grotesk", system-ui, sans-serif`;
+  const rows: Array<{ label: string; state: string; found: boolean }> = [
+    { label: "SynthID watermark", state: "FOUND", found: true },
+    { label: "C2PA content credentials", state: "ATTACHED", found: true },
+    { label: "EXIF / XMP metadata", state: "ATTACHED", found: true },
+    { label: "Visible corner watermark", state: "VISIBLE", found: true },
+  ];
+  return (
+    <figure className="sr-figure sr-figure-inset">
+      <svg viewBox="0 0 560 436" role="img" aria-label="The tool's scan report: SynthID watermark, C2PA credentials, EXIF metadata and a visible corner watermark found, then the clean file ready">
+        <text x="32" y="46" fontFamily={font} fontSize="12" fontWeight="700" letterSpacing="2.5" fill="#F2A33C">SCAN REPORT</text>
+        <text x="528" y="46" fontFamily={font} fontSize="12" fill="#A9C2C9" textAnchor="end">sample-photo.png</text>
+        {rows.map((row, i) => {
+          const y = 64 + i * 64;
+          return (
+            <g key={row.label}>
+              <rect x="32" y={y} width="496" height="52" rx="9" fill="#17333D" />
+              <rect x="32" y={y} width="4" height="52" rx="2" fill="#F2A33C" />
+              <circle cx="56" cy={y + 26} r="5" fill="#F2A33C" />
+              <text x="72" y={y + 31} fontFamily={font} fontSize="15" fill="#EAF2F4">{row.label}</text>
+              <text x="512" y={y + 30} fontFamily={font} fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#F2A33C" textAnchor="end">{row.state}</text>
+            </g>
+          );
+        })}
+        <text x="32" y="348" fontFamily={font} fontSize="12" fontWeight="700" letterSpacing="2.5" fill="#7ADFC8">AFTER CLEAN</text>
+        <g>
+          <rect x="32" y="360" width="496" height="52" rx="9" fill="#17333D" />
+          <rect x="32" y="360" width="4" height="52" rx="2" fill="#7ADFC8" />
+          <circle cx="56" cy="386" r="5" fill="#7ADFC8" />
+          <text x="72" y="391" fontFamily={font} fontSize="15" fill="#EAF2F4">Clean file · corner repaired</text>
+          <text x="512" y="390" fontFamily={font} fontSize="11" fontWeight="700" letterSpacing="1.5" fill="#7ADFC8" textAnchor="end">READY</text>
         </g>
       </svg>
       <figcaption>{caption}</figcaption>

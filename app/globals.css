@@ -276,6 +276,11 @@ p { text-wrap: pretty; }
 .sr-figure { margin: 0; }
 .sr-figure svg { width: 100%; height: auto; display: block; border-radius: var(--radius); background: var(--surface); }
 .sr-figure figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: var(--text-muted); }
+/* A figure drawn inside a surface band sits on the alt surface so its card
+   shape keeps reading against the band behind it. */
+.sr-figure-inset svg { background: var(--surface-alt); }
+.sr-band-cols { align-items: start; }
+.sr-band-main { min-width: 0; }
 
 /* ---- buttons ---- */
 .sr-primary, .sr-btn {

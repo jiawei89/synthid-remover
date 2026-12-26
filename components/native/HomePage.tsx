@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Band, ColsRow, StackSection, Faq, Closing, SignalBandsFigure, RichBody } from "@/components/site/blocks";
+import { Band, ColsRow, StackSection, Faq, Closing, SignalBandsFigure, ScanReportFigure, RichBody } from "@/components/site/blocks";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
@@ -35,7 +35,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
         </section>
 
-        {tool ? <Band section={tool} t={t} id="how-it-works" /> : null}
+        {tool ? (
+          <Band
+            section={tool}
+            t={t}
+            id="how-it-works"
+            figure={
+              <ScanReportFigure caption="What the tool reports before it changes anything: one row per signal, then the clean file after the strip." />
+            }
+          />
+        ) : null}
 
         <ColsRow
           left={stack.map((section) => <StackSection key={section.id} section={section} t={t} />)}
