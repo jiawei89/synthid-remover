@@ -171,7 +171,7 @@ p { text-wrap: pretty; }
 
 /* ---- shared page blocks ---- */
 .sr-section { min-width: 0; margin-top: var(--seam); }
-.sr-section > h2, .sr-block > h2 {
+.sr-section > h2, .sr-block > h2, .sr-band > h2, .sr-closing h2 {
   font-family: "Gabarito", "Hanken Grotesk", sans-serif;
   font-size: clamp(1.3rem, 2.4vw, 1.55rem); line-height: 1.25; margin: 0 0 0.9rem;
   max-width: 30rem;
@@ -441,7 +441,8 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
   font-family: "Gabarito", "Hanken Grotesk", sans-serif;
   font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.15; margin: 0;
 }
-.sr-hero-intro { margin-top: 0.75rem; color: var(--text-muted); max-width: 62ch; font-size: 1rem; }
+.sr-hero-intro { margin-top: 0.75rem; color: var(--text-muted); max-width: 38rem; font-size: 1rem; }
+.sr-doc-date { max-width: 38rem; }
 
 /* ---- pricing page ---- */
 .sr-plans { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: stretch; }
