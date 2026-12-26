@@ -19,12 +19,14 @@ const TIER_LIMITS = {
 };
 const INTRO_TIERS = new Set(["pro-monthly"]);
 const INTRO_COUPON_ID = "synthid-remover-first-month";
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "trial_task"]);
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
 const STATE_COOKIE = "shipsite_oauth_state";
 const RETURN_COOKIE = "shipsite_oauth_return";
 const ENC = new TextEncoder();
+
+import { settleTrialTask, TRIAL_POLICY_START } from "./trial-task.mjs";
 
 /* ---------- small helpers ---------- */
 
@@ -219,6 +221,54 @@ async function writeEvent(db, idPrefix, name, path, props, sid = null) {
       .bind(idPrefix + hex(8), name, path, JSON.stringify(clean), sid, now())
       .run();
   } catch { /* the page keeps working without its log row */ }
+}
+
+/* ---------- server-only trial_task settlement ---------- */
+
+// One trial_task row per logical job, written from SERVER evidence only: the
+// intake just accepted a task_complete / task_error from the site's own browser
+// kit, and the job's opening task_start row names it. access is free/paid from
+// the entitlement actually reserved (activePlan, packs included), outcome is ok
+// only for a usable delivery (a completed run), cost_micros is the actual total
+// including retries (0 — this tool runs entirely in the browser; no paid server
+// call exists on this path), allowance is the free limit per 30 days, and hit is
+// 1 on the one settlement at which the account reaches that limit. No matching
+// opening start: no settlement is written — a gap, never an invented record.
+// Probes and QA visits (x-shipsite-probe / x-shipsite-qa-visit) are excluded,
+// and the browser can never post trial_task itself: SERVER_ONLY_EVENTS rejects
+// it with 400 above.
+async function settleTrialTaskFromEnd(db, env, request, ctx, { name, sid, path }) {
+  const run = (async () => {
+    try {
+      if (!db || !sid) return false;
+      if (request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit")) return false;
+      const session = await sessionRow(db, request);
+      const plan = session ? await activePlan(db, session.id) : null;
+      const access = plan ? "paid" : "free";
+      const acct = session ? `s:${(await sha256hex(session.id)).slice(0, 24)}` : `v:${await visitorKeyOf(request, db)}`;
+      // stableJobId: the logical job's opening task_start — the latest start of
+      // this sid + path within the hour that is not a retry:true start, so a
+      // retry and a replayed end both settle the same job, and the deterministic
+      // id + INSERT OR IGNORE collapse them to one row.
+      const since = new Date(Date.now() - 3600e3).toISOString();
+      const start = await db
+        .prepare("SELECT id FROM shipsite_events WHERE name = 'task_start' AND sid = ? AND path = ? AND props NOT LIKE '%\"retry\":true%' AND created_at > ? ORDER BY created_at DESC LIMIT 1")
+        .bind(sid, path, since)
+        .first();
+      if (!start?.id) return false;
+      return await settleTrialTask(db, env, {
+        stableJobId: start.id,
+        path,
+        access,
+        outcome: name === "task_complete" ? "ok" : "error",
+        costMicros: 0,
+        allowance: FREE_LIMITS.max_files,
+        acct,
+        policyStart: TRIAL_POLICY_START,
+      });
+    } catch { /* measurement never breaks the visitor's request */ return false; }
+  })();
+  if (ctx?.waitUntil) ctx.waitUntil(run); else await run;
 }
 
 /* ---------- the verified-payment grant, idempotent by order status ---------- */
@@ -589,7 +639,13 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "forbidden" }, 400);
       const sid = typeof one?.sid === "string" && one.sid ? one.sid.slice(0, 64) : null;
       const props = one?.props && typeof one.props === "object" ? one.props : {};
-      await writeEvent(db, "evt_", name.slice(0, 60), String(one?.path ?? "/").slice(0, 200), props, sid);
+      const pathOnSite = String(one?.path ?? "/").slice(0, 200);
+      await writeEvent(db, "evt_", name.slice(0, 60), pathOnSite, props, sid);
+      // Server-only settlement of the trial_task measurement: never delays the
+      // visitor's answer (waitUntil when the runtime gives one).
+      if (name === "task_complete" || name === "task_error") {
+        await settleTrialTaskFromEnd(db, env, request, ctx, { name, sid, path: pathOnSite });
+      }
     }
     return new Response(null, { status: 204 });
   }
