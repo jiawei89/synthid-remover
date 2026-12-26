@@ -66,6 +66,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Acceptable use",
+    "dateModified": "2026-12-20",
     "publisher": {
       "@type": "Organization",
       "name": "Synthid Remover"

@@ -73,7 +73,38 @@
     {
       "id": "removing-vs-detecting",
       "title": "Removing and detecting are different jobs",
-      "body": "The two tasks point in opposite directions, and mixing them up leads people to the wrong tool. Removal is the publishing job: you own the image, you are about to post it or deliver it, and you want the AI provenance traces out of the file. That is what the cleaner on this site's homepage and the guide at /remove-synthid-from-image/ are for — metadata stripped, corner mark repaired, a file ready to hand over.\n\nDetection is the verification job: you want to know what a file carries, either to confirm your own cleanup worked or to understand an image from somewhere else. Detection does not modify anything. It reads the file and reports.\n\nThe practical workflow is both, in order: clean first, then check. A removal without a check is a claim with no evidence behind it; a check without a removal answers your question but leaves the file as it was. If your goal is a publishable file, the removal steps live on the removal page; if your goal is to verify — yours or anyone's file — the steps above are the whole job."
+      "body": "The two tasks point in opposite directions, and mixing them up leads people to the wrong tool. Removal is the publishing job: you own the image, you are about to post it or deliver it, and you want the AI provenance traces out of the file. That is what the cleaner on this site's homepage and the guide at /remove-synthid-from-image/ are for — metadata stripped, corner mark repaired, a file ready to hand over.\n\nDetection is the verification job: you want to know what a file carries, either to confirm your own cleanup worked or to understand an image from somewhere else. Detection does not modify anything. It reads the file and reports.\n\nThe practical workflow is both, in order: clean first, then check. A removal without a check is a claim with no evidence behind it; a check without a removal answers your question but leaves the file as it was. If your goal is a publishable file, the removal steps live on the removal page; if your goal is to verify — yours or anyone's file — the steps above are the whole job.",
+      "table": {
+        "caption": "Two jobs, side by side",
+        "columns": [
+          "The job",
+          "Removal",
+          "Detection"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it is for",
+              "The publishing job: your own image, about to be posted or delivered, provenance traces out",
+              "The verification job: read what a file carries — yours or anyone's — and report, modifying nothing"
+            ]
+          },
+          {
+            "cells": [
+              "The tools",
+              "The homepage cleaner and the /remove-synthid-from-image/ guide",
+              "The homepage scanner, Google's public SynthID detector and Content Credentials Verify, your own eyes"
+            ]
+          },
+          {
+            "cells": [
+              "The order",
+              "Always first — clean before you check",
+              "Always last — a removal without a check is a claim with no evidence behind it"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "local-scan",
@@ -136,7 +167,34 @@
           "title": "After the public checks",
           "body": "Now verify outside your own browser. Content Credentials Verify confirms the cleaned file has no credentials left to read. The visible corner, checked by eye, shows rebuilt image content. Google's SynthID detector is submitted with the cleaned file and returns its verdict on the invisible watermark — which is where the honest part of this workflow lives: the verdict is not something any guide can promise in advance, because the hidden signal was designed to survive exactly this kind of processing. See the limits below before you read that result."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The loop on one 1024 × 1024 Gemini PNG",
+        "columns": [
+          "Stage",
+          "What the checks show"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The input",
+              "Invisible SynthID signal detected, C2PA credentials present with the generator in the manifest, a block of EXIF/XMP generator tags, the visible corner watermark detected, 1024 × 1024 PNG"
+            ]
+          },
+          {
+            "cells": [
+              "After the local cleanup",
+              "No C2PA manifest, no EXIF/XMP tags, the corner watermark repaired from surrounding pixels, dimensions and format unchanged at 1024 × 1024 PNG"
+            ]
+          },
+          {
+            "cells": [
+              "After the public checks",
+              "Content Credentials Verify reads no credentials left, the corner shows rebuilt image content by eye, and Google's SynthID detector returns its — probabilistic — verdict on the invisible watermark"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limits",

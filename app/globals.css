@@ -174,6 +174,7 @@ p { text-wrap: pretty; }
 .sr-section > h2, .sr-block > h2 {
   font-family: "Gabarito", "Hanken Grotesk", sans-serif;
   font-size: clamp(1.3rem, 2.4vw, 1.55rem); line-height: 1.25; margin: 0 0 0.9rem;
+  max-width: 30rem;
 }
 .sr-band {
   background: var(--surface); border-radius: var(--radius);
@@ -186,14 +187,25 @@ p { text-wrap: pretty; }
 .sr-prose a:hover { color: var(--hover-accent); }
 .sr-prose strong { color: var(--text); }
 .sr-steps, .sr-steps-list {
-  margin: 1.1rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.7rem;
+  margin: 1.1rem 0 0; padding: 0; list-style: none; counter-reset: sr-step;
+  display: grid; gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   max-width: 68ch;
 }
-.sr-steps li::marker, .sr-steps-list li::marker { color: var(--accent); font-weight: 700; }
-.sr-steps li, .sr-steps-list li { padding-left: 0.15rem; }
-.sr-steps li + li, .sr-steps-list li + li { border-top: 1px solid var(--line); padding-top: 0.7rem; }
-.sr-steps li strong, .sr-steps-list li strong { display: block; }
-.sr-steps li span, .sr-steps-list li span { color: var(--text-muted); }
+.sr-steps li, .sr-steps-list li {
+  counter-increment: sr-step; position: relative;
+  display: grid; gap: 0.15rem; align-content: start;
+  background: var(--surface-alt); border-radius: var(--radius-control);
+  padding: 0.9rem 1rem 0.9rem 2.75rem;
+}
+.sr-steps li::before, .sr-steps-list li::before {
+  content: counter(sr-step, decimal-leading-zero);
+  position: absolute; left: 0.95rem; top: 0.95rem;
+  font-family: "Gabarito", "Hanken Grotesk", sans-serif;
+  font-weight: 700; color: var(--accent); font-size: 1.02rem;
+}
+.sr-steps li strong, .sr-steps-list li strong { display: block; font-size: 1rem; }
+.sr-steps li span, .sr-steps-list li span { color: var(--text-muted); font-size: 0.97rem; }
 
 .sr-cols {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -201,7 +213,7 @@ p { text-wrap: pretty; }
 }
 .sr-stack { display: grid; gap: 2.5rem; }
 .sr-stack > *, .sr-cols > *, .sr-doc > *, .sr-hero > *, .sr-hero-head, .sr-hero-intro { min-width: 0; }
-.sr-aside { min-width: 0; }
+.sr-aside { min-width: 0; position: sticky; top: 1.25rem; }
 
 .sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0; max-width: 68ch; }
 .sr-points li { display: grid; gap: 0.15rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
@@ -256,7 +268,7 @@ p { text-wrap: pretty; }
 }
 .sr-closing h2 {
   font-family: "Gabarito", "Hanken Grotesk", sans-serif; margin: 0;
-  font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.2;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.2; max-width: 30rem;
 }
 .sr-closing-prose { color: var(--text-muted); }
 

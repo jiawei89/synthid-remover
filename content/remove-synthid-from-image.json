@@ -92,7 +92,20 @@
           "title": "Download the clean file",
           "body": "The result downloads at the original resolution, with the metadata gone. Repeat as often as you like on the free tool, one image at a time."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each step runs, and where",
+        "columns": [
+          "Step",
+          "What happens"
+        ],
+        "rows": [
+          { "cells": ["Pick your image", "Read locally in your browser — nothing is sent anywhere"] },
+          { "cells": ["Read the scan report", "A plain list: whether an invisible watermark signal was found, whether C2PA metadata is present, and which EXIF/XMP tags the file carries"] },
+          { "cells": ["Clean and repair", "One click removes the metadata and fixes the visible corner watermark, working from the image itself"] },
+          { "cells": ["Download the clean file", "Original resolution, metadata gone — free tool, one image at a time, as often as you like"] }
+        ]
+      }
     },
     {
       "id": "free-guide",
@@ -170,7 +183,40 @@
     {
       "id": "why-screenshots-fail",
       "title": "Why the invisible watermark survives screenshots and cropping",
-      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean."
+      "body": "A screenshot feels like a clean escape: new file, no metadata, problem gone. It does strip the readable metadata, but SynthID was designed for exactly that move. The signal is woven into the pixel values themselves, so it survives re-saving, cropping, filters and compression — including a screenshot of the image on screen. [Google DeepMind's SynthID page](https://deepmind.google/technologies/synthid/) states the durability directly. That is why this tool scans the pixels for the signal and reports honestly what it finds, instead of promising that a crop or a screenshot leaves a file clean.",
+      "table": {
+        "caption": "Every workaround, and what it leaves behind",
+        "columns": [
+          "The workaround",
+          "What it really leaves"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Screenshot",
+              "Strips the readable metadata, but re-captures the pixel-woven signal with the picture — SynthID is built to survive exactly this kind of re-encode"
+            ]
+          },
+          {
+            "cells": [
+              "Cropping the badge out",
+              "Keeps most of the pattern in whatever region remains, and a crop taken from the original file keeps the C2PA record and metadata blocks intact"
+            ]
+          },
+          {
+            "cells": [
+              "Filters, compression, re-saving",
+              "The signal survives all of them, including a screenshot of the image on screen"
+            ]
+          },
+          {
+            "cells": [
+              "Trading resolution for nothing",
+              "A screenshot costs the full resolution, and the watermark is still there"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-it-can-clean",
@@ -193,7 +239,40 @@
           "title": "Need more than one at a time",
           "body": "The free tool processes a single image per pass. Paid plans add larger batches and bigger files — the numbers live on the [pricing page](/pricing/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the cleaner does, at a glance",
+        "columns": [
+          "Part of the file",
+          "What the cleaner does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "EXIF/XMP tags and C2PA metadata",
+              "Stripped completely — written data, so a reader cannot recover them from the cleaned file"
+            ]
+          },
+          {
+            "cells": [
+              "The corner watermark",
+              "Rebuilt from the surrounding image, so the fix holds up when the image is cropped or resized"
+            ]
+          },
+          {
+            "cells": [
+              "The invisible SynthID watermark",
+              "Not guaranteed — Google designed it to survive crops, filters and compression, so a later scan may still flag the file"
+            ]
+          },
+          {
+            "cells": [
+              "Batches and bigger files",
+              "Not on the free tool — the paid plans add larger batches and bigger files"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start",

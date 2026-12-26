@@ -52,8 +52,28 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
       <div className="sr-band">
         <h2>{section.title}</h2>
         {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
-        {section.table ? <DataTable table={section.table} t={t} /> : null}
-        {section.items?.length ? (
+        {section.items?.length && section.table && section.items.length >= 2 ? (
+          <>
+            <ul className="sr-points">
+              {section.items.slice(0, Math.ceil(section.items.length / 2)).map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <span><RichBody body={item.body} /></span>
+                </li>
+              ))}
+            </ul>
+            <DataTable table={section.table} t={t} />
+            <ul className="sr-points">
+              {section.items.slice(Math.ceil(section.items.length / 2)).map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <span><RichBody body={item.body} /></span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        {section.items?.length && !(section.table && section.items.length >= 2) ? (
           <ul className="sr-points">
             {section.items.map((item) => (
               <li key={item.title}>
@@ -72,6 +92,9 @@ export function Band({ section, t, id }: { section: PageSection; t: UiStrings; i
               </li>
             ))}
           </ol>
+        ) : null}
+        {section.table && !(section.items?.length && section.items.length >= 2) ? (
+          <DataTable table={section.table} t={t} />
         ) : null}
         {section.closing ? <div className="sr-prose"><RichBody body={section.closing} /></div> : null}
       </div>
@@ -97,7 +120,6 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
     <article className="sr-block" id={section.id}>
       <h2>{section.title}</h2>
       <div className="sr-prose"><RichBody body={section.body} /></div>
-      {section.table ? <DataTable table={section.table} t={t} /> : null}
       {section.steps?.length ? (
         <ol className="sr-steps-list">
           {section.steps.map((step) => (
@@ -118,6 +140,7 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
           ))}
         </ul>
       ) : null}
+      {section.table ? <DataTable table={section.table} t={t} /> : null}
     </article>
   );
 }
