@@ -23,19 +23,19 @@
       "steps": [
         {
           "title": "1. Choose your image",
-          "body": "Drag a PNG, JPEG or WebP into the tool, or pick one from your device. Work on one image at a time, as many images as you like."
+          "body": "Drag a PNG, JPEG or WebP in, or pick one from your device."
         },
         {
           "title": "2. Read the scan report",
-          "body": "Before anything changes, the tool reports what it found: whether a SynthID watermark is present, whether C2PA content credentials or EXIF/XMP metadata are attached, and whether a visible corner watermark is drawn on the image."
+          "body": "Before anything changes, it reports each signal found: SynthID, C2PA credentials, EXIF/XMP tags, visible corner watermark."
         },
         {
           "title": "3. Clean",
-          "body": "One action strips all metadata and repairs the visible corner watermark. The pixels you care about stay at the original resolution."
+          "body": "One action strips all metadata and repairs the visible corner watermark."
         },
         {
           "title": "4. Download",
-          "body": "Save the clean file. If the result is not what you expected, [write to us](/contact/) with the image details and what you saw."
+          "body": "Save the clean file at the original resolution. Not what you expected? [Write to us](/contact/)."
         }
       ]
     },

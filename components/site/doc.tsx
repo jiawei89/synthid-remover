@@ -10,7 +10,12 @@ import type { NativeRouteProps } from "@/components/native/registry";
 export default function LegalDoc({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const schemaRecord = content.schema as unknown as Record<string, unknown> | undefined;
-  const modified = typeof schemaRecord?.dateModified === "string" ? schemaRecord.dateModified : null;
+  // The date sits either at the top level or inside a @graph array (the
+  // Article node), depending on how the page's schema was written.
+  const graph = Array.isArray(schemaRecord?.["@graph"]) ? (schemaRecord["@graph"] as Record<string, unknown>[]) : [];
+  const article = graph.find((n) => n?.["@type"] === "Article");
+  const modifiedRaw = schemaRecord?.dateModified ?? article?.dateModified;
+  const modified = typeof modifiedRaw === "string" ? modifiedRaw : null;
   return (
     <>
       <SiteHeader config={config} />

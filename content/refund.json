@@ -60,6 +60,7 @@
       {
         "@type": "Article",
         "headline": "Refund policy",
+        "dateModified": "2026-12-21",
         "publisher": {
           "@type": "Organization",
           "name": "Synthid Remover",

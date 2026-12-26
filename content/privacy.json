@@ -17,15 +17,15 @@
       "items": [
         {
           "title": "Server logs",
-          "body": "When you load a page, our hosting records your IP address, browser type and the pages you requested, for security and to keep the site working. Logs are kept for a short period and then deleted."
+          "body": "Our hosting records your IP address, browser type and requested pages for security. Logs are kept for a short period, then deleted."
         },
         {
           "title": "Payment data",
-          "body": "If you buy a plan, our payment processor handles the payment. We never see your full card number. We keep a record of your subscription status so the tool can apply your plan's limits."
+          "body": "Our payment processor handles payments; we never see your full card number. We keep only your subscription status, so the tool can apply your plan's limits."
         },
         {
           "title": "Messages you send",
-          "body": "If you write to us through the contact page, we keep your message and your email address only long enough to answer it."
+          "body": "We keep your message and email address only long enough to answer it."
         }
       ]
     },
