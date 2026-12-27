@@ -195,6 +195,9 @@ p { text-wrap: pretty; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   max-width: var(--measure);
 }
+/* Numbered steps read as cards, not as a stacked wall: at band width they
+   pair into a scannable grid (one column where the container is narrow). */
+.sr-steps { max-width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .sr-steps li, .sr-steps-list li {
   counter-increment: sr-step; position: relative;
   display: grid; gap: 0.15rem; align-content: start;
