@@ -119,11 +119,13 @@ export type AccountAreaLabels = {
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
+  /** Recovers purchases bought on another device (matched to the signed-in email server-side). */
+  restore: string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
-  account: "Account", plan: (name) => `Plan: ${name}`,
+  account: "Account", plan: (name) => `Plan: ${name}`, restore: "Restore purchase",
 };
 
 export type AccountAreaProps = {
@@ -188,6 +190,17 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  // Guest sales: a purchase made without an account is recovered after the
+  // buyer signs in — the Worker matches the verified Google email to the paid
+  // order's stored email server-side; nothing here can grant from a URL.
+  const [restoring, setRestoring] = useState(false);
+  const restore = useCallback(async () => {
+    setRestoring(true);
+    try {
+      await fetch("/api/pay/restore", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
+      await refreshAccount();
+    } finally { setRestoring(false); }
+  }, []);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
@@ -208,6 +221,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      {plan === "free" ? <button type="button" data-shipsite-restore-purchase="true" onClick={restore} disabled={restoring} style={{ ...look.item, opacity: restoring ? 0.6 : 1 }}>{words.restore}</button> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
