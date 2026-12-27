@@ -221,10 +221,11 @@ p { text-wrap: pretty; }
 .sr-stack > *, .sr-cols > *, .sr-doc > *, .sr-hero > *, .sr-hero-head, .sr-hero-intro { min-width: 0; }
 .sr-aside { min-width: 0; position: sticky; top: 1.25rem; }
 
-.sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0; max-width: var(--measure); }
-.sr-points li { display: grid; gap: 0.15rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
-.sr-points li:first-child { border-top: 0; padding-top: 0.2rem; }
-.sr-points li strong { font-size: 1rem; }
+/* Scannable points read as cards (the steps' precedent): a chunked grid that
+   scans at a glance instead of a stacked wall of long items. */
+.sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.sr-points li { display: grid; gap: 0.15rem; align-content: start; background: var(--surface-alt); border-radius: var(--radius-control); padding: 0.9rem 1rem; }
+.sr-points li strong { display: block; font-size: 1rem; }
 .sr-points li span { color: var(--text-muted); font-size: 0.97rem; }
 .sr-plan-body p { margin: 0; }
 .sr-plan-body p + p { margin-top: 0.9rem; }

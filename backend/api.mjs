@@ -273,11 +273,15 @@ async function settleTrialTaskFromEnd(db, env, request, ctx, { name, sid, path }
 
 /* ---------- the verified-payment grant, idempotent by order status ---------- */
 
-async function grantOnce(db, order, stripeCustomerId, stripeSubscriptionId, payMode) {
+// verifiedEmail is the buyer email Stripe itself reported (customer_details),
+// filled onto the order at grant time — the only place an email lands on an
+// order. It is what a later sign-in is matched against to restore a guest's
+// purchase; nothing client-supplied ever writes this column.
+async function grantOnce(db, order, stripeCustomerId, stripeSubscriptionId, payMode, verifiedEmail = null) {
   const periodEnd = order.period_end ?? periodEndFor(order.tier);
   const res = await db
-    .prepare("UPDATE shipsite_orders SET status = 'complete', stripe_customer_id = ?, stripe_subscription_id = ?, period_end = ?, updated_at = ? WHERE id = ? AND status = 'pending'")
-    .bind(stripeCustomerId ?? null, stripeSubscriptionId ?? null, periodEnd, now(), order.id)
+    .prepare("UPDATE shipsite_orders SET status = 'complete', stripe_customer_id = ?, stripe_subscription_id = ?, period_end = ?, email = COALESCE(NULLIF(email, ''), ?), updated_at = ? WHERE id = ? AND status = 'pending'")
+    .bind(stripeCustomerId ?? null, stripeSubscriptionId ?? null, periodEnd, verifiedEmail, now(), order.id)
     .run();
   if (!res.meta.changes) return false;
   const props = { plan_id: order.tier, order_id: order.id, amount_usd: order.amount_usd ?? null, provider: "stripe", mode: payMode };
@@ -326,7 +330,7 @@ export async function fulfillStripeEvent(event, env) {
   }
   if (type === "checkout.session.completed") {
     const order = await db.prepare("SELECT * FROM shipsite_orders WHERE stripe_session_id = ? LIMIT 1").bind(object.id).first();
-    if (order) await grantOnce(db, order, object.customer, object.subscription, pay?.mode ?? "test");
+    if (order) await grantOnce(db, order, object.customer, object.subscription, pay?.mode ?? "test", object.customer_details?.email ?? null);
   } else if (type === "customer.subscription.deleted") {
     await db.prepare("UPDATE shipsite_orders SET status = 'canceled', updated_at = ? WHERE stripe_subscription_id = ? AND status = 'complete'").bind(now(), object.id).run();
   } else if (type === "charge.refunded") {
@@ -462,14 +466,15 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     if (!PAID_TIERS.includes(tier)) return json({ error: "bad_request" }, 400);
     if (!pay) return json({ error: "stripe_not_connected" }, 503);
     if (!db) return json({ error: "database_not_bound" }, 503);
+    // Guest checkout: free use and buying never require sign-in. A signed-out
+    // visitor checks out against a stable visitor key; the entitlement is
+    // granted later only from the provider's verified session (never from the
+    // return URL), and the paid email is stored then for the restore match.
     const session = await sessionRow(db, request);
-    if (!session) {
-      const returnTo = `${origin}${path}${apiUrl.search}`;
-      return wantsJson(request) ? json({ error: "sign_in_required" }, 401) : redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, 302);
-    }
+    const accountKey = session ? session.id : `v:${await visitorKeyOf(request, db)}`;
     const price = await priceForTier(pay, project, tier);
     if (!price) return json({ error: "price_not_configured" }, 503);
-    const customerId = await customerFor(pay, db, session, project);
+    const customerId = await customerFor(pay, db, session ?? { id: accountKey, user_email: null }, project);
     let couponId = null;
     let offerId = "";
     if (INTRO_TIERS.has(tier) && customerId && !(await hasPaidBefore(pay, customerId))) {
@@ -483,13 +488,13 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       "line_items[0][quantity]": "1",
       success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pricing/`,
-      client_reference_id: session.id,
+      client_reference_id: accountKey,
       "metadata[shipsite_project_id]": project,
       "metadata[shipsite_tier_id]": tier,
       "metadata[order_id]": orderId,
     };
     if (customerId) params.customer = customerId;
-    else if (session.user_email) params.customer_email = session.user_email;
+    else if (session?.user_email) params.customer_email = session.user_email;
     if (SUBSCRIPTION_TIERS.has(tier)) {
       params["subscription_data[metadata][shipsite_project_id]"] = project;
       params["subscription_data[metadata][shipsite_tier_id]"] = tier;
@@ -511,7 +516,7 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     }
     if (!made.ok || !made.data.url) return json({ error: "checkout_failed" }, 502);
     await db.prepare("INSERT INTO shipsite_orders (id, account_id, stripe_customer_id, stripe_session_id, tier, billing_period, status, email, amount_usd, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(orderId, session.id, customerId, made.data.id, tier, PERIOD_OF[tier] ?? null, "pending", session.user_email, (price.unit_amount ?? 0) / 100, now(), now())
+      .bind(orderId, accountKey, customerId, made.data.id, tier, PERIOD_OF[tier] ?? null, "pending", session?.user_email ?? null, (price.unit_amount ?? 0) / 100, now(), now())
       .run();
     const probe = request.headers.get("x-shipsite-probe");
     const props = { plan_id: tier, offer_id: offerId || undefined, order_id: orderId, provider: "stripe", mode: pay.mode, ...(probe ? { probe: probe.slice(0, 40) } : {}) };
@@ -530,7 +535,7 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     const order = await db.prepare("SELECT * FROM shipsite_orders WHERE stripe_session_id = ? LIMIT 1").bind(sid).first();
     if (!order) return json({ error: "bad_request" }, 400);
     const paid = made.data.payment_status === "paid" || made.data.status === "complete";
-    if (paid) await grantOnce(db, order, made.data.customer, made.data.subscription, pay.mode);
+    if (paid) await grantOnce(db, order, made.data.customer, made.data.subscription, pay.mode, made.data.customer_details?.email ?? null);
     const status = paid ? "complete" : (order.status === "complete" ? "complete" : "pending");
     if (wantsJson(request)) return json({ status, plan: order.tier, paid: status === "complete" });
     return redirect(`${origin}/pricing/`, 303);
@@ -562,7 +567,11 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       return json({ status: "pending", plan: null, paid: false });
     }
     const session = await sessionRow(db, request);
-    const plan = session ? await activePlan(db, session.id) : null;
+    // A guest's entitlement lives on their visitor key, so a purchase made
+    // signed out still shows its plan and limits here.
+    const plan = session
+      ? await activePlan(db, session.id)
+      : db ? await activePlan(db, `v:${await visitorKeyOf(request, db)}`) : null;
     return json({
       paid: Boolean(plan),
       plan: plan?.tier ?? null,
@@ -589,6 +598,36 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     const made = await stripeCall(pay, "POST", "billing_portal/sessions", { customer: customerId, return_url: `${origin}/pricing/` });
     if (!made.ok || !made.data.url) return json({ error: "portal_failed" }, 502);
     return wantsJson(request) ? json({ url: made.data.url }) : redirect(made.data.url, 303);
+  }
+
+  /* ----- purchase recovery (another device) ----- */
+  if (path === "/api/pay/restore" && method === "POST") {
+    // A signed-in visitor recovers purchases made on another device: the
+    // Worker matches its verified session email server-side against the email
+    // the provider reported on each completed checkout. No client-supplied
+    // email, order id or return URL can grant anything.
+    if (!pay) return json({ error: "stripe_not_connected" }, 503);
+    if (!db) return json({ error: "database_not_bound" }, 503);
+    const session = await sessionRow(db, request);
+    if (!session?.user_email) {
+      const returnTo = `${origin}/pricing/`;
+      return wantsJson(request) ? json({ error: "sign_in_required" }, 401) : redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, 302);
+    }
+    const paidElsewhere = await db
+      .prepare("SELECT * FROM shipsite_orders WHERE status = 'complete' AND email IS NOT NULL AND LOWER(email) = ? AND account_id <> ? ORDER BY created_at DESC")
+      .bind(session.user_email.toLowerCase(), session.id)
+      .all();
+    let restored = 0;
+    for (const order of paidElsewhere?.results ?? []) {
+      if (order.period_end && order.period_end <= now()) continue;
+      const moved = await db
+        .prepare("UPDATE shipsite_orders SET account_id = ?, updated_at = ? WHERE id = ? AND status = 'complete' AND account_id <> ?")
+        .bind(session.id, now(), order.id, session.id)
+        .run();
+      if (moved?.meta?.changes) restored += 1;
+    }
+    const plan = await activePlan(db, session.id);
+    return json({ ok: true, restored, paid: Boolean(plan), tier: plan?.tier ?? "free" });
   }
 
   /* ----- contact, waitlist, events ----- */
