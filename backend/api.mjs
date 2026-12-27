@@ -200,6 +200,30 @@ async function activePlan(db, accountId) {
 
 const limitsFor = (tier) => TIER_LIMITS[tier] ?? FREE_LIMITS;
 
+/**
+ * Moves a signed-in visitor's completed purchases from their other account row
+ * to this session's: the Worker matches its verified session email against the
+ * email the provider reported on each completed checkout (fixtures-testable;
+ * scripts/restore-fixture-test.mjs proves the same entitlement returns on
+ * another device). Returns how many orders moved.
+ */
+export async function restoreGuestPurchases(db, session, nowFn) {
+  const paidElsewhere = await db
+    .prepare("SELECT * FROM shipsite_orders WHERE status = 'complete' AND email IS NOT NULL AND LOWER(email) = ? AND account_id <> ? ORDER BY created_at DESC")
+    .bind(session.user_email.toLowerCase(), session.id)
+    .all();
+  let restored = 0;
+  for (const order of paidElsewhere?.results ?? []) {
+    if (order.period_end && order.period_end <= nowFn()) continue;
+    const moved = await db
+      .prepare("UPDATE shipsite_orders SET account_id = ?, updated_at = ? WHERE id = ? AND status = 'complete' AND account_id <> ?")
+      .bind(session.id, nowFn(), order.id, session.id)
+      .run();
+    if (moved?.meta?.changes) restored += 1;
+  }
+  return restored;
+}
+
 const allPlans = () => Object.fromEntries(Object.entries(TIER_LIMITS).map(([tier, limits]) => [tier, { limits }]));
 
 function periodEndFor(tier, from = Date.now()) {
@@ -613,19 +637,7 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
       const returnTo = `${origin}/pricing/`;
       return wantsJson(request) ? json({ error: "sign_in_required" }, 401) : redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, 302);
     }
-    const paidElsewhere = await db
-      .prepare("SELECT * FROM shipsite_orders WHERE status = 'complete' AND email IS NOT NULL AND LOWER(email) = ? AND account_id <> ? ORDER BY created_at DESC")
-      .bind(session.user_email.toLowerCase(), session.id)
-      .all();
-    let restored = 0;
-    for (const order of paidElsewhere?.results ?? []) {
-      if (order.period_end && order.period_end <= now()) continue;
-      const moved = await db
-        .prepare("UPDATE shipsite_orders SET account_id = ?, updated_at = ? WHERE id = ? AND status = 'complete' AND account_id <> ?")
-        .bind(session.id, now(), order.id, session.id)
-        .run();
-      if (moved?.meta?.changes) restored += 1;
-    }
+    const restored = await restoreGuestPurchases(db, session, now);
     const plan = await activePlan(db, session.id);
     return json({ ok: true, restored, paid: Boolean(plan), tier: plan?.tier ?? "free" });
   }
