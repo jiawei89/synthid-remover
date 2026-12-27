@@ -15,6 +15,7 @@ import GeminiWatermarkRemoverPage from "./GeminiWatermarkRemoverPage";
 import RemoveSynthidFromImagePage from "./RemoveSynthidFromImagePage";
 import RemoveAiInfoFromInstagramStoryPage from "./RemoveAiInfoFromInstagramStoryPage";
 import ReverseSynthidPage from "./ReverseSynthidPage";
+import HowToRemoveSynthidPage from "./HowToRemoveSynthidPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -39,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/remove-synthid-from-image/": RemoveSynthidFromImagePage,
   "/remove-ai-info-from-instagram-story/": RemoveAiInfoFromInstagramStoryPage,
   "/reverse-synthid/": ReverseSynthidPage,
+  "/how-to-remove-synthid/": HowToRemoveSynthidPage,
   "/terms/": TermsPage,
 };
 

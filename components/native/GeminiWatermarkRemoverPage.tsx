@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Band, Faq, Closing, RichBody } from "@/components/site/blocks";
-import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
@@ -17,7 +17,7 @@ function geminiStrings(t: UiStrings): UiStrings {
   };
 }
 
-export default function GeminiWatermarkRemoverPage({ content, config }: NativeRouteProps) {
+export default function GeminiWatermarkRemoverPage({ content, config, route }: NativeRouteProps) {
   const t = geminiStrings(uiStringsFor(config.language ?? "en"));
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
@@ -34,6 +34,11 @@ export default function GeminiWatermarkRemoverPage({ content, config }: NativeRo
       <main id="main">
         <section className="sr-hero">
           <h1 className="sr-hero-head">{content.h1}</h1>
+          {route.lastModified ? (
+            <p className="sr-doc-date">
+              <time dateTime={route.lastModified}>{formatMessage(t.docUpdated, { date: route.lastModified })}</time>
+            </p>
+          ) : null}
           <CleanImageTool t={t} id="tool" />
           {content.heroText ? <div className="sr-hero-intro"><RichBody body={content.heroText} /></div> : null}
         </section>
@@ -43,6 +48,19 @@ export default function GeminiWatermarkRemoverPage({ content, config }: NativeRo
         {flow.map((section) => (
           <Band key={section.id} section={section} t={t} id={section.id} />
         ))}
+
+        <section className="sr-section" aria-label="Related pages">
+          <div className="sr-band">
+            <div className="sr-prose">
+              <p>
+                The corner badge is one layer of the job. The full sequence — check first, clean, download,
+                and what to do when the mark will not come off — is the{" "}
+                <a href="/how-to-remove-synthid/">removal guide</a>, and the{" "}
+                <a href="/reverse-synthid/">reverse-checking guide</a> covers verifying a cleaned file.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <Faq items={faq} t={t} />
 

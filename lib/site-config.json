@@ -299,6 +299,17 @@
       "navLabel": "Remove AI info from Instagram story",
       "lastModified": "2026-12-26",
       "canonical": "/remove-ai-info-from-instagram-story/"
+    },
+    {
+      "path": "/how-to-remove-synthid/",
+      "contentKey": "how-to-remove-synthid",
+      "role": "guide",
+      "title": "How to Detect and Remove the SynthID Watermark from Images",
+      "description": "Check an image for SynthID, then remove the watermark free in your browser: scan, clean, download at full resolution — plus what to do when it won't come off.",
+      "index": true,
+      "navLabel": "Removal guide",
+      "lastModified": "2026-12-27",
+      "canonical": "/how-to-remove-synthid/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Remove AI info from Instagram story",
       "href": "/remove-ai-info-from-instagram-story/"
+    },
+    {
+      "label": "Removal guide",
+      "href": "/how-to-remove-synthid/"
     }
   ],
   "navGroups": [],
