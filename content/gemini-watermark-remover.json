@@ -23,7 +23,7 @@
     {
       "id": "what-is-the-gemini-watermark",
       "title": "What Gemini puts in your images: a visible badge and an invisible watermark",
-      "body": "Generate a picture in Google Gemini — with Imagen or Nano Banana — and the file arrives already marked. On some outputs you can see one of the marks: a small badge stamped into a corner of the picture. The other mark you cannot see: SynthID, Google's invisible watermark, woven into the pixel values themselves, with its markers also written into the file's metadata next to C2PA content credentials and EXIF/XMP tags. Any platform that reads those marks can label your post or delivery as AI-generated, which is exactly why a Gemini image watermark remover online has to deal with the badge and the metadata in the same pass.",
+      "body": "Generate a picture in Google Gemini — with Imagen or Nano Banana — and the file arrives already marked. On some outputs you can see one of the marks: a small badge stamped into a corner of the picture.\n\nThe other mark you cannot see: SynthID, Google's invisible watermark, woven into the pixel values themselves, with its markers also written into the file's metadata next to C2PA content credentials and EXIF/XMP tags.\n\nAny platform that reads those marks can label your post or delivery as AI-generated, which is exactly why a Gemini image watermark remover online has to deal with the badge and the metadata in the same pass.",
       "items": [
         {
           "title": "The visible corner badge",

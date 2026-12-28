@@ -6,11 +6,12 @@ import ContactForm from "@/components/site/ContactForm";
 import type { NativeRouteProps } from "./registry";
 
 // The contact page: the working form is the first thing on the screen —
-// what to write about and what the site cannot help with sit beside it, in
-// the content's order.
+// what to write about sits beside it; what the site cannot help with sits
+// below the grid, so the form is never left beside a screen of empty column.
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const modified = pageDateModified(content.schema);
+  const [first, ...rest] = content.sections;
   return (
     <>
       <SiteHeader config={config} />
@@ -30,11 +31,12 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <ContactForm t={t} id="contact-form" />
           </div>
           <div className="sr-contact-aside">
-            {content.sections.map((s) => (
-              <StackSection key={s.id} section={s} t={t} />
-            ))}
+            {first ? <StackSection section={first} t={t} /> : null}
           </div>
         </div>
+        {rest.map((s) => (
+          <StackSection key={s.id} section={s} t={t} />
+        ))}
       </main>
       <SiteFooter config={config} />
     </>

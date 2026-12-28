@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Band, Faq, Closing, RichBody } from "@/components/site/blocks";
+import { Band, Faq, Closing, RichBody, FairUseFigure } from "@/components/site/blocks";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
@@ -46,7 +46,15 @@ export default function GeminiWatermarkRemoverPage({ content, config, route }: N
         {tool ? <Band section={tool} t={t} /> : null}
 
         {flow.map((section) => (
-          <Band key={section.id} section={section} t={t} id={section.id} />
+          <Band
+            key={section.id}
+            section={section}
+            t={t}
+            id={section.id}
+            figure={section.id === "acceptable-use" ? (
+              <FairUseFigure caption="The fair-use gate: clean only images you made or have the rights to; the acceptable use page sets the full rules." />
+            ) : undefined}
+          />
         ))}
 
         <section className="sr-section" aria-label="Related pages">
