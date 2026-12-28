@@ -43,6 +43,31 @@ function inlineLinks(body: string, keyBase: number): ReactNode[] {
   return parts;
 }
 
+/** The scannable points list: each item is a card — the bold lead on top,
+ *  then each sentence of the body on its own short muted line, so a long
+ *  item is still scanned line by line instead of read as one wall. */
+export function PointsList({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <ul className="sr-points">
+      {items.map((item) => (
+        <li key={item.title}>
+          <strong>{item.title}</strong>
+          {pointLines(item.body).map((line, index) => (
+            <span key={index}><RichBody body={line} /></span>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Splits a body at sentence boundaries (a capital, quote or link opener
+ *  after .!?), one short line per sentence. This site's copy never puts
+ *  ". " inside a link text, so a split cannot break a link token. */
+function pointLines(body: string): string[] {
+  return body.split(/(?<=[.!?])\s+(?=[A-Z"'\[])/);
+}
+
 /** A full-width prose band: heading, body, optional numbered steps. `id`
  *  gives the band its jump anchor when the section's own id is not the one
  *  links point at (the home's how-it-works band). `figure` puts a drawn
@@ -55,34 +80,13 @@ export function Band({ section, t, id, figure }: { section: PageSection; t: UiSt
         {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
         {section.items?.length && section.table && section.items.length >= 2 ? (
           <>
-            <ul className="sr-points">
-              {section.items.slice(0, Math.ceil(section.items.length / 2)).map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <span><RichBody body={item.body} /></span>
-                </li>
-              ))}
-            </ul>
+            <PointsList items={section.items.slice(0, Math.ceil(section.items.length / 2))} />
             <DataTable table={section.table} t={t} />
-            <ul className="sr-points">
-              {section.items.slice(Math.ceil(section.items.length / 2)).map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <span><RichBody body={item.body} /></span>
-                </li>
-              ))}
-            </ul>
+            <PointsList items={section.items.slice(Math.ceil(section.items.length / 2))} />
           </>
         ) : null}
         {section.items?.length && !(section.table && section.items.length >= 2) ? (
-          <ul className="sr-points">
-            {section.items.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span><RichBody body={item.body} /></span>
-              </li>
-            ))}
-          </ul>
+          <PointsList items={section.items} />
         ) : null}
         {section.steps?.length ? (
           <ol className="sr-steps">
@@ -144,36 +148,13 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
       ) : null}
       {section.items?.length && section.table && section.items.length >= 2 ? (
         <>
-          <ul className="sr-points">
-            {section.items.slice(0, Math.ceil(section.items.length / 2)).map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span><RichBody body={item.body} /></span>
-              </li>
-            ))}
-          </ul>
+          <PointsList items={section.items.slice(0, Math.ceil(section.items.length / 2))} />
           <DataTable table={section.table} t={t} />
-          <ul className="sr-points">
-            {section.items.slice(Math.ceil(section.items.length / 2)).map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span><RichBody body={item.body} /></span>
-              </li>
-            ))}
-          </ul>
+          <PointsList items={section.items.slice(Math.ceil(section.items.length / 2))} />
         </>
       ) : (
         <>
-          {section.items?.length ? (
-            <ul className="sr-points">
-              {section.items.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                  <span><RichBody body={item.body} /></span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {section.items?.length ? <PointsList items={section.items} /> : null}
           {section.table ? <DataTable table={section.table} t={t} /> : null}
         </>
       )}
