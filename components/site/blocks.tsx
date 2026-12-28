@@ -142,17 +142,41 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
           ))}
         </ol>
       ) : null}
-      {section.items?.length ? (
-        <ul className="sr-points">
-          {section.items.map((item) => (
-            <li key={item.title}>
-              <strong>{item.title}</strong>
-              <span><RichBody body={item.body} /></span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {section.table ? <DataTable table={section.table} t={t} /> : null}
+      {section.items?.length && section.table && section.items.length >= 2 ? (
+        <>
+          <ul className="sr-points">
+            {section.items.slice(0, Math.ceil(section.items.length / 2)).map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                <span><RichBody body={item.body} /></span>
+              </li>
+            ))}
+          </ul>
+          <DataTable table={section.table} t={t} />
+          <ul className="sr-points">
+            {section.items.slice(Math.ceil(section.items.length / 2)).map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                <span><RichBody body={item.body} /></span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          {section.items?.length ? (
+            <ul className="sr-points">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <span><RichBody body={item.body} /></span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {section.table ? <DataTable table={section.table} t={t} /> : null}
+        </>
+      )}
     </article>
   );
 }
@@ -245,6 +269,34 @@ export function SignalBandsFigure({ caption }: { caption: string }) {
           <path d="M420 330 h96 M516 330 v96" stroke="#F2A33C" strokeWidth="7" />
           <path d="M468 330 v26 M516 376 h-26" stroke="#0F222B" strokeWidth="10" />
         </g>
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** The rights figure, drawn in code: the fair-use gate the acceptable-use
+ *  rules set — one's own images pass, someone else's work stops. Shown
+ *  beside the Gemini page's limits band so the eye lands on the rule. */
+export function FairUseFigure({ caption }: { caption: string }) {
+  const font = `"Hanken Grotesk", system-ui, sans-serif`;
+  return (
+    <figure className="sr-figure sr-figure-inset">
+      <svg viewBox="0 0 560 300" role="img" aria-label="The fair-use gate: images you made or have the rights to pass, someone else's work stops">
+        <text x="32" y="46" fontFamily={font} fontSize="12" fontWeight="700" letterSpacing="2.5" fill="#F2A33C">RIGHTS CHECK</text>
+        <text x="528" y="46" fontFamily={font} fontSize="12" fill="#A9C2C9" textAnchor="end">before you clean</text>
+        <rect x="32" y="64" width="496" height="84" rx="9" fill="#17333D" />
+        <rect x="32" y="64" width="4" height="84" rx="2" fill="#7ADFC8" />
+        <text x="56" y="100" fontFamily={font} fontSize="15" fontWeight="700" fill="#E9F2F3">An image you made,</text>
+        <text x="56" y="122" fontFamily={font} fontSize="15" fontWeight="700" fill="#E9F2F3">or have the rights to</text>
+        <circle cx="466" cy="106" r="16" fill="none" stroke="#7ADFC8" strokeWidth="3" />
+        <path d="M458 106 l6 7 l11 -14" fill="none" stroke="#7ADFC8" strokeWidth="3" strokeLinecap="square" />
+        <rect x="32" y="168" width="496" height="84" rx="9" fill="#17333D" />
+        <rect x="32" y="168" width="4" height="84" rx="2" fill="#F2A33C" />
+        <text x="56" y="204" fontFamily={font} fontSize="15" fontWeight="700" fill="#E9F2F3">Someone else&apos;s work,</text>
+        <text x="56" y="226" fontFamily={font} fontSize="15" fontWeight="700" fill="#E9F2F3">or a picture you may not clean</text>
+        <circle cx="466" cy="210" r="16" fill="none" stroke="#F2A33C" strokeWidth="3" />
+        <path d="M455 199 l22 22" stroke="#F2A33C" strokeWidth="3" strokeLinecap="square" />
       </svg>
       <figcaption>{caption}</figcaption>
     </figure>

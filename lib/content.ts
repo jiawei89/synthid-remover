@@ -158,6 +158,18 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
+  // Blank lines are paragraph breaks the renderer (RichBody) splits on:
+  // sanitize each paragraph on its own and keep the \n\n join, so content
+  // written as multiple paragraphs renders as multiple <p> elements.
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map((paragraph) => sanitizeProseParagraph(paragraph))
+    .filter(Boolean)
+    .join("\n\n")
+    .trim();
+}
+
+function sanitizeProseParagraph(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
