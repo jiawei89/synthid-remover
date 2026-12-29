@@ -223,7 +223,9 @@ p { text-wrap: pretty; }
 
 /* Scannable points read as cards (the steps' precedent): a chunked grid that
    scans at a glance instead of a stacked wall of long items. */
-.sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.sr-points { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+/* A list with an odd last card leaves it alone on its own row: let it span. */
+.sr-points li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .sr-points li { display: grid; gap: 0.25rem; align-content: start; max-width: var(--measure); background: var(--surface-alt); border-radius: var(--radius-control); padding: 0.9rem 1rem; }
 .sr-points li strong { display: block; font-size: 1rem; }
 .sr-points li span { color: var(--text-muted); font-size: 0.97rem; }
