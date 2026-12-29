@@ -19,7 +19,21 @@
     {
       "id": "tool",
       "title": "Clean an image without uploading it",
-      "body": "The tool below runs entirely in your browser. Pick an image, get a scan report, then download the cleaned file — the original file never touches a server. Want the detail behind each stage? The [step-by-step guide](/remove-synthid-from-image/) covers how the cleaning works end to end. If your image came out of Google Gemini, the [Gemini watermark remover](/gemini-watermark-remover/) is the same cleaner preset for Gemini files. And because it is a browser page rather than a regional app, the tool works the same wherever you are — see [synthid remover availability worldwide](/synthid-remover-worldwide/) for what that covers.",
+      "body": "The tool below runs entirely in your browser. Pick an image, get a scan report, then download the cleaned file — the original file never touches a server.",
+      "items": [
+        {
+          "title": "Want the detail behind each stage?",
+          "body": "The [step-by-step guide](/remove-synthid-from-image/) covers how the cleaning works end to end."
+        },
+        {
+          "title": "Came out of Google Gemini?",
+          "body": "The [Gemini watermark remover](/gemini-watermark-remover/) is the same cleaner preset for Gemini files."
+        },
+        {
+          "title": "Works the same wherever you are",
+          "body": "Because it is a browser page rather than a regional app, it works the same worldwide — see [synthid remover availability worldwide](/synthid-remover-worldwide/) for what that covers."
+        }
+      ],
       "steps": [
         {
           "title": "1. Choose your image",
