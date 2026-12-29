@@ -39,8 +39,9 @@ export default function HowToRemoveSynthidPage({ content, config, route }: Nativ
                 This guide covers the whole job. If your file came out of Gemini and the visible corner
                 badge is the part you care about, the{" "}
                 <a href="/gemini-watermark-remover/">Gemini Watermark Remover</a> page is preset for it —
-                and the <a href="/reverse-synthid/">reverse-checking guide</a> walks the verification side
-                in more depth.
+                the <a href="/reverse-synthid/">reverse-checking guide</a> walks the verification side
+                in more depth, and the <a href="/synthid-remover-worldwide/">availability worldwide</a>{" "}
+                page answers whether the tool works from your country.
               </p>
             </div>
           </div>

@@ -34,6 +34,18 @@ export default function AcceptableUsePage({ content, config }: NativeRouteProps)
           {notAllowed ? <StackSection section={notAllowed} t={t} /> : null}
         </div>
         {enforcement ? <StackSection section={enforcement} t={t} /> : null}
+        <section className="sr-section" aria-label="Related pages">
+          <div className="sr-band">
+            <div className="sr-prose">
+              <p>
+                The rule above applies wherever you run the tool. The{" "}
+                <a href="/synthid-remover-worldwide/">availability worldwide</a> page covers where it
+                is used and how it runs from any country, and the{" "}
+                <a href="/how-to-remove-synthid/">removal guide</a> is the step-by-step walkthrough.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

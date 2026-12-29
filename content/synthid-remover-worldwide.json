@@ -1,0 +1,77 @@
+{
+  "title": "SynthID Remover Availability Worldwide – Use It Anywhere",
+  "description": "Is the SynthID remover available in your country? See where demand is highest and how the free in-browser tool works from anywhere, with no sign-up.",
+  "h1": "SynthID Remover Availability: Where It's Used and How to Use It From Any Country",
+  "heroText": "Yes — the SynthID remover on this site's homepage is available worldwide. It runs entirely in your browser: your image is scanned and cleaned on your own device, nothing is uploaded to a server, and there is no account to create. That design means availability is not region-restricted. A browser page loads the same in São Paulo as in Chicago, so whether you are in the United States, Brazil, Germany, Spain, the United Kingdom, Canada or anywhere else, the tool behaves identically. The rest of this page shows where interest in the task is concentrated, what \"available worldwide\" actually means for a browser-based tool, and the exact steps to run a clean from any country.",
+  "ctas": [
+    {
+      "label": "Scan your image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the full removal guide",
+      "href": "/how-to-remove-synthid/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-the-need-is",
+      "title": "Where the need is concentrated",
+      "body": "People search for a SynthID remover from many countries, but the interest is not evenly spread. The search-interest figures below come from this site's own records and show relative demand — how often people in each country look for this task compared with elsewhere. Read them as a picture of where the need is loudest, not as a promise about results: interest in a country says nothing about how any individual file will scan or clean.\n\nThe United States leads clearly. Brazil, Germany, Spain and the United Kingdom form a second tier at comparable levels, and Canada follows close behind. What is striking is the spread: the need crosses languages, continents and regulatory environments, because the watermark itself travels inside the image file wherever the file goes. A creator in Berlin and a creator in Texas are doing the same job on the same kind of file.\n\nThat spread is exactly why a region-restricted tool would fail this task. The demand pattern argues for a tool that treats every country the same — which is what a browser-local cleaner does by construction.",
+      "items": [
+        {
+          "title": "United States",
+          "body": "The highest relative search interest of any country — the largest single concentration of people looking for a SynthID remover."
+        },
+        {
+          "title": "Brazil, Germany, Spain and the United Kingdom",
+          "body": "Each shows the same relative interest level — a broad second tier spanning South America and Western Europe."
+        },
+        {
+          "title": "Canada",
+          "body": "Slightly below the second tier, but well ahead of the long tail of other countries."
+        }
+      ]
+    },
+    {
+      "id": "what-worldwide-means",
+      "title": "What \"available worldwide\" actually means for this tool",
+      "body": "Lots of software claims global availability and then qualifies it into meaninglessness: not on this app store, not in this region, not without a local phone number. This tool's claim is narrower and therefore holds. It is a web page. When you open it, your browser downloads the page and runs the scanning and cleaning code on your own machine. Your image file is read from your device into your browser's memory and never leaves it — there is no upload step to block, no regional server to be far from, and no service tier that differs by location.\n\nThree consequences follow from that design, and together they are what worldwide availability means here:\n\nFirst, no account. There is nothing to sign up for, so there is no sign-up wall that a country could be excluded from. You open the page and the tool is ready.\n\nSecond, no app store. The tool is not distributed through a store with regional listings or local requirements, so there is no storefront gatekeeping it out of your country.\n\nThird, no regional service. Because the files never leave your device, there is no backend whose location could change what the tool does for you. Cleaning a file in Osaka is the same operation as cleaning one in Toronto — the same code, on the same kind of file, with the same report.\n\nWhat this page does not claim is just as important. It does not claim any particular detector outcome after cleaning, and it does not claim the tool can clean anything beyond what the free tool covers. Those honest limits are set out in their own section below."
+    },
+    {
+      "id": "use-from-any-country",
+      "title": "How to use it from any country, step by step",
+      "body": "The flow below is the same flow the homepage tool runs for every visitor, in every country. There is no regional variant to worry about — these are the steps, in order.\n\nOpen the tool on the homepage and drag your image in, or pick one from your device. The free tool accepts PNG, JPEG and WebP files. Scanning happens locally: the report appears without the file ever being sent anywhere.\n\nRead the scan report before cleaning anything. It lists four things: whether an invisible SynthID signal was found in the pixels, whether C2PA Content Credentials are present, which EXIF/XMP metadata tags the file carries, and whether a visible corner mark was detected. The report is information only — scanning changes nothing, so you can look first and decide whether to clean.\n\nRun the clean. The tool strips the metadata it found, removes the C2PA manifest where present, and repairs the visible corner area if one was detected.\n\nDownload the clean file. It comes back at the original resolution — the cleanup does not shrink, reformat or degrade the image.\n\nA worked example makes the flow concrete. Say you are a designer in São Paulo with a Gemini-generated image destined for a client deck. You drag the file into the homepage tool. The report comes back: SynthID signal found, C2PA credentials present, a handful of EXIF/XMP tags, and a visible mark in the bottom-left corner. You run the clean, which strips the metadata and manifest and rebuilds the corner area. The downloaded file is the same resolution as the one you dragged in, with the report's four findings cleared. Total time: under a minute, with no account created and no file uploaded at any point. A colleague in Chicago running the same file would see the same report and get the same output — that is what browser-local means in practice.\n\nIf the report finds less than you expected, that is normal and not a malfunction: some generation tools attach fewer traces than others, and a file that has already been through editing software may have lost its metadata along the way. Clean what the report shows, not what you assume is there.\n\nFor a deeper walkthrough of the removal task itself — including what each trace is and why it is there — the full guide at /how-to-remove-synthid/ covers it step by step."
+    },
+    {
+      "id": "limits-and-rights",
+      "title": "Honest limits, wherever you are",
+      "body": "Worldwide availability does not change the tool's limits, so it is worth restating them on this page rather than leaving them on another one.\n\nThe free tool handles images only. Video and audio files are not covered by the free cleaner, and this page will not pretend otherwise.\n\nNo detector outcome is guaranteed. The tool cleans the traces it finds — the metadata, the C2PA manifest, the visible corner mark and the SynthID signal it detects — but no tool can promise what a third-party detector will report about a file afterwards. Anyone who guarantees a detector verdict is promising something they cannot control.\n\nCleaning is for content you have the rights to. The tool exists for creators publishing their own AI-generated images and designers delivering their own work — not for stripping provenance from someone else's content. The full statement of what this tool may and may not be used for lives on the [acceptable use page](/acceptable-use/), and it applies in every country equally.\n\nThese limits are the same everywhere because the tool is the same everywhere. That consistency is the flip side of browser-local design: no regional service also means no regional exceptions."
+    },
+    {
+      "id": "related-searches",
+      "title": "How people search for this around the world",
+      "body": "The same task reaches this page through several phrasings, and they are worth naming once so you know you are in the right place whichever one brought you here. Some people search for a synthid remover directly; others phrase it as remove synthid when they already know what the watermark is and want the action, not the explanation; and a large share look specifically for a free synthid remover, which is what the homepage tool is — free, with no per-image cap and no sign-up, in every country it reaches. If any of those is the question you arrived with, the answer is the same page."
+    },
+    {
+      "id": "run-your-clean",
+      "title": "Run your clean now",
+      "body": "You do not need to check availability for your country or prepare anything before starting. Open the homepage tool, drag in your PNG, JPEG or WebP, read the report and download the clean file at its original resolution. Wherever you are reading this from, it will behave the same."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the SynthID remover work in my country?",
+      "answer": "Yes. The tool is a browser page that runs locally on your device, so there is no region restriction to check — it loads and behaves the same in any country a browser works in."
+    },
+    {
+      "question": "Do I need a VPN or an account to use it?",
+      "answer": "Neither. There is no sign-up and no regional service involved, so there is nothing a VPN would unlock — open the homepage, drag in your image and the tool is ready."
+    },
+    {
+      "question": "What does the free tool include?",
+      "answer": "Local scanning and cleaning of PNG, JPEG and WebP images in your browser: a report covering the SynthID signal, C2PA credentials, EXIF/XMP metadata and the visible corner mark, then a cleaned file downloaded at the original resolution — with no upload, no sign-up and no per-image cap."
+    }
+  ]
+}

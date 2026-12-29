@@ -16,6 +16,7 @@ import RemoveSynthidFromImagePage from "./RemoveSynthidFromImagePage";
 import RemoveAiInfoFromInstagramStoryPage from "./RemoveAiInfoFromInstagramStoryPage";
 import ReverseSynthidPage from "./ReverseSynthidPage";
 import HowToRemoveSynthidPage from "./HowToRemoveSynthidPage";
+import SynthidRemoverWorldwidePage from "./SynthidRemoverWorldwidePage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -41,6 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/remove-ai-info-from-instagram-story/": RemoveAiInfoFromInstagramStoryPage,
   "/reverse-synthid/": ReverseSynthidPage,
   "/how-to-remove-synthid/": HowToRemoveSynthidPage,
+  "/synthid-remover-worldwide/": SynthidRemoverWorldwidePage,
   "/terms/": TermsPage,
 };
 

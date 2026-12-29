@@ -310,6 +310,17 @@
       "navLabel": "Removal guide",
       "lastModified": "2026-12-27",
       "canonical": "/how-to-remove-synthid/"
+    },
+    {
+      "path": "/synthid-remover-worldwide/",
+      "contentKey": "synthid-remover-worldwide",
+      "role": "guide",
+      "title": "SynthID Remover Availability Worldwide – Use It Anywhere",
+      "description": "Is the SynthID remover available in your country? See where demand is highest and how the free in-browser tool works from anywhere, with no sign-up.",
+      "index": true,
+      "navLabel": "Availability Worldwide",
+      "lastModified": "2026-12-29",
+      "canonical": "/synthid-remover-worldwide/"
     }
   ],
   "nav": [
@@ -336,6 +347,10 @@
     {
       "label": "Removal guide",
       "href": "/how-to-remove-synthid/"
+    },
+    {
+      "label": "Availability Worldwide",
+      "href": "/synthid-remover-worldwide/"
     }
   ],
   "navGroups": [],
