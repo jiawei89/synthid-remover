@@ -78,16 +78,8 @@ export function Band({ section, t, id, figure }: { section: PageSection; t: UiSt
     <>
         <h2>{section.title}</h2>
         {section.body ? <div className="sr-prose"><RichBody body={section.body} /></div> : null}
-        {section.items?.length && section.table && section.items.length >= 2 ? (
-          <>
-            <PointsList items={section.items.slice(0, Math.ceil(section.items.length / 2))} />
-            <DataTable table={section.table} t={t} />
-            <PointsList items={section.items.slice(Math.ceil(section.items.length / 2))} />
-          </>
-        ) : null}
-        {section.items?.length && !(section.table && section.items.length >= 2) ? (
-          <PointsList items={section.items} />
-        ) : null}
+        {section.items?.length ? <PointsList items={section.items} /> : null}
+        {section.table ? <DataTable table={section.table} t={t} /> : null}
         {section.steps?.length ? (
           <ol className="sr-steps">
             {section.steps.map((step) => (
@@ -97,9 +89,6 @@ export function Band({ section, t, id, figure }: { section: PageSection; t: UiSt
               </li>
             ))}
           </ol>
-        ) : null}
-        {section.table && !(section.items?.length && section.items.length >= 2) ? (
-          <DataTable table={section.table} t={t} />
         ) : null}
         {section.closing ? <div className="sr-prose"><RichBody body={section.closing} /></div> : null}
     </>
@@ -146,18 +135,8 @@ export function StackSection({ section, t }: { section: PageSection; t: UiString
           ))}
         </ol>
       ) : null}
-      {section.items?.length && section.table && section.items.length >= 2 ? (
-        <>
-          <PointsList items={section.items.slice(0, Math.ceil(section.items.length / 2))} />
-          <DataTable table={section.table} t={t} />
-          <PointsList items={section.items.slice(Math.ceil(section.items.length / 2))} />
-        </>
-      ) : (
-        <>
-          {section.items?.length ? <PointsList items={section.items} /> : null}
-          {section.table ? <DataTable table={section.table} t={t} /> : null}
-        </>
-      )}
+      {section.items?.length ? <PointsList items={section.items} /> : null}
+      {section.table ? <DataTable table={section.table} t={t} /> : null}
     </article>
   );
 }
