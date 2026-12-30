@@ -155,28 +155,6 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Synthid Remover Pro",
-        "dateModified": "2026-12-21",
-        "description": "Paid plan for the Synthid Remover image cleaner: up to 20 images per job, files up to 100 MB and 100 MP, video up to 60 seconds.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "7.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "70.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
-          }
-        ]
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {
