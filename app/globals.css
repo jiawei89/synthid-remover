@@ -214,7 +214,10 @@ p { text-wrap: pretty; }
 .sr-steps li span, .sr-steps-list li span { color: var(--text-muted); font-size: 0.97rem; }
 
 .sr-cols {
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  display: grid;
+  /* one reading measure: the text column holds the page's single 612px
+     prose width, the figure column takes the rest */
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 5fr);
   gap: clamp(2rem, 4vw, 3.5rem); align-items: start;
 }
 .sr-stack { display: grid; gap: 2.5rem; }
@@ -273,7 +276,10 @@ p { text-wrap: pretty; }
   margin-top: var(--seam);
   background: var(--surface); border-radius: var(--radius);
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
-  display: grid; gap: 1rem; justify-items: start; max-width: var(--measure);
+  display: grid; gap: 1rem; justify-items: start;
+  /* padding + one reading measure, so the closing prose is 612px like the
+     rest of the page's text, not the band's padded 532px */
+  max-width: calc(var(--measure) + clamp(3.5rem, 7vw, 5rem));
 }
 .sr-closing h2 {
   font-family: "Gabarito", "Hanken Grotesk", sans-serif; margin: 0;

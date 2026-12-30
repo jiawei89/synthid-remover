@@ -89,7 +89,8 @@ async function visitorKeyOf(request, db) {
 
 async function rateLimited(db, table, column, key, windowMs, max) {
   const since = new Date(Date.now() - windowMs).toISOString();
-  const row = await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${column} = ? AND created_at > ?`).bind(key, since).first();
+  const match = key.includes("%") ? "LIKE" : "=";
+  const row = await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ${column} ${match} ? AND created_at > ?`).bind(key, since).first();
   return (row?.n ?? 0) >= max;
 }
 
@@ -656,10 +657,13 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     const referer = request.headers.get("Referer");
     let pathOnSite = "/";
     try { pathOnSite = new URL(referer ?? "/", origin).pathname; } catch { /* keep the root */ }
-    await db.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?,?,?,?)")
+    const inserted = await db.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?,?,?,?)")
       .bind(`msg_${hex(8)}`, pathOnSite, JSON.stringify({ name: name || undefined, email, message, vk }), now())
       .run();
-    return json({ ok: true });
+    // Success is the stored row: report it, so a caller never reads ok:true
+    // as delivery without one.
+    if (!inserted?.meta?.changes) return json({ ok: false, stored: false, error: "not_stored" }, 500);
+    return json({ ok: true, stored: true });
   }
 
   if (path === "/api/waitlist" && method === "POST") {
