@@ -1,11 +1,11 @@
 {
   "name": "Synthid Remover",
   "short_name": "Synthid Remover",
-  "description": "Remove SynthID watermarks, C2PA Content Credentials and EXIF metadata from AI images in your browser. Free, no sign-up, nothing uploaded.",
+  "description": "Free SynthID remover – clean Gemini & SynthID watermarks and AI metadata from images in your browser. Private, no sign-up, files never leave your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0f222b",
-  "theme_color": "#0f222b",
+  "background_color": "#182b3d",
+  "theme_color": "#182b3d",
   "icons": [
     {
       "src": "/favicon.svg",

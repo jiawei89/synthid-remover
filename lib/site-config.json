@@ -1,6 +1,6 @@
 {
   "title": "SynthID Remover – Free Online, Private, No Sign-Up",
-  "description": "Remove SynthID watermarks, C2PA Content Credentials and EXIF metadata from AI images in your browser. Free, no sign-up, nothing uploaded.",
+  "description": "Free SynthID remover – clean Gemini & SynthID watermarks and AI metadata from images in your browser. Private, no sign-up, files never leave your device.",
   "brandName": "Synthid Remover",
   "domain": "synthid-remover.online",
   "language": "en",
@@ -353,82 +353,105 @@
       "href": "/synthid-remover-worldwide/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Guide",
+          "href": "/how-to-remove-synthid/"
+        },
+        {
+          "label": "Free Remover",
+          "href": "/synthid-remover-worldwide/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-    "background": "#0f222b",
-    "surface": "#17333d",
-    "text": "#eaf2f4",
-    "accent": "#f2a33c",
+    "background": "#182b3d",
+    "surface": "#22374d",
+    "text": "#e9f0f6",
+    "accent": "#3fb374",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
+    "layoutArchetype": "a single centred stage: the tool card dominates the first sc",
+    "navigationModel": "the header names five visitor jobs: the remover (home), the",
+    "heroComposition": "one compact headline line that reads as the tool's title, th",
+    "radiusFamily": "one family: 14px panels, 9px controls; a nested corner is th",
+    "buttonGeometry": "flat solid fills, 48px tall, 9px radius; primary signal-gree",
+    "surfaceTreatment": "panels sit one tone step above the deep steel-blue ground (f",
+    "backgroundTexture": "none — the flat deep steel-blue field lets the light report",
+    "dataDisplay": "the signal report is the site's data form: one row per signa",
+    "iconLanguage": "few single-weight geometric glyphs (upload arrow, download a",
     "sectionSequence": [
       "tool",
-      "what-it-removes",
-      "how-it-works",
-      "limits",
-      "start"
+      "short-answer",
+      "worked-examples-as-twin-before-after-panels",
+      "how-it-works-with-the-honest-limits-beside-it",
+      "faq",
+      "one-action-back-to-the-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "",
-      "",
-      ""
+      "a signal lamp changes colour in 160ms when its line resolves",
+      "the report rows enter with a short fade-rise",
+      "the download control appears beside the report, no travel"
     ],
-    "typeScale": 1.36,
+    "typeScale": 1.4,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 70,
+    "contentMeasure": 78,
     "maxWidth": 1120,
     "colors": {
-      "background": "#0f222b",
-      "surface": "#17333d",
-      "text": "#eaf2f4",
-      "accent": "#f2a33c",
-      "secondary": "#7adfc8",
+      "background": "#182b3d",
+      "surface": "#22374d",
+      "text": "#e9f0f6",
+      "accent": "#3fb374",
+      "secondary": "#e5a73b",
       "gradient": {
         "angle": 165,
-        "from": "#2a312d",
-        "to": "#534930"
+        "from": "#1d3b44",
+        "to": "#24544e"
       },
-      "font": "\"Hanken Grotesk\", system-ui, sans-serif",
-      "headingFont": "\"Gabarito\", \"Hanken Grotesk\", sans-serif"
+      "font": "'Figtree', system-ui, sans-serif",
+      "headingFont": "'Familjen Grotesk', 'Figtree', system-ui, sans-serif"
     },
     "variantDefaults": {
-      "hero": "",
-      "cards": ""
+      "hero": "one compact display line at the top of the stage, nothing be",
+      "tool": "a steel-panel report card on the dark ground: dashed drop zo",
+      "cards": "flat panels one tone step from the ground, equal gaps, no ic",
+      "faq": "native details rows, 44px question rows, separated by spacin",
+      "footer": "quiet band one tone step from the ground, no rules, grouped",
+      "uploadArea": "2px dashed #7E96AC edge on panel fill, upload glyph, 'Choose",
+      "primaryButton": "signal-green #3FB374 fill, dark ink label #0B1D29, 48px tall",
+      "secondaryButton": "transparent fill, 2px #7E96AC edge on the panel, light label",
+      "textInput": "panel fill one step lighter (#2C425A), 1.5px #7E96AC edge, 9",
+      "select": "appearance none, panel fill, visible 1.5px edge, light chevr",
+      "slider": "visible track edge, signal-green fill to a round thumb, an o"
     },
     "aestheticDirection": "",
     "customDialect": {
       "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.2
+        "related": 0.95,
+        "group": 1.05,
+        "section": 1.1
       },
-      "headingTracking": "-0.01em",
       "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
         "duration": 0.9,
-        "distance": 1,
+        "distance": 0.8,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your image, minus the AI trail",
-      "lede": "Drop in an image, see what it carries, and download a clean file — free, in your browser, nothing uploaded."
+      "headline": "The watermark ends here.",
+      "lede": "Scan, clean and download your image in the browser — free, no sign-up, nothing uploaded."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -441,14 +464,24 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "one compact title line only, nothing above the tool",
-          "source": "tool"
-        },
-        {
-          "type": "tool",
-          "variant": "report deck: drop zone left, three signal-slot rows right, o",
-          "capability": "clean-image"
+          "type": "group",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact line reading as the tool's title, nothing above",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "report card: dashed drop zone left, three signal rows right,",
+              "capability": "synthid-image-cleaner",
+              "motion": "each signal lamp transitions colour in 160ms when its line r"
+            },
+            {
+              "type": "prose",
+              "variant": "one-line short answer centred under the tool"
+            }
+          ]
         },
         {
           "type": "row",
@@ -458,47 +491,46 @@
               "span": 7,
               "children": [
                 {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "what-it-removes"
-                    },
-                    {
-                      "type": "steps",
-                      "variant": "plain numbered steps at text size, no ornament digits",
-                      "source": "how-it-works"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "limits"
-                    }
-                  ]
+                  "type": "prose",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "steps",
+                  "variant": "plain numbered steps at text size",
+                  "source": "how-it-works"
                 }
               ]
             },
             {
-              "type": "group",
+              "type": "aside",
               "span": 5,
               "children": [
                 {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "media",
-                      "variant": "one column-width figure with a short caption",
-                      "source": "what-it-removes"
-                    }
-                  ]
+                  "type": "media",
+                  "variant": "abstract report-band figure, column width, captioned"
+                },
+                {
+                  "type": "prose",
+                  "source": "limitations",
+                  "emphasis": "quiet"
                 }
               ]
             }
           ]
         },
         {
+          "type": "cards",
+          "variant": "twin before/after panels of equal size, labelled in small ta",
+          "source": "worked-examples"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
           "type": "actions",
-          "variant": "one amber button saying the tool's own verb, linking back to",
-          "source": "start"
+          "variant": "one green button with the tool's own verb, linking to #tool",
+          "source": "limitations"
         },
         {
           "type": "footer"
@@ -507,6 +539,74 @@
     }
   },
   "routeCompositions": {
+    "/synthid-remover-worldwide/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact line naming free, no sign-up, no daily limit",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "same report card as home, preset for the free promise",
+                "capability": "synthid-image-cleaner"
+              },
+              {
+                "type": "prose",
+                "variant": "one-line answer under the tool"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two quiet comparison cards, free path never blocked",
+                    "source": "free-vs-paid"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "twin before/after panels",
+                    "source": "worked-examples"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "limitations"
+          },
+          {
+            "type": "actions",
+            "variant": "one green button with the tool's own verb, linking to #tool",
+            "source": "limitations"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
     "/remove-synthid-from-image/": {
       "root": {
         "type": "shell",
@@ -515,35 +615,117 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact title line naming the image variant, nothing abo"
-          },
-          {
-            "type": "tool",
-            "variant": "the home's report deck preset for images: image-only drop co",
-            "capability": "clean-image"
-          },
-          {
-            "type": "stack",
+            "type": "group",
             "children": [
               {
-                "type": "prose",
-                "source": "what-it-reports"
+                "type": "hero",
+                "emphasis": "lead"
               },
               {
-                "type": "steps",
-                "source": "how-it-works"
+                "type": "tool",
+                "variant": "same report card, single-image wording",
+                "capability": "synthid-image-cleaner"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "twin before/after panels",
+            "source": "worked-examples"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "verification"
+                  }
+                ]
               },
               {
-                "type": "prose",
-                "source": "limits"
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations",
+                    "emphasis": "quiet"
+                  }
+                ]
               }
             ]
           },
           {
             "type": "actions",
-            "variant": "one amber button with the tool's own verb, linking to the re",
-            "source": "start"
+            "variant": "one green button with the tool's own verb, linking to #tool",
+            "source": "verification"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/gemini-watermark-remover/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "same report card, Gemini wording in placeholder and examples",
+                "capability": "synthid-image-cleaner"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "twin before/after panels",
+            "source": "worked-examples"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limitations",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one green button with the tool's own verb, linking to #tool",
+            "source": "how-it-works"
           },
           {
             "type": "footer"
@@ -560,21 +742,219 @@
           },
           {
             "type": "hero",
-            "variant": "one compact pricing headline line"
+            "variant": "one short line plus the billing toggle beside it",
+            "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "three plan cards side by side on one line, the recommended c",
+            "variant": "four tier cards side by side, recommended card carries the a",
             "source": "plans"
           },
           {
-            "type": "dataGrid",
-            "variant": "one comparison table grouped under small row headings, recom",
-            "source": "comparison"
+            "type": "table",
+            "variant": "grouped comparison rows, recommended column tinted",
+            "source": "comparison",
+            "mobilePresentation": "cards"
           },
           {
-            "type": "faq",
-            "source": "faq"
+            "type": "prose",
+            "source": "trust",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/reverse-synthid/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "three-signals"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "plain numbered checks",
+                    "source": "how-to-check"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "three-signal layer figure, column width, captioned"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "when"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one green button with the tool's own verb, linking to the ho",
+            "source": "when"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/remove-ai-info-from-instagram-story/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "where-label-comes-from"
+          },
+          {
+            "type": "steps",
+            "variant": "numbered steps with the tool link placed where the reader is",
+            "source": "clean-before-posting"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "after-posting"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "video-stories",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one link into the tool by name",
+            "source": "video-stories"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-to-remove-synthid/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-are-removing"
+          },
+          {
+            "type": "steps",
+            "variant": "numbered walkthrough, tool link at the step where the reader",
+            "source": "steps"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-works-and-what-doesnt"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "beyond-images",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "responsibly"
+          },
+          {
+            "type": "actions",
+            "variant": "one link into the tool by name",
+            "source": "responsibly"
           },
           {
             "type": "footer"
@@ -591,86 +971,29 @@
           },
           {
             "type": "hero",
-            "variant": "one compact title line"
+            "emphasis": "lead"
           },
           {
             "type": "row",
             "children": [
               {
                 "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "source": "what-to-write",
-                    "capability": "send-contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
                 "span": 5,
                 "children": [
                   {
                     "type": "prose",
-                    "source": "what-we-cannot-help"
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-include"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cant-help",
+                    "emphasis": "quiet"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/acceptable-use/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-this-is"
-              },
-              {
-                "type": "prose",
-                "source": "allowed"
-              },
-              {
-                "type": "prose",
-                "source": "not-allowed"
-              },
-              {
-                "type": "prose",
-                "source": "enforcement"
               }
             ]
           },
@@ -688,25 +1011,16 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "the-short-version"
-              },
-              {
-                "type": "prose",
-                "source": "what-we-handle"
-              },
-              {
-                "type": "prose",
-                "source": "what-we-do-not-do"
-              },
-              {
-                "type": "prose",
-                "source": "your-rights"
-              }
-            ]
+            "type": "prose",
+            "source": "what-we-collect"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-dont"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
           },
           {
             "type": "footer"
@@ -722,33 +1036,53 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "the-service"
-              },
-              {
-                "type": "prose",
-                "source": "your-account"
-              },
-              {
-                "type": "prose",
-                "source": "acceptable-use"
-              },
-              {
-                "type": "prose",
-                "source": "no-warranty"
-              },
-              {
-                "type": "prose",
-                "source": "liability"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-files"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/acceptable-use/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-may-do"
+          },
+          {
+            "type": "prose",
+            "source": "what-you-may-not-do"
+          },
+          {
+            "type": "prose",
+            "source": "enforcement"
           },
           {
             "type": "footer"
@@ -764,17 +1098,16 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-we-set"
-              },
-              {
-                "type": "prose",
-                "source": "what-we-do-not-set"
-              }
-            ]
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-do-not-use"
+          },
+          {
+            "type": "prose",
+            "source": "managing-cookies"
           },
           {
             "type": "footer"
@@ -790,25 +1123,24 @@
             "type": "nav"
           },
           {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "the-promise"
-              },
-              {
-                "type": "prose",
-                "source": "plans-covered"
-              },
-              {
-                "type": "prose",
-                "source": "after-3-days"
-              },
-              {
-                "type": "prose",
-                "source": "how-long"
-              }
-            ]
+            "type": "prose",
+            "source": "seven-day-window"
+          },
+          {
+            "type": "prose",
+            "source": "what-qualifies"
+          },
+          {
+            "type": "prose",
+            "source": "quality-promise"
+          },
+          {
+            "type": "prose",
+            "source": "renewals"
+          },
+          {
+            "type": "prose",
+            "source": "how-refunds-arrive"
           },
           {
             "type": "footer"
@@ -824,14 +1156,24 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "variant": "one compact title line only, nothing above the tool",
-            "source": "tool"
-          },
-          {
-            "type": "tool",
-            "variant": "report deck: drop zone left, three signal-slot rows right, o",
-            "capability": "clean-image"
+            "type": "group",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact line reading as the tool's title, nothing above",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "report card: dashed drop zone left, three signal rows right,",
+                "capability": "synthid-image-cleaner",
+                "motion": "each signal lamp transitions colour in 160ms when its line r"
+              },
+              {
+                "type": "prose",
+                "variant": "one-line short answer centred under the tool"
+              }
+            ]
           },
           {
             "type": "row",
@@ -841,47 +1183,46 @@
                 "span": 7,
                 "children": [
                   {
-                    "type": "stack",
-                    "children": [
-                      {
-                        "type": "prose",
-                        "source": "what-it-removes"
-                      },
-                      {
-                        "type": "steps",
-                        "variant": "plain numbered steps at text size, no ornament digits",
-                        "source": "how-it-works"
-                      },
-                      {
-                        "type": "prose",
-                        "source": "limits"
-                      }
-                    ]
+                    "type": "prose",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "plain numbered steps at text size",
+                    "source": "how-it-works"
                   }
                 ]
               },
               {
-                "type": "group",
+                "type": "aside",
                 "span": 5,
                 "children": [
                   {
-                    "type": "stack",
-                    "children": [
-                      {
-                        "type": "media",
-                        "variant": "one column-width figure with a short caption",
-                        "source": "what-it-removes"
-                      }
-                    ]
+                    "type": "media",
+                    "variant": "abstract report-band figure, column width, captioned"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "limitations",
+                    "emphasis": "quiet"
                   }
                 ]
               }
             ]
           },
           {
+            "type": "cards",
+            "variant": "twin before/after panels of equal size, labelled in small ta",
+            "source": "worked-examples"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
             "type": "actions",
-            "variant": "one amber button saying the tool's own verb, linking back to",
-            "source": "start"
+            "variant": "one green button with the tool's own verb, linking to #tool",
+            "source": "limitations"
           },
           {
             "type": "footer"
@@ -954,77 +1295,127 @@
   ],
   "toolSpecs": [
     {
-      "id": "clean-image",
-      "title": "SynthID watermark remover",
+      "id": "synthid-image-cleaner",
+      "title": "SynthID Remover",
       "jtbd": "Scan an image in the visitor's browser for SynthID, C2PA and EXIF/XMP metadata, report each signal, strip all metadata, repair the visible corner watermark, and return a clean file at original resolution, with no upload and no sign-up.",
       "inputs": [
         {
-          "id": "sr-file",
+          "id": "source",
           "kind": "file",
-          "label": "Drop an image or choose one",
+          "label": "Add one image (PNG or JPEG)",
           "required": true,
           "typical": {
             "kind": "photo",
-            "profile": "a 2–10 MB JPG or PNG generated by Gemini/Imagen, up to 100 MP"
+            "profile": "a Gemini- or Imagen-generated PNG or JPEG, 1-20 MB, any resolution up to 40 MP"
           }
         }
       ],
       "output": {
-        "label": "Scan report and clean file",
-        "description": "Three signal rows (SynthID, C2PA, EXIF/XMP) each with found / not found / removed status, a repaired-image preview, and a Download clean file button at original resolution"
+        "label": "Signal report and clean file",
+        "description": "a three-line report (SynthID watermark, C2PA Content Credentials, EXIF/XMP metadata) each with found/clean status, plus a Download clean file button returning the image at original resolution with met"
       },
       "acceptance": [
         {
-          "id": "clean-png",
+          "id": "scan-clean-download",
           "given": {},
-          "expect": [
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "Nothing found"
+              "do": "upload",
+              "target": "source",
+              "fixture": "image-png"
             },
             {
-              "kind": "contains",
-              "value": "Download clean file"
+              "do": "click",
+              "target": "@primary"
             },
             {
-              "kind": "non-empty"
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-report]",
+              "contains": "SynthID"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-report]",
+              "contains": "C2PA"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-report]",
+              "contains": "EXIF"
+            },
+            {
+              "do": "download",
+              "target": "Download clean file",
+              "type": "png"
             }
-          ],
-          "files": {
-            "sr-file": {
-              "name": "clean.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
-            }
-          }
+          ]
         },
         {
-          "id": "corrupt-file",
+          "id": "rejects-non-image",
           "given": {},
           "expect": [
             {
               "kind": "contains",
-              "value": "not a supported image"
+              "value": "PNG, JPEG or WebP"
             }
           ],
           "files": {
-            "sr-file": {
-              "name": "broken.bin",
-              "mimeType": "application/octet-stream",
-              "base64": "bm90IGFuIGltYWdl"
+            "source": {
+              "name": "notes.csv",
+              "mimeType": "text/csv",
+              "base64": "YSxiCjEsMgo="
             }
           },
           "expectedState": "error"
+        },
+        {
+          "id": "jpeg-cleans-and-downloads",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-report]",
+              "contains": "EXIF"
+            },
+            {
+              "do": "download",
+              "target": "Download clean file",
+              "type": "jpeg"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "gemini-photo.jpg",
+              "mimeType": "image/jpeg",
+              "base64": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q=="
+            }
+          }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The file is read and rewritten entirely in the browser; nothing is uploaded, and no account is needed."
+      "privacyNote": "The image is decoded, scanned and re-encoded entirely in the visitor's browser with Canvas and the File API; no bytes are sent anywhere, no sign-up exists, and the report's honesty lines (invisible Sy"
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
-    "requiredCapabilityOperations": [],
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
     "toolPromises": [
       "Scan an image in the visitor's browser for SynthID, C2PA and EXIF/XMP metadata, report each signal, strip all metadata, repair the visible corner watermark, and return a clean file at original resolution, with no upload and no sign-up."
     ],
@@ -1036,13 +1427,13 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": null,
+  "demandSelectionHash": "b34d7790a6e109646abe3808c3a128992128431517e289fcf59f16bfa1543be9",
   "assetPlan": [
     {
-      "path": "/images/entities/signal-synthid-watermark.svg",
-      "subject": "SynthID watermark",
+      "path": "/images/entities/free-no-account.svg",
+      "subject": "Free, no account",
       "purpose": "",
-      "alt": "SynthID watermark",
+      "alt": "Free, no account",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1051,16 +1442,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "signal-synthid-watermark",
+      "recordKey": "Free, no account",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/signal-corner-watermark.svg",
-      "subject": "Visible corner watermark",
+      "path": "/images/entities/pro.svg",
+      "subject": "Pro",
       "purpose": "",
-      "alt": "Visible corner watermark",
+      "alt": "Pro",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1069,16 +1460,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "signal-corner-watermark",
+      "recordKey": "Pro",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/signal-c2pa.svg",
-      "subject": "C2PA content credentials",
+      "path": "/images/entities/20-file-pack.svg",
+      "subject": "20-File Pack",
       "purpose": "",
-      "alt": "C2PA content credentials",
+      "alt": "20-File Pack",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1087,16 +1478,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "signal-c2pa",
+      "recordKey": "20-File Pack",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/signal-exif-metadata.svg",
-      "subject": "EXIF / XMP metadata",
+      "path": "/images/entities/verify-synthid-signal.svg",
+      "subject": "SynthID signal",
       "purpose": "",
-      "alt": "EXIF / XMP metadata",
+      "alt": "SynthID signal",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1105,16 +1496,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "signal-exif-metadata",
+      "recordKey": "verify-synthid-signal",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/images-per-job.svg",
-      "subject": "Images per job",
+      "path": "/images/entities/verify-c2pa.svg",
+      "subject": "C2PA Content Credentials",
       "purpose": "",
-      "alt": "Images per job",
+      "alt": "C2PA Content Credentials",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1123,13 +1514,193 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Images per job",
+      "recordKey": "verify-c2pa",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/max-file-size.svg",
+      "path": "/images/entities/verify-exif-xmp.svg",
+      "subject": "EXIF/XMP metadata",
+      "purpose": "",
+      "alt": "EXIF/XMP metadata",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "verify-exif-xmp",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/verify-corner-logo.svg",
+      "subject": "Corner logo",
+      "purpose": "",
+      "alt": "Corner logo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "verify-corner-logo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro-yearly.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pack-20.svg",
+      "subject": "20-File Pack",
+      "purpose": "",
+      "alt": "20-File Pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pack-20",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-batch.svg",
+      "subject": "Batch images per job",
+      "purpose": "",
+      "alt": "Batch images per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-video.svg",
+      "subject": "Video minutes",
+      "purpose": "",
+      "alt": "Video minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-audio.svg",
+      "subject": "Audio minutes",
+      "purpose": "",
+      "alt": "Audio minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-audio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-size.svg",
       "subject": "Max file size",
       "purpose": "",
       "alt": "Max file size",
@@ -1141,16 +1712,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Max file size",
+      "recordKey": "cmp-size",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/max-resolution.svg",
-      "subject": "Max resolution",
+      "path": "/images/entities/cmp-account.svg",
+      "subject": "Account needed",
       "purpose": "",
-      "alt": "Max resolution",
+      "alt": "Account needed",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1159,16 +1730,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Max resolution",
+      "recordKey": "cmp-account",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/video-clip-length.svg",
-      "subject": "Video clip length",
+      "path": "/images/entities/m-screenshot.svg",
+      "subject": "Screenshot / re-photo",
       "purpose": "",
-      "alt": "Video clip length",
+      "alt": "Screenshot / re-photo",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1177,16 +1748,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Video clip length",
+      "recordKey": "m-screenshot",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/billing.svg",
-      "subject": "Billing",
+      "path": "/images/entities/m-chat.svg",
+      "subject": "Messaging-app round-trip",
       "purpose": "",
-      "alt": "Billing",
+      "alt": "Messaging-app round-trip",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1195,26 +1766,115 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Billing",
+      "recordKey": "m-chat",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/m-editor.svg",
+      "subject": "Re-export from an editor",
+      "purpose": "",
+      "alt": "Re-export from an editor",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "m-editor",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/m-dedicated.svg",
+      "subject": "Dedicated removal pass",
+      "purpose": "",
+      "alt": "Dedicated removal pass",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "m-dedicated",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-7-a-month.svg",
+      "subject": "Pro, $7 a month",
+      "purpose": "",
+      "alt": "Pro, $7 a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro, $7 a month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-yearly-70-a-year.svg",
+      "subject": "Pro yearly, $70 a year",
+      "purpose": "",
+      "alt": "Pro yearly, $70 a year",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro yearly, $70 a year",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/20-file-pack-4-99-once.svg",
+      "subject": "20-File Pack, $4.99 once",
+      "purpose": "",
+      "alt": "20-File Pack, $4.99 once",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "20-File Pack, $4.99 once",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root {\n  --background: #0F222B;\n  --surface: #17333D;\n  --surface-alt: #1E3F4B;\n  --text: #EAF2F4;\n  --text-muted: #A9C2C9;\n  --accent: #F2A33C;\n  --on-accent: #10222B;\n  --clean: #7ADFC8;\n  --line: #2C4B57;\n  --radius: 14px;\n  --radius-control: 9px;\n}\nhtml { background: var(--background); color: var(--text); font-family: \"Hanken Grotesk\", system-ui, sans-serif; }\nh1, h2, h3 { font-family: \"Gabarito\", \"Hanken Grotesk\", sans-serif; letter-spacing: -0.01em; }\n::selection { background: var(--accent); color: var(--on-accent); }\na:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }\n \n.signal-slot { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; background: var(--surface-alt); border-radius: var(--radius-control); }\n.signal-slot[data-state=\"found\"] { box-shadow: inset 3px 0 0 var(--accent); }\n.signal-slot[data-state=\"clean\"] { box-shadow: inset 3px 0 0 var(--clean); }\n@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }",
+  "recipeCss": ":root{--background:#182B3D;--surface:#22374D;--surface-alt:#2C425A;--text:#E9F0F6;--text-soft:#A9BCCB;--accent:#3FB374;--on-accent:#0B1D29;--signal-found:#E5A73B;--line:#3A5470;--radius:14px;--radius-control:9px}\nbody{background:var(--background);color:var(--text);font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:'Familjen Grotesk','Figtree',sans-serif;font-weight:600;letter-spacing:-0.015em}\n::selection{background:var(--accent);color:var(--on-accent)}\na:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-control);height:48px;padding:0 28px;font:inherit;font-weight:600;cursor:pointer;transition:background-color .16s ease}\nbutton.ss-primary:hover{background:#359C64}\nbutton.ss-primary:active{background:#2C8555}\nbutton.ss-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}\n.ss-drop{border:2px dashed #7E96AC;border-radius:var(--radius-control);transition:border-color .16s ease,background-color .16s ease}\n.ss-drop:hover,.ss-drop.drag-over{border-color:var(--accent);background:var(--surface-alt)}\n.signal-lamp{width:11px;height:11px;border-radius:50%;background:#7E96AC;transition:background-color .16s ease}\n.signal-lamp[data-state='found']{background:var(--signal-found)}\n.signal-lamp[data-state='clean']{background:var(--accent)}\n@media (prefers-reduced-motion: reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "send-contact-message",
-      "clean-image"
+      "synthid-image-cleaner"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
@@ -1270,7 +1930,7 @@
       ]
     }
   ],
-  "footerNote": "Synthid Remover is an independent tool, not affiliated with Google. The first version strips metadata and repairs visible marks; it does not remove the invisible SynthID pixel signal, and the pages say so plainly.",
+  "footerNote": "Synthid Remover is an independent site, not affiliated with Google. Use it only on images you have the right to modify; the report tells you honestly what each scan can and cannot remove.",
   "attribution": false,
   "contactEmail": "hello@synthid-remover.online",
   "analyticsTags": {

@@ -1,14 +1,29 @@
 {
   "available": [
-    "/images/entities/signal-synthid-watermark.svg",
-    "/images/entities/signal-corner-watermark.svg",
-    "/images/entities/signal-c2pa.svg",
-    "/images/entities/signal-exif-metadata.svg",
-    "/images/entities/images-per-job.svg",
-    "/images/entities/max-file-size.svg",
-    "/images/entities/max-resolution.svg",
-    "/images/entities/video-clip-length.svg",
-    "/images/entities/billing.svg"
+    "/images/entities/free-no-account.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/20-file-pack.svg",
+    "/images/entities/verify-synthid-signal.svg",
+    "/images/entities/verify-c2pa.svg",
+    "/images/entities/verify-exif-xmp.svg",
+    "/images/entities/verify-corner-logo.svg",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-pack-20.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-video.svg",
+    "/images/entities/cmp-audio.svg",
+    "/images/entities/cmp-size.svg",
+    "/images/entities/cmp-account.svg",
+    "/images/entities/m-screenshot.svg",
+    "/images/entities/m-chat.svg",
+    "/images/entities/m-editor.svg",
+    "/images/entities/m-dedicated.svg",
+    "/images/entities/pro-7-a-month.svg",
+    "/images/entities/pro-yearly-70-a-year.svg",
+    "/images/entities/20-file-pack-4-99-once.svg"
   ],
   "missing": []
 }

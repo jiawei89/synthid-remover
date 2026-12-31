@@ -39,6 +39,9 @@ export default function ReverseSynthidPage({ content, config, route }: NativeRou
                 Checking is half of the loop. The other half — cleaning the file — is the{" "}
                 <a href="/remove-synthid-from-image/">removal walkthrough</a>, and the rights reminder at{" "}
                 <a href="/acceptable-use/">acceptable use</a> is the one rule to keep while you do either.
+                Where you run from matters too: the{" "}
+                <a href="/synthid-remover-worldwide/">SynthID removal availability worldwide</a> page
+                answers whether the cleaner works in your country.
               </p>
             </div>
           </div>

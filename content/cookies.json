@@ -1,25 +1,50 @@
 {
-  "title": "Cookie Policy — Synthid Remover",
-  "description": "Cookie Policy for Synthid Remover: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy – Synthid Remover",
+  "description": "How Synthid Remover uses cookies and local browser storage. No accounts, no uploads, and no advertising cookies on the free tool.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Synthid Remover. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "Synthid Remover keeps cookies to a minimum. Images never leave your browser, so nothing about your files is stored on a server at all.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "The free tool runs entirely in your browser. Your images and their results are held only in your tab's memory and disappear when you close it.",
+      "items": [
+        {
+          "title": "Essential cookies",
+          "body": "A small set of first-party cookies keeps the site working and remembers basic preferences such as your billing view on the pricing page."
+        },
+        {
+          "title": "Local storage",
+          "body": "Signed-in Pro users keep a session token in local storage so the plan works without re-signing in on every visit."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "what-we-do-not-use",
+      "title": "What we do not use",
+      "body": "No advertising cookies, no cross-site trackers, and no third-party pixels. The free tool is not ad-supported, so there is no ad network to follow you around."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking essential cookies may break sign-in for Pro, but the free tool works without any cookies at all."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-20"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover",
+      "url": "https://synthid-remover.online/"
+    }
   }
 }
