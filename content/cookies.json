@@ -7,7 +7,8 @@
     {
       "label": "Read the privacy policy",
       "href": "/privacy/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [

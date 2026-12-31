@@ -1,58 +1,48 @@
 {
   "title": "Privacy Policy – Synthid Remover",
-  "description": "Synthid Remover processes your files in your browser. Nothing is uploaded, no account is needed, and this page lists the small amount of data the site itself handles.",
-  "h1": "Privacy policy",
-  "heroText": "",
+  "description": "What Synthid Remover collects, what it does not: images processed in your browser are never uploaded, messages sent through the contact form are kept for the owner to reply to.",
+  "h1": "Privacy Policy",
+  "heroText": "Synthid Remover is built to need as little of your data as possible. The free image tool runs entirely in your browser, so the images you process are never uploaded to any server, and the site asks for no account to use it.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-short-version",
-      "title": "The short version",
-      "body": "Your files never leave your device. Scanning for SynthID signals, C2PA content credentials and EXIF metadata, stripping metadata and repairing a corner watermark all run locally in your browser. There is no upload, no account and no file storage on our side."
-    },
-    {
-      "id": "what-we-handle",
-      "title": "What the site handles",
-      "body": "The free tool needs nothing from you, so it collects nothing beyond the technical basics any website sees:",
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "The site collects only what it needs to run and to reply to you.",
       "items": [
         {
-          "title": "Server logs",
-          "body": "Our hosting records your IP address, browser type and requested pages for security. Logs are kept for a short period, then deleted."
+          "title": "Contact form messages",
+          "body": "What you write through the [contact form](/contact/), kept so the owner can read and reply to it. Include only what you are comfortable sending."
         },
         {
-          "title": "Payment data",
-          "body": "Our payment processor handles payments; we never see your full card number. We keep only your subscription status, so the tool can apply your plan's limits."
+          "title": "Payments",
+          "body": "Paid plans are processed by a payment provider; your card details go to them directly and never to this site. Billing records are kept as long as payments law requires."
         },
         {
-          "title": "Messages you send",
-          "body": "We keep your message and email address only long enough to answer it."
+          "title": "Basic usage data",
+          "body": "The site keeps simple, non-identifying usage measurements to know which pages are used. Details of cookies sit in the [cookie policy](/cookies/)."
         }
       ]
     },
     {
-      "id": "what-we-do-not-do",
-      "title": "What we do not do",
-      "body": "We do not sell data, we do not run advertising trackers, and we do not build profiles of visitors. The only cookies are the ones described on our [cookies page](/cookies/). We do not know what images you clean, because the processing happens on your device."
+      "id": "what-we-dont",
+      "title": "What the site never does",
+      "body": "It does not upload, store or share the images you process with the free tool — the work happens on your device. It does not sell data, and it does not build advertising profiles."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices and rights",
-      "body": "You can use the entire free tool without giving any personal data. You can block or delete cookies in your browser at any time. To ask what we hold about you, or to have a message or payment record deleted, write to us at [hello@synthid-remover.online](mailto:hello@synthid-remover.online) or via the [contact page](/contact/) and we will action it. Paid subscriptions are governed by the [terms of service](/terms/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "requests",
+      "title": "Your requests",
+      "body": "To ask what is held about you, to correct it, or to have it deleted, write through the [contact form](/contact/) and the owner will action it. The [terms of service](/terms/) cover the rest of the site's legal relationship with you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy policy",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://synthid-remover.online/privacy/",
     "publisher": {
       "@type": "Organization",
-      "name": "Synthid Remover",
-      "email": "hello@synthid-remover.online"
+      "name": "Synthid Remover"
     }
   }
 }

@@ -12,9 +12,9 @@ import { useEffect, useState } from "react";
 import { OfferCard, useMomentClaim } from "@/components/Paywall";
 import type { UiStrings } from "@/lib/ui-strings";
 
-const OFFER_ID = "pro-monthly-intro";
-const TIER_ID = "pro-monthly";
-const CHECKOUT_HREF = "/api/pay/checkout?plan=pro-monthly";
+const OFFER_ID = "pro-intro";
+const TIER_ID = "pro";
+const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
 
 // One shared fetch for every moment card on the page.
 let statusPromise: Promise<{ keysBound?: boolean; products?: Record<string, unknown> } | null> | null = null;

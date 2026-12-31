@@ -5,19 +5,17 @@
 // Secrets: PAYMENT_TEST_SECRET_KEY is the preview's key, PAYMENT_SECRET_KEY the
 // production one — chosen by SHIPSITE_ENVIRONMENT, never by which key is found.
 
-const PAID_TIERS = ["pro-monthly", "pro-annual", "studio-monthly", "studio-annual", "batch-pass"];
-const SUBSCRIPTION_TIERS = new Set(["pro-monthly", "pro-annual", "studio-monthly", "studio-annual"]);
-const PERIOD_OF = { "pro-monthly": "monthly", "pro-annual": "annual", "studio-monthly": "monthly", "studio-annual": "annual", "batch-pass": "once" };
+const PAID_TIERS = ["pro", "pro-annual", "pack-20"];
+const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual"]);
+const PERIOD_OF = { pro: "monthly", "pro-annual": "annual", "pack-20": "once" };
 const FREE_LIMITS = { max_files: 1, max_mb: 50, max_mp: 40 };
 const TIER_LIMITS = {
   free: FREE_LIMITS,
-  "pro-monthly": { max_files: 20, max_mb: 100, max_mp: 100, video_seconds: 60 },
-  "pro-annual": { max_files: 20, max_mb: 100, max_mp: 100, video_seconds: 60 },
-  "studio-monthly": { max_files: 100, max_mb: 100, max_mp: 100, video_seconds: 60, api_key: true },
-  "studio-annual": { max_files: 100, max_mb: 100, max_mp: 100, video_seconds: 60, api_key: true },
-  "batch-pass": { max_files: 50, max_mb: 100, max_mp: 100, video_seconds: 60 },
+  pro: { max_files: 50, max_mb: 500, max_mp: 100, video_minutes_per_month: 60, audio_minutes_per_month: 30 },
+  "pro-annual": { max_files: 50, max_mb: 500, max_mp: 100, video_minutes_per_month: 60, audio_minutes_per_month: 30 },
+  "pack-20": { max_files: 20, max_mb: 500, video_minutes_per_file: 10 },
 };
-const INTRO_TIERS = new Set(["pro-monthly"]);
+const INTRO_TIERS = new Set(["pro"]);
 const INTRO_COUPON_ID = "synthid-remover-first-month";
 const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "trial_task"]);
 const SESSION_COOKIE = "shipsite_session";
@@ -125,10 +123,17 @@ async function priceForTier(pay, project, tier) {
   const list = (res.ok ? res.data.data : []).sort((a, b) => (b.created ?? 0) - (a.created ?? 0));
   // A price whose billing period does not match the tier (monthly/annual/one-time)
   // is not the tier's price: treat it as missing, never charge it.
-  const wantInterval = tier === "batch-pass" ? null : tier.endsWith("-annual") ? "year" : tier.endsWith("-monthly") ? "month" : null;
+    const wantInterval = tier === "pack-20" ? null : tier.endsWith("-annual") ? "year" : "month";
   const gotInterval = list[0]?.recurring?.interval ?? null;
   const value = list[0] && gotInterval === wantInterval ? list[0] : null;
   if (value) priceCache.set(cacheKey, { value, at: Date.now() });
+  // Stripe prices created before the tier rename carry shipsite_tier_id
+  // "pro-monthly": fall back to that price for the current "pro" tier.
+  if (!value && tier === "pro") {
+    const legacy = await priceForTier(pay, project, "pro-monthly");
+    if (legacy) priceCache.set(cacheKey, { value: legacy, at: Date.now() });
+    return legacy;
+  }
   return value;
 }
 
@@ -140,6 +145,8 @@ async function productMap(pay, project) {
     const tier = price.metadata?.shipsite_tier_id;
     if (tier && !map[tier]) map[tier] = price.product;
   }
+  // Report the legacy "pro-monthly" product under the current "pro" tier.
+  if (map["pro-monthly"] && !map["pro"]) map["pro"] = map["pro-monthly"];
   return map;
 }
 
@@ -170,7 +177,7 @@ async function ensureIntroCoupon(pay, project) {
     duration: "once",
     name: "Pro — $1 for your first month",
     "metadata[shipsite_project_id]": project,
-    "metadata[shipsite_tier_id]": "pro-monthly",
+    "metadata[shipsite_tier_id]": "pro",
   };
   const made = await stripeCall(pay, "POST", "coupons", params);
   if (made.ok || (await stripeCall(pay, "GET", `coupons/${INTRO_COUPON_ID}`)).ok) return INTRO_COUPON_ID;
@@ -229,7 +236,7 @@ const allPlans = () => Object.fromEntries(Object.entries(TIER_LIMITS).map(([tier
 
 function periodEndFor(tier, from = Date.now()) {
   const d = new Date(from);
-  if (tier === "pro-annual" || tier === "studio-annual") d.setFullYear(d.getFullYear() + 1);
+  if (tier === "pro-annual") d.setFullYear(d.getFullYear() + 1);
   else if (SUBSCRIPTION_TIERS.has(tier)) d.setMonth(d.getMonth() + 1);
   else d.setDate(d.getDate() + 30);
   return d.toISOString();
@@ -504,7 +511,7 @@ export async function handleApiRequest(request, env, ctx, apiUrl) {
     let offerId = "";
     if (INTRO_TIERS.has(tier) && customerId && !(await hasPaidBefore(pay, customerId))) {
       couponId = await ensureIntroCoupon(pay, project);
-      if (couponId) offerId = "pro-first-month";
+      if (couponId) offerId = "pro-intro";
     }
     const orderId = `ord_${hex(8)}`;
     const params = {

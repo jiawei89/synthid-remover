@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Band, Faq, Closing, RichBody, FairUseFigure } from "@/components/site/blocks";
+import { Band, Faq, RichBody, FairUseFigure } from "@/components/site/blocks";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
@@ -22,11 +22,11 @@ export default function GeminiWatermarkRemoverPage({ content, config, route }: N
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
   // Every content section renders below the tool band, in the content's own
-  // order; "start" is rendered by <Closing> at the end.
-  const flow = content.sections.filter((s) => s.id !== "tool" && s.id !== "start");
+  // order; the closing action hands the reader back to the tool above.
+  const flow = content.sections.filter((s) => s.id !== "tool");
   const faq = content.faq ?? [];
-  const start = byId.get("start");
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
+  const secondary = content.ctas.find((c) => !c.primary);
 
   return (
     <>
@@ -72,7 +72,12 @@ export default function GeminiWatermarkRemoverPage({ content, config, route }: N
 
         <Faq items={faq} t={t} />
 
-        {start && cta ? <Closing section={start} cta={{ label: cta.label }} href="#tool" /> : null}
+        {cta ? (
+          <section className="sr-closing" aria-label={cta.label}>
+            <a className="sr-primary" href="#tool">{cta.label}</a>
+            {secondary ? <a className="sr-secondary" href={secondary.href}>{secondary.label}</a> : null}
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

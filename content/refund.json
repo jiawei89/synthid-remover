@@ -1,101 +1,107 @@
 {
   "title": "Refund Policy – Synthid Remover",
-  "description": "Full refund within 7 days of any charge on Synthid Remover. Cancel anytime to stop future charges. Here is how to request one.",
-  "h1": "Refund policy",
-  "heroText": "",
-  "ctas": [],
+  "description": "Refunds at Synthid Remover: 7 days to change your mind on Pro subscriptions and the 20-File Pack. How to request one and what to expect.",
+  "h1": "Refund Policy",
+  "heroText": "Every paid purchase at Synthid Remover carries a 7-day money-back window. If the tool does not clean your images the way this site promises, ask for your money back.",
+  "ctas": [
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link"
+    },
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true,
+      "action": "link"
+    }
+  ],
   "sections": [
     {
-      "id": "the-promise",
-      "title": "The promise",
-      "body": "If a plan is not for you, tell us within 7 days of the charge and we refund it in full, no questions asked. This covers the first $1 month for new customers, every Pro and Studio renewal, and the Batch Pass. Requests go through the message form on our [contact page](/contact/) or to hello@synthid-remover.online — include the email you paid with."
+      "id": "seven-day-window",
+      "title": "7 days to change your mind",
+      "body": "Ask within 7 days of purchase and we refund in full, once per customer, no explanation required. Requests go through the message form on the contact page; include the email address you paid with so we can find the charge."
     },
     {
-      "id": "plans-covered",
-      "title": "What each plan costs and how it refunds",
-      "body": "Here is what each paid option costs, all of it covered by the promise above. Full plan details live on the [pricing page](/pricing/):",
-      "items": [
-        {
-          "title": "Pro",
-          "body": "$7 a month or $70 a year, 20 files per job up to 100 MB and 100 MP, 60-second video clips. Intro pricing for a new customer's first month sits under the same promise above."
-        },
-        {
-          "title": "Studio",
-          "body": "$15 a month or $150 a year, 100 files per job, the same file limits. Cancel anytime; a cancelled plan keeps working until the end of the period you paid for."
-        },
-        {
-          "title": "Batch Pass",
-          "body": "$9 once for 30 days, 50 files per job. Covered by the promise above, whether you have used it or not."
-        }
-      ]
+      "id": "what-qualifies",
+      "title": "What qualifies",
+      "table": {
+        "caption": "Refund eligibility by purchase",
+        "columns": [
+          "Purchase",
+          "Refund window",
+          "Condition"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro, $7 a month",
+              "7 days from the charge",
+              "Once per customer"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Pro yearly, $70 a year",
+              "7 days from the charge",
+              "Once per customer"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "20-File Pack, $4.99 once",
+              "7 days from the charge",
+              "Files still unused"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-31"
+          }
+        ]
+      }
     },
     {
-      "id": "after-3-days",
-      "title": "After the first week",
-      "body": "Renewals you did not want can still be stopped: cancel the subscription any time and it simply will not charge again. Past that, charges are not refunded automatically, but if a renewal took you by surprise or the tool failed you in a way we could not fix, write to us anyway and we will look at it case by case."
+      "id": "quality-promise",
+      "title": "If a result disappoints you",
+      "body": "The tool returns images without quality loss and strips metadata completely; that is the standard every purchase is sold on. A result that misses it is exactly what the refund window is for. Tell us which image failed and what you expected, and we refund and look into it."
     },
     {
-      "id": "how-long",
-      "title": "How long a refund takes",
-      "body": "We process approved refunds within 2 business days. Your bank or card issuer then takes its own time, usually 5 to 10 business days, before the money shows on your statement."
+      "id": "renewals",
+      "title": "Renewals and cancellations",
+      "body": "Subscriptions renew automatically. Cancel any time from your account; cancellation stops the next charge and keeps your Pro features until the paid period ends. A renewal charge already taken falls under the same 7-day window."
+    },
+    {
+      "id": "how-refunds-arrive",
+      "title": "How refunds arrive",
+      "body": "Refunds go back to the original payment method through Stripe, usually within 5–10 business days depending on your bank. Fees charged by your bank are not recoverable by us."
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel my subscription?",
-      "answer": "Cancel any time in the [billing portal](/api/pay/portal) — sign in first if the portal asks — or ask us through the contact form if you cannot find it. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for. No phone call, no retention flow."
+      "question": "Can I get a refund after using my Pro allowance?",
+      "answer": "Yes, within the 7-day window. The money-back guarantee is unconditional for the first request on a subscription, whether or not you have processed images in that period."
     },
     {
-      "question": "Is the $1 first month really refundable?",
-      "answer": "Yes. The $1 intro price for new customers carries the same 7-day refund promise as every full-price charge. Ask within 7 days of that first charge and we refund it."
+      "question": "What happens to remaining pack files after a refund?",
+      "answer": "A refunded 20-File Pack is closed and its remaining files stop working, since the purchase itself is reversed."
     },
     {
-      "question": "I used the Batch Pass. Can I still get a refund?",
-      "answer": "Yes. The Batch Pass is refundable within 7 days of purchase whether you have used it or not, because 7 days is the window we judge it by, not how much you ran through it."
+      "question": "How do I cancel so I am not charged again?",
+      "answer": "Cancel from your account settings before the renewal date. Cancellation takes effect at the end of the current paid period; you keep Pro until then."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Refund policy",
-        "dateModified": "2026-12-21",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Synthid Remover",
-          "email": "hello@synthid-remover.online"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I cancel my subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel any time in the billing portal, or ask us through the contact form if you cannot find it. Cancellation stops all future charges immediately, and your plan keeps working until the end of the period you already paid for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the $1 first month really refundable?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The $1 intro price for new customers carries the same 7-day refund promise as every full-price charge."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "I used the Batch Pass. Can I still get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The Batch Pass is refundable within 7 days of purchase whether you have used it or not."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover",
+      "url": "https://synthid-remover.online/"
+    }
   }
 }

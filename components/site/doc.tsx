@@ -29,6 +29,15 @@ export default function LegalDoc({ content, config }: NativeRouteProps) {
             </p>
           ) : null}
         </header>
+        {content.ctas?.length ? (
+          <p className="sr-doc-ctas">
+            {content.ctas.map((c) => (
+              <a key={c.href} className={c.primary ? "ss-primary" : "sr-doc-link"} href={c.href}>
+                {c.label}
+              </a>
+            ))}
+          </p>
+        ) : null}
         {content.sections.map((s) => <StackSection key={s.id} section={s} t={t} />)}
         {content.faq?.length ? <Faq items={content.faq} t={t} /> : null}
       </main>

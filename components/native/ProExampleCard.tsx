@@ -11,8 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
-const OFFER_ID = "pro-monthly-intro";
-const CHECKOUT_URL = "/api/pay/checkout?plan=pro-monthly";
+const OFFER_ID = "pro-intro";
+const CHECKOUT_URL = "/api/pay/checkout?plan=pro";
 
 export default function ProExampleCard({ t }: { t: UiStrings }) {
   const [busy, setBusy] = useState(false);
@@ -32,7 +32,7 @@ export default function ProExampleCard({ t }: { t: UiStrings }) {
     fetch("/api/pay/status", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { keysBound?: boolean; products?: Record<string, unknown> } | null) => {
-        if (alive && data && data.keysBound === true && data.products && data.products["pro-monthly"]) {
+        if (alive && data && data.keysBound === true && data.products && data.products["pro"]) {
           setReady(true);
         }
       })
@@ -82,7 +82,7 @@ export default function ProExampleCard({ t }: { t: UiStrings }) {
           data-shipsite-moment="result"
           data-shipsite-offer={OFFER_ID}
           data-shipsite-variant="b"
-          data-product="pro-monthly"
+          data-product="pro"
           aria-busy={busy ? "true" : undefined}
           onClick={press}
         >

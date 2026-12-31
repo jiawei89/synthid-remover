@@ -1,49 +1,58 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { StackSection } from "@/components/site/blocks";
-import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { pageDateModified } from "@/lib/content";
+import { StackSection, Faq, RichBody, PointsList } from "@/components/site/blocks";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
 
-// Acceptable use: the one rule up front, then what you may and may not do
-// side by side in two equal columns, then what happens when the rule is
-// broken. The schema's dateModified marks the page as last updated.
+// The acceptable-use page: the lead states where permission ends, the may /
+// may-not lists stand side by side, the enforcement note follows, then the
+// page's questions and one quiet related band in the page body. The related
+// band carries the in-body links the site's growth plan keeps on this page
+// (worldwide availability and the step-by-step guide).
 export default function AcceptableUsePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
-  const modified = pageDateModified(content.schema);
-  const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
-  const intro = byId.get("what-this-is");
-  const allowed = byId.get("allowed");
-  const notAllowed = byId.get("not-allowed");
+  const byId = new Map(content.sections.map((s) => [s.id, s]));
+  const may = byId.get("what-you-may-do");
+  const mayNot = byId.get("what-you-may-not-do");
   const enforcement = byId.get("enforcement");
+  const cta = content.ctas?.find((c) => c.primary) ?? content.ctas?.[0];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main" className="sr-doc">
         <header className="sr-doc-head">
           <h1 className="sr-doc-h1">{content.h1}</h1>
-          {modified ? (
-            <p className="sr-doc-date">
-              <time dateTime={modified}>{formatMessage(t.docUpdated, { date: modified })}</time>
-            </p>
+          {content.heroText ? (
+            <div className="sr-doc-lede">
+              <RichBody body={content.heroText} />
+            </div>
           ) : null}
         </header>
-        {intro ? <StackSection section={intro} t={t} /> : null}
-        <div className="sr-duo">
-          {allowed ? <StackSection section={allowed} t={t} /> : null}
-          {notAllowed ? <StackSection section={notAllowed} t={t} /> : null}
-        </div>
+        {cta ? (
+          <p className="sr-doc-ctas">
+            <a className="ss-primary" href={cta.href}>
+              {cta.label}
+            </a>
+          </p>
+        ) : null}
+        {may && mayNot ? (
+          <div className="sr-duo">
+            <StackSection section={may} t={t} />
+            <StackSection section={mayNot} t={t} />
+          </div>
+        ) : (
+          content.sections.map((s) => <StackSection key={s.id} section={s} t={t} />)
+        )}
         {enforcement ? <StackSection section={enforcement} t={t} /> : null}
-        <section className="sr-section" aria-label="Related pages">
-          <div className="sr-band">
-            <div className="sr-prose">
-              <p>
-                The rule above applies wherever you run the tool. The{" "}
-                <a href="/synthid-remover-worldwide/">availability worldwide</a> page covers where it
-                is used and how it runs from any country, and the{" "}
-                <a href="/how-to-remove-synthid/">removal guide</a> is the step-by-step walkthrough.
-              </p>
-            </div>
+        {content.faq?.length ? <Faq items={content.faq} t={t} /> : null}
+        <section className="sr-section sr-band sr-related">
+          <div className="sr-prose">
+            <p>
+              The rule above applies wherever you run the tool:{" "}
+              <a href="/synthid-remover-worldwide/">SynthID Remover availability worldwide</a> covers where the
+              watermark appears and how the tool runs from any country, and{" "}
+              <a href="/how-to-remove-synthid/">the step-by-step removal guide</a> walks a full clean from scan to
+              download.
+            </p>
           </div>
         </section>
       </main>

@@ -9,13 +9,23 @@
 
 import { track } from "@/lib/shipsite-events";
 
-export default function PlanCta({ tier, cta, offer }: { tier: string; cta: string; offer?: string }) {
+export default function PlanCta({
+  tier,
+  cta,
+  offer,
+  quiet,
+}: {
+  tier: string;
+  cta: string;
+  offer?: string;
+  quiet?: boolean;
+}) {
   const onClick = () => {
     track("cta_click", { moment: "page", ...(offer ? { offer_id: offer } : {}), variant: "b" });
   };
   return (
     <a
-      className="sr-primary sr-plan-cta"
+      className={`${quiet ? "sr-secondary" : "sr-primary"} sr-plan-cta`}
       href={`/api/pay/checkout?plan=${tier}`}
       data-shipsite-checkout
       data-product={tier}

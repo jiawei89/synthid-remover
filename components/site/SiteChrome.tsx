@@ -26,11 +26,9 @@ function normalizePath(p: string): string {
 
 const PLAN_NAMES: Record<string, string> = {
   free: "Free",
-  "pro-monthly": "Pro",
+  pro: "Pro",
   "pro-annual": "Pro",
-  "studio-monthly": "Studio",
-  "studio-annual": "Studio",
-  "batch-pass": "Batch Pass",
+  "pack-20": "20-File Pack",
 };
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
