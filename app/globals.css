@@ -74,11 +74,13 @@
   --ok-soft: rgba(63, 179, 116, 0.14);
   --ok-line: rgba(63, 179, 116, 0.35);
   --secondary: #E5A73B;
-  --secondary-ink: #241A05;
+  /* ink for the amber accent family: light enough to read on the dark ground
+     (10:1 on --background), the accent's own text colour */
+  --secondary-ink: #F5D48A;
   --secondary-soft: rgba(229, 167, 59, 0.14);
   --secondary-line: rgba(229, 167, 59, 0.35);
   --warn: #E5A73B;
-  --warn-ink: #241A05;
+  --warn-ink: #F5D48A;
   --warn-soft: rgba(229, 167, 59, 0.14);
   --warn-line: rgba(229, 167, 59, 0.35);
   --bad-soft: rgba(232, 131, 107, 0.14);
@@ -103,7 +105,10 @@ p { text-wrap: pretty; }
 
 .sr-header { padding-block: 0.85rem; }
 .sr-header-row {
-  max-width: var(--content); margin-inline: auto; padding-inline: var(--pad);
+  /* the chrome reads from the page's own edge: the kit's feature width,
+     centred by its gutters — the same edge main's blocks sit on */
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
   display: flex; align-items: center; gap: 1.75rem; min-height: 44px;
 }
 .sr-brand {
@@ -173,7 +178,8 @@ p { text-wrap: pretty; }
   padding-block: 3rem 2.25rem;
 }
 .sr-footer-row {
-  max-width: var(--content); margin-inline: auto; padding-inline: var(--pad);
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
   display: grid; gap: 2.25rem 3rem;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 }
@@ -187,7 +193,8 @@ p { text-wrap: pretty; }
 }
 .sr-footer-col a:hover { color: var(--text); }
 .sr-footer-note {
-  max-width: var(--content); margin-inline: auto; padding-inline: var(--pad);
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
   margin-top: 2.5rem; color: var(--text-muted); font-size: 0.92rem;
 }
 .sr-footer-note p { margin: 0 0 0.5rem; max-width: var(--measure); }
@@ -372,7 +379,7 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
 .sr-doc { padding-block: clamp(2.5rem, 6vw, 4rem) 0; }
 .sr-doc, .sr-doc-head { max-width: 100%; }
 .sr-doc-head, .sr-doc > * {
-  max-width: var(--content); margin-left: auto; margin-right: auto; padding-inline: var(--pad);
+  min-width: 0;
 }
 .sr-doc-h1 {
   font-family: "Familjen Grotesk", "Figtree", sans-serif;
@@ -381,7 +388,7 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
 .sr-doc-lede { margin-top: 1rem; color: var(--text-muted); font-size: 1.05rem; max-width: var(--measure); }
 .sr-doc-date { margin-top: 0.75rem; font-size: 0.88rem; color: var(--text-muted); }
 .sr-doc-head + .sr-section, .sr-doc-head + .sr-block { margin-top: var(--seam); }
-.sr-doc .sr-block { max-width: var(--content); margin-inline: auto; padding-inline: var(--pad); }
+.sr-doc .sr-block { min-width: 0; }
 .sr-doc .sr-block + .sr-block { margin-top: clamp(2.25rem, 5vw, 3.5rem); }
 .sr-doc p { max-width: var(--measure); }
 
@@ -477,7 +484,7 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
 
 /* ---- hero (tool pages' first screen) ---- */
 .sr-hero { padding-top: clamp(1.25rem, 3vw, 2rem); }
-.sr-hero, .sr-hero-head, .sr-hero-intro { max-width: var(--content); margin-inline: auto; padding-inline: var(--pad); }
+.sr-hero, .sr-hero-head, .sr-hero-intro { min-width: 0; }
 .sr-hero-head h1 {
   font-family: "Familjen Grotesk", "Figtree", sans-serif;
   font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.15; margin: 0;
@@ -550,7 +557,7 @@ textarea.sr-form-input { min-height: 148px; resize: vertical; }
 .sr-contact-aside { min-width: 0; }
 .sr-duo {
   display: grid; gap: clamp(2.25rem, 5vw, 3.5rem); grid-template-columns: 1fr 1fr;
-  max-width: var(--content); margin-inline: auto; padding-inline: var(--pad);
+  min-width: 0;
 }
 .sr-doc .sr-duo { margin-top: clamp(2.25rem, 5vw, 3.5rem); }
 .sr-doc .sr-duo + .sr-block { margin-top: clamp(2.25rem, 5vw, 3.5rem); }
