@@ -57,7 +57,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </a>
             ))}
           </nav>
-          <AccountArea planName={planNameFor} pricingHref="/pricing/" />
+          <div className="sr-header-account">
+            <AccountArea planName={planNameFor} pricingHref="/pricing/" />
+          </div>
           <HeaderNav links={nav} menuLabel={t.menu} closeLabel={t.closeMenu} account={<AccountArea layout="list" planName={planNameFor} pricingHref="/pricing/" />} />
         </div>
       </header>

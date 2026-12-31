@@ -115,7 +115,7 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-family: "Familjen Grotesk", "Figtree", sans-serif;
   font-size: 1.12rem; font-weight: 700; color: var(--text); text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.01em; white-space: nowrap;
 }
 .sr-brand img { display: block; }
 .sr-header-links {
@@ -128,6 +128,10 @@ p { text-wrap: pretty; }
 .sr-header-links a:hover { color: var(--text); }
 .sr-header-links a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .sr-header-end { margin-left: auto; display: flex; align-items: center; }
+/* the bar's account copy sits in this wrapper only so the phone rule below can
+   hide it; on desktop it dissolves into the row (the drawer keeps its own list
+   copy, so sign-in stays reachable behind the menu button) */
+.sr-header-account { display: contents; }
 .sr-menu-btn {
   display: none; margin-left: auto;
   width: 44px; height: 44px; align-items: center; justify-content: center;
