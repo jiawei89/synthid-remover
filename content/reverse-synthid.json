@@ -1,140 +1,269 @@
 {
-  "title": "Check If an Image Still Has a SynthID Watermark | Synthid Remover",
-  "description": "Three checks tell you whether an image still carries a SynthID watermark, C2PA content credentials or EXIF/XMP metadata — what each one finds, and what it can miss.",
-  "h1": "Check if an image still has a SynthID watermark",
-  "heroText": "You can verify an image three ways before you trust it as clean. Metadata is readable in seconds, the corner watermark is visible to your eye, and the SynthID watermark is an invisible frequency pattern Google DeepMind builds into AI-generated images — which is exactly why it needs a scan rather than a glance.",
+  "title": "Reverse SynthID – Check If an Image Still Has Watermarks",
+  "description": "Learn how to check whether an image still carries SynthID watermarks, C2PA metadata or visible Gemini marks, and how to verify with public tools, honestly.",
+  "h1": "Reverse SynthID: Check Whether an Image Still Carries SynthID",
+  "heroText": "Reverse SynthID means asking the opposite question of removal: instead of cleaning the traces out of an AI-generated image, you check whether any traces are still there. There are three to look for — Google's invisible SynthID watermark, C2PA Content Credentials in the metadata, and the visible Gemini-style mark in a corner. You can check all three with public tools in a few minutes, and the scanner at the top of this site's homepage gives you a local first pass without uploading the file anywhere.",
   "ctas": [
     {
-      "label": "Check my image now",
+      "label": "Scan your image now",
       "href": "/",
-      "primary": true,
-      "action": "link"
+      "primary": true
+    },
+    {
+      "label": "Read the removal steps",
+      "href": "/remove-synthid-from-image/"
     }
   ],
   "sections": [
     {
-      "id": "three-signals",
-      "title": "The three things to look for",
-      "body": "An image can carry three different traces of AI generation, and each hides in a different place.",
-      "items": [
-        {
-          "title": "EXIF and XMP metadata",
-          "body": "Camera settings, editing history and sometimes a generator's name stored inside the file. Any file inspector can read it, and any re-export can strip it — so its absence proves little on its own."
-        },
-        {
-          "title": "Visible corner watermark",
-          "body": "Some AI tools stamp a small logo or text into a corner of the image itself. It survives every re-export because it is part of the pixels. Look at all four corners at full zoom."
-        },
-        {
-          "title": "SynthID watermark",
-          "body": "An invisible pattern woven into the pixel data, detectable only by a scanner. [Google DeepMind describes it as imperceptible to the human eye](https://deepmind.google/technologies/synthid/) and designed to survive edits, compression and cropping — which is why removing it is a real operation, not a setting."
-        }
-      ]
+      "id": "what-it-is",
+      "title": "What reverse SynthID checking means",
+      "body": "When an image comes out of Gemini or another Google AI image tool, up to three separate traces can travel with it.  To reverse SynthID detection on one of your own files, the loop below takes about a minute.The invisible SynthID watermark is woven into the pixel values themselves. The C2PA Content Credentials are a written manifest in the file recording which model made the image and when. And the visible corner watermark is the small Gemini-style mark stamped onto the picture itself, plain for anyone to see.\n\n\"Reverse SynthID\" is the task of checking a file for those traces rather than removing them. It matters most after a cleanup pass: you have run a remover, you believe the file is clean, and you want independent confirmation before you publish it or hand it to a client. It also matters when someone sends you an image and you want to know what it carries — whether a platform's AI label came from a real signal in the file or from something else entirely. The checking task answers a question; it does not change the file."
     },
     {
       "id": "how-to-check",
-      "title": "How to check an image, step by step",
-      "body": "Run the three checks in this order; each one takes seconds.",
-      "steps": [
+      "title": "How to check an image with the public tools",
+      "body": "Two public checkers cover the invisible and the written traces, and the visible one you can check with your own eyes.  Learning to reverse SynthID state on a file is mostly about knowing which checker covers which trace.Here is how each is actually used.",
+      "items": [
         {
-          "title": "Read the metadata",
-          "body": "Open the file's properties or run it through the free scan on the [home page](/). EXIF and XMP blocks show camera data and any generator marks recorded by tools such as the C2PA content-credentials standard ([c2pa.org](https://c2pa.org/))."
+          "title": "Google's public SynthID detector",
+          "body": "Google runs a public detector for SynthID.  That detector is the honest way to reverse SynthID's invisible signal, because it reads the same watermark the generator embedded.Open it, sign in with a Google account, upload the image you want to check, and it reports whether the invisible watermark is detected in the pixels. This is the only public way to test for the woven-in signal itself — a local scan can look for related markers, but the authoritative verdict on the hidden watermark comes from Google's own detector. It works on the image file as you have it, so if you want to verify a cleaned file, submit the cleaned file, not the original."
         },
         {
-          "title": "Inspect the corners",
-          "body": "Zoom to 100% on all four corners and edges. Stamped logos and text marks are part of the image and never disappear on their own."
+          "title": "Content Credentials Verify",
+          "body": "Content Credentials Verify, run by the C2PA project at contentcredentials.org/verify, is the public reader for that written manifest — the one the section above describes.  Its result tells you whether the written AI provenance is still present, which is half of what it means to reverse SynthID on a real file.Drop your image in and it shows whether credentials are present; if they are, it lays out the generator and editing history they kept. If credentials are absent, the tool says so plainly: a stripped file simply has nothing left to read, because the credentials are written text, not pixels."
         },
         {
-          "title": "Scan for the SynthID signal",
-          "body": "The scan reports whether the frequency pattern typical of a SynthID watermark is still present. Because the pattern is engineered to survive normal edits, a clean report here means more than clean metadata."
-        },
-        {
-          "title": "Re-check after any edit",
-          "body": "Every crop, filter or re-export can change what remains. Check the final file, the one you will actually publish — not the one you downloaded first."
+          "title": "The visible corner mark, by eye",
+          "body": "The Gemini-style corner watermark needs no tool.  You can reverse SynthID's visible trace by eye, but the invisible signal needs a detector.Open the image at full size and look at the corners, particularly the bottom-left where the mark is usually stamped. If a small visible logo is still there, the file still carries it — no detector needed. If the corner looks like ordinary image content, zoom in to confirm the area was rebuilt rather than blurred over before you call it clean."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three traces, where to check each, and what the result tells you",
+        "columns": [
+          "Trace",
+          "Where you check it",
+          "What the result tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The invisible SynthID watermark",
+              "Google's SynthID detector, with a Google account sign-in",
+              "The verdict on the woven-in pixel signal"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "The C2PA project's Verify tool at contentcredentials.org/verify",
+              "Whether a provenance manifest is present and what it records"
+            ]
+          },
+          {
+            "cells": [
+              "The visible corner mark",
+              "Your own eyes, at full size — corner first, then zoom in",
+              "Whether the mark is still there, or the area was rebuilt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "removing-vs-detecting",
+      "title": "Removing and detecting are different jobs",
+      "body": "The two tasks point in opposite directions, and mixing them up leads people to the wrong tool. Removal cleans; to reverse SynthID means checking, and this page covers the checking side.",
+      "items": [
+        {
+          "title": "Removal — the publishing job",
+          "body": "You own the image, you are about to post it or deliver it, and you want the AI provenance traces out of the file. That is what the cleaner on this site's homepage and the guide at /remove-synthid-from-image/ are for — metadata stripped, corner mark repaired, a file ready to hand over. For a file that came out of Gemini specifically, the [Gemini watermark remover](/gemini-watermark-remover/) is the same cleaner preset for Gemini files."
+        },
+        {
+          "title": "Detection — the verification job",
+          "body": "You want to know what a file carries, either to confirm your own cleanup worked or to understand an image from somewhere else. Detection does not modify anything. It reads the file and reports."
+        },
+        {
+          "title": "The practical workflow — both, in order",
+          "body": "Clean first, then check.  So the reliable way to reverse SynthID status is always clean, then verify, then publish.A removal without a check is a claim with no evidence behind it; a check without a removal answers your question but leaves the file as it was. If your goal is a publishable file, the removal steps live on the removal page; if your goal is to verify — yours or anyone's file — the steps above are the whole job."
+        }
+      ],
+      "table": {
+        "caption": "Two jobs, side by side",
+        "columns": [
+          "The job",
+          "Removal",
+          "Detection"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it is for",
+              "The publishing job: your own image, about to be posted or delivered, provenance traces out",
+              "The verification job: read what a file carries — yours or anyone's — and report, modifying nothing"
+            ]
+          },
+          {
+            "cells": [
+              "The tools",
+              "The homepage cleaner and the /remove-synthid-from-image/ guide",
+              "The homepage scanner, Google's public SynthID detector and Content Credentials Verify, your own eyes"
+            ]
+          },
+          {
+            "cells": [
+              "The order",
+              "Always first — clean before you check",
+              "Always last — a removal without a check is a claim with no evidence behind it"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "local-scan",
+      "title": "The local scanner's report, field by field",
+      "body": "Before you upload anything to a public checker, the scanner on this site's homepage gives you a first pass entirely in your browser. The file never leaves your device, and the report lists the same traces the public tools test for, so you know what you are walking into. As always, check the live build for the exact fields — the report is a plain list, and this is what it names:\n\nReading the report changes nothing: scanning and cleaning are separate steps, so you can look first and only run the cleanup when you choose to.",
+      "table": {
+        "caption": "The report lines, and what each one names",
+        "columns": [
+          "Report line",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID signal",
+              "Whether the invisible watermark signal was found in the pixels"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "Whether the provenance manifest is present, with the manifest listed when it is"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Which metadata tags the file carries"
+            ]
+          },
+          {
+            "cells": [
+              "Corner watermark",
+              "Whether a visible corner watermark was detected, and in which corner"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions and format",
+              "The file's dimensions and format"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: from a Gemini PNG to a checked result",
+      "body": "Here is the full loop on one file, using the tools described above.  The loop shows how to reverse SynthID state end to end, from export to verified-clean.Start with a 1024 × 1024 PNG saved straight out of Gemini.",
+      "items": [
+        {
+          "title": "The input",
+          "body": "Drop the PNG into the homepage scanner.  The same scanner is how you reverse SynthID checks after a cleanup: it reports what survives.The report comes back: invisible SynthID signal detected, C2PA Content Credentials present with the generator listed in the manifest, a block of EXIF/XMP generator tags, the visible corner watermark detected, dimensions 1024 × 1024 PNG. The file carries all three kinds of trace."
+        },
+        {
+          "title": "After the local cleanup",
+          "body": "Run the clean pass and download the result at the original resolution. Scanning the downloaded file again locally shows the written data gone: no C2PA manifest, no EXIF/XMP tags, the corner watermark repaired from surrounding pixels, dimensions and format unchanged at 1024 × 1024 PNG. The pixels themselves are untouched apart from the repaired corner."
+        },
+        {
+          "title": "After the public checks",
+          "body": "Now verify outside your own browser. Content Credentials Verify confirms the cleaned file has no credentials left to read. The visible corner, checked by eye, shows rebuilt image content. Google's SynthID detector is submitted with the cleaned file and returns its verdict on the invisible watermark — which is where the honest part of this workflow lives: the verdict is not something any guide can promise in advance, because the hidden signal was designed to survive exactly this kind of processing. See the limits below before you read that result."
+        }
+      ],
+      "table": {
+        "caption": "The loop on one 1024 × 1024 Gemini PNG",
+        "columns": [
+          "Stage",
+          "What the checks show"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The input",
+              "Invisible SynthID signal detected, C2PA credentials present with the generator in the manifest, a block of EXIF/XMP generator tags, the visible corner watermark detected, 1024 × 1024 PNG"
+            ]
+          },
+          {
+            "cells": [
+              "After the local cleanup",
+              "No C2PA manifest, no EXIF/XMP tags, the corner watermark repaired from surrounding pixels, dimensions and format unchanged at 1024 × 1024 PNG"
+            ]
+          },
+          {
+            "cells": [
+              "After the public checks",
+              "Content Credentials Verify reads no credentials left, the corner shows rebuilt image content by eye, and Google's SynthID detector returns its — probabilistic — verdict on the invisible watermark"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limits",
-      "title": "What these checks can and cannot tell you",
-      "body": "Honest limits, so you know what a clean report means.",
-      "items": [
-        {
-          "title": "A scan reads probability, not certainty",
-          "body": "Detection of an invisible watermark is a statistical operation. Treat a strong positive as yes, and treat a weak or negative result as 'not detected', which is not the same as a guarantee."
-        },
-        {
-          "title": "Absence of metadata is weak evidence",
-          "body": "Screenshotting, messaging apps and social platforms routinely strip EXIF and XMP. Clean metadata on a file that has travelled through one of them tells you nothing about the pixels."
-        },
-        {
-          "title": "Only pixels stay honest",
-          "body": "The corner watermark and the SynthID pattern live in the pixels, so they survive metadata stripping. If you need a file that is genuinely clear of all three traces, [remove them](/remove-synthid-from-image/) and then re-check the result."
-        },
-        {
-          "title": "SynthID is not the only watermark",
-          "body": "Other generators use other invisible marks, and this scan targets the SynthID family specifically. A clean result does not certify that no watermark of any kind exists."
-        }
-      ]
+      "title": "What detection can and cannot promise",
+      "body": "**No guaranteed verdict.** No detector in this workflow — Google's, the C2PA reader's, or the local scanner's — hands down a guaranteed verdict, and anyone who promises one is overselling.\n\n**The watermark verdict is probabilistic.** SynthID detection is probabilistic: Google's own material describes it as identifying the watermark with a confidence level, not a binary certainty.\n\n**Processing changes the signal.** Aggressive edits, heavy recompression and re-encoding all change what the signal looks like by the time it reaches the detector, so the same image can read differently before and after processing.\n\n**A detector line is not a measurement.** \"Detected\" does not measure how much of the watermark remains, and \"not detected\" does not certify that no trace ever existed.\n\n**What a result does not tell you.** Read results the same way you would read any instrument: as a measurement with error bars.\n\n**For a cleaned file, the practical bar is different from the theoretical one** — metadata is either present or gone with no ambiguity, the corner mark is either visible or repaired, and the invisible watermark is the one line where the verdict carries uncertainty.\n\n**Judge on the certain lines.** Judge your file on the two certain checks, and treat the detector's watermark line as the honest residual risk rather than a pass/fail grade.",
+      "table": {
+        "caption": "Reading a result: the certain lines and the probabilistic one",
+        "columns": [
+          "Line",
+          "Kind of verdict",
+          "How to treat it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Metadata present or gone (C2PA, EXIF/XMP)",
+              "Certain",
+              "Written data is either there or it is not"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner mark present or repaired",
+              "Certain",
+              "You can see which it is"
+            ]
+          },
+          {
+            "cells": [
+              "Invisible watermark detected",
+              "Probabilistic",
+              "A confidence-level signal, not a pass/fail grade"
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "when",
-      "title": "When to re-check",
-      "body": "Check again after every edit, resize or platform round-trip. The file you post is the file that matters."
+      "id": "start",
+      "title": "Check your own image",
+      "body": "**Scan now.** The homepage scanner is open in your browser: drop in the file, read what traces remain, and clean it on the spot if the report says it still carries anything. It runs locally and the free tool takes one image at a time, so you can check a file before you commit to anything.\n\n**After the cleanup.** The full removal walkthrough is at [remove-synthid-from-image](/remove-synthid-from-image/) if you want the details of what each step does.\n\n**Before you publish.** The rights reminder at [acceptable-use](/acceptable-use/) covers the one rule this site works by: clean only images you made or have the right to alter."
     }
   ],
   "faq": [
     {
-      "question": "How do I know if a photo has a SynthID watermark?",
-      "answer": "Run the free scan on the home page: it reports whether the image carries the invisible SynthID frequency pattern, C2PA content credentials and EXIF/XMP metadata. Metadata you can also read in the file's properties, but the SynthID pattern is engineered to be invisible, so it cannot be checked by eye."
+      "question": "Do I need an account to use the public checkers?",
+      "answer": "Google's SynthID detector asks you to sign in with a Google account before you can submit an image. Content Credentials Verify does not require an account — you drop the file in and read the result."
     },
     {
-      "question": "Can I detect a SynthID watermark manually?",
-      "answer": "No. Google DeepMind designed the watermark to be imperceptible to the human eye while surviving edits and compression. Only a scanner that compares the pixel data against the pattern can report it."
+      "question": "Can the local scanner tell me whether an image was made by AI?",
+      "answer": "No. It reports what traces a file carries — watermark signal, C2PA manifest, metadata tags, corner mark — not whether the picture is AI-generated. An image can be made by AI and carry none of those traces, and ordinary photos can carry C2PA or EXIF data too, so trace presence is not an AI verdict in either direction."
     },
     {
-      "question": "Does a clean metadata check mean the image is clean?",
-      "answer": "No. Metadata is the easiest trace to lose — screenshots and most messaging apps strip it automatically. The visible corner watermark and the invisible SynthID pattern live in the pixels and survive metadata stripping, so they need their own checks."
-    },
-    {
-      "question": "Will editing an image remove its SynthID watermark?",
-      "answer": "Usually not. Google DeepMind states the watermark is designed to survive common edits such as cropping, compression and colour changes. Ordinary editing reduces confidence but rarely clears the pattern, which is why a dedicated removal pass and a re-check are needed."
-    },
-    {
-      "question": "Can I check a file before and after removal?",
-      "answer": "Yes, and you should. Run the scan once to see which of the three traces your file carries, process it with the remover, then scan the result to confirm. Both checks run free in your browser."
+      "question": "Does checking an image change it?",
+      "answer": "No. Every step in this guide reads the file and reports — the local scan, Content Credentials Verify and Google's detector all analyse without altering what you submitted. Only the cleanup pass on the homepage tool writes a new file, and that produces a fresh download rather than editing your original."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Check if an image still has a SynthID watermark",
-        "author": {
-          "@type": "Organization",
-          "name": "Synthid Remover"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Synthid Remover",
-          "url": "https://synthid-remover.online/"
-        },
-        "url": "https://synthid-remover.online/reverse-synthid/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I know if a photo has a SynthID watermark?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Run the free scan: it reports the invisible SynthID frequency pattern, C2PA content credentials and EXIF/XMP metadata. Metadata you can also read in the file's properties; the SynthID pattern cannot be checked by eye."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

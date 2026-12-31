@@ -14,9 +14,9 @@ import { LimitCard, useMomentClaim } from "@/components/Paywall";
 import type { UiStrings } from "@/lib/ui-strings";
 import { payStatus } from "./MomentUpgradeCard";
 
-const OFFER_ID = "pro-intro";
-const TIER_ID = "pro";
-const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
+const OFFER_ID = "pro-monthly-intro";
+const TIER_ID = "pro-monthly";
+const CHECKOUT_HREF = "/api/pay/checkout?plan=pro-monthly";
 
 export default function LimitUpgradeCard({ t, title }: { t: UiStrings; title: string }) {
   const [ready, setReady] = useState(false);
@@ -45,7 +45,7 @@ export default function LimitUpgradeCard({ t, title }: { t: UiStrings; title: st
       <LimitCard
         offer={{ id: OFFER_ID, tierId: TIER_ID, button: t.proExampleCta, terms: t.proExampleTerms, href: CHECKOUT_HREF }}
         title={title}
-        limit={{ free: 1, paid: 50, unit: "image" }}
+        limit={{ free: 1, paid: 20, unit: "image" }}
         freeLabel={t.planFreeName}
         paidLabel="Pro"
         workaround={t.freeLimitNote}

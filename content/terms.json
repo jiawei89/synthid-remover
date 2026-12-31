@@ -1,80 +1,50 @@
 {
   "title": "Terms of Service – Synthid Remover",
-  "description": "The terms of service for Synthid Remover: what the service provides, your rights to the files you process, acceptable use, billing, and limits of liability.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover your use of Synthid Remover — the free browser tool and any paid plan. By using the site you accept them; if you process files on behalf of someone else, you accept them for them too.",
+  "description": "The terms that govern your use of Synthid Remover: what the service does, what plans cost, and the limits of our responsibility.",
+  "h1": "Terms of service",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "the-service",
-      "title": "What the service provides",
-      "body": "Synthid Remover scans images for AI-generation traces such as SynthID, C2PA and EXIF/XMP metadata, strips metadata, repairs visible corner watermarks and returns cleaned files. Paid plans extend this to batches and to video and audio as described on the [pricing page](/pricing/)."
+      "title": "The service",
+      "body": "Synthid Remover is a web tool that scans images for AI watermark signals, content credentials and camera metadata, removes metadata, repairs visible corner marks and returns a clean file at original resolution. The free tool runs in your browser; paid plans add larger batch limits, bigger files and video support as described on the [pricing page](/pricing/)."
     },
     {
-      "id": "your-files",
-      "title": "Your files and your rights",
-      "body": "You keep all rights to the files you process. You confirm you have the rights to every file you submit, and that removing watermarks or labels from it does not infringe anyone's rights or the rules of the platforms you publish on. The [acceptable use policy](/acceptable-use/) states what the tool may and may not be used for."
+      "id": "your-account",
+      "title": "Accounts and plans",
+      "body": "The free tool needs no account. Paid plans are billed through our payment processor, renew at the interval shown at checkout, and can be cancelled at any time from the billing portal — the Manage subscription link on the [pricing page](/pricing/), or the same link in the account menu when you are signed in; cancellation stops future charges. Refunds follow the [refund policy](/refund/). Plan limits (files per job, file size and video length) are the ones stated on the pricing page at the time you buy."
     },
     {
-      "id": "billing",
-      "title": "Billing, renewals and refunds",
-      "body": "Subscriptions renew at the price shown on the pricing page until cancelled; cancelling stops the next renewal and the plan stays active until the end of the paid period. Refunds are handled by the owner as described in the [refund policy](/refund/)."
+      "id": "acceptable-use",
+      "title": "How you may use it",
+      "body": "You may process only files you made or have the right to change. The full rules are on our [acceptable use](/acceptable-use/) page, and they form part of these terms."
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Synthid Remover is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Google, DeepMind, Meta, Instagram or any generator whose watermarks it handles. Product names are used descriptively."
+      "id": "no-warranty",
+      "title": "The service is provided as is",
+      "body": "We work hard to make removal complete and undetectable, but no tool can guarantee a file passes every AI image detector, now or after future model updates. Detection methods change, and a signal a scan reports today may be read differently by a platform tomorrow. We provide the service without warranties of any kind, to the extent the law allows."
     },
     {
       "id": "liability",
-      "title": "No warranty and limits of liability",
-      "body": "The service is provided as is. Watermark detection is statistical: a clean report means the checked traces were not detected, not a certification. To the extent law allows, the owner is not liable for indirect or consequential loss from use of the site, and total liability is limited to what you paid in the twelve months before a claim."
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, Synthid Remover is not liable for indirect or consequential loss, including lost revenue, a platform's decision about your content, or a claim about a file you processed. Our total liability for any claim is limited to the amount you paid us in the twelve months before it, or $20 if you never paid."
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "The owner may update these terms as the service changes; the current version always lives on this page. Questions go through the [contact form](/contact/)."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Who operates Synthid Remover?",
-      "answer": "An independent site run by its owner. It is not affiliated with Google, DeepMind, Meta or any AI generator whose watermarks it handles — names such as SynthID and Gemini are used only to describe what the tool does."
-    },
-    {
-      "question": "Do I keep the rights to my files?",
-      "answer": "Yes. Everything you process stays yours, and the site claims no licence over your images beyond running the operation you asked for. You are responsible for having the rights to the files you submit."
-    },
-    {
-      "question": "What happens to my subscription when I cancel?",
-      "answer": "Cancelling stops the next renewal. The plan remains active until the end of the period you already paid for, and nothing you downloaded during it is taken back. Refund questions are covered by the refund policy."
+      "body": "We may update these terms as the service changes. The date at the top of this page shows the current version, and continued use of the site after a change means you accept it. Questions go through the [contact page](/contact/) or to hello@synthid-remover.online."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Terms of Service",
-        "url": "https://synthid-remover.online/terms/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Synthid Remover"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Who operates Synthid Remover?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "An independent site run by its owner. It is not affiliated with Google, DeepMind, Meta or any AI generator whose watermarks it handles."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "Terms of service",
+    "dateModified": "2026-12-20",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Synthid Remover",
+      "email": "hello@synthid-remover.online"
+    }
   }
 }

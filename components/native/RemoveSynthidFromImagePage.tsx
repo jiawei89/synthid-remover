@@ -1,22 +1,25 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Band, StackSection, Faq, RichBody, TwinPanelsFigure } from "@/components/site/blocks";
+import { Band, Faq, Closing, RichBody } from "@/components/site/blocks";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import CleanImageTool from "./CleanImageTool";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
+import { pageDateModified } from "@/lib/content";
 
-// The single-image walkthrough: the working cleaner first, then the four
-// steps beside the twin before/after panels, then the verification/limits
-// row, the FAQ and a closing action back at this page's tool.
-export default function RemoveSynthidFromImagePage({ content, config, route }: NativeRouteProps) {
+// The image-variant tool page: same engine, the visitor's question in the
+// headline ("Remove SynthID from an image"), then the content's own sections
+// in order, the FAQ and the closing action back at the tool on this page.
+export default function RemoveSynthidFromImagePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
+  const modified = pageDateModified(content.schema);
   const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
   const tool = byId.get("tool");
-  const examples = byId.get("worked-examples");
-  const verification = byId.get("verification");
-  const limits = byId.get("limitations");
+  // Every content section renders below the tool band, in the content's own
+  // order; "start" is rendered by <Closing> at the end.
+  const flow = content.sections.filter((s) => s.id !== "tool" && s.id !== "start");
   const faq = content.faq ?? [];
-  const secondary = content.ctas.find((c) => !c.primary) ?? content.ctas[0];
+  const start = byId.get("start");
+  const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
 
   return (
     <>
@@ -26,42 +29,33 @@ export default function RemoveSynthidFromImagePage({ content, config, route }: N
           <h1 className="sr-hero-head">{content.h1}</h1>
           <CleanImageTool t={t} id="tool" />
           {content.heroText ? <div className="sr-hero-intro"><RichBody body={content.heroText} /></div> : null}
-          {route.lastModified ? (
+          {modified ? (
             <p className="sr-doc-date">
-              <time dateTime={route.lastModified}>{formatMessage(t.docUpdated, { date: route.lastModified })}</time>
+              <time dateTime={modified}>{formatMessage(t.docUpdated, { date: modified })}</time>
             </p>
           ) : null}
         </section>
 
         {tool ? <Band section={tool} t={t} /> : null}
 
-        {examples ? (
-          <Band
-            section={examples}
-            t={t}
-            figure={
-              <TwinPanelsFigure caption="The twin panels: same file, before and after — the corner badge and the metadata tags are what change." />
-            }
-          />
-        ) : null}
+        {flow.map((section) => (
+          <Band key={section.id} section={section} t={t} id={section.id} />
+        ))}
 
-        <section className="sr-section">
-          <div className="sr-cols">
-            <div className="sr-stack">
-              {verification ? <StackSection section={verification} t={t} /> : null}
-            </div>
-            <div className="sr-aside">
-              {limits ? <StackSection section={limits} t={t} /> : null}
+        <section className="sr-section" aria-label="Related pages">
+          <div className="sr-band">
+            <div className="sr-prose">
+              <p>
+                Coming from Google Gemini? The same cleaner is preset for Gemini files on the{" "}
+                <a href="/gemini-watermark-remover/">Gemini Watermark Remover</a> page.
+              </p>
             </div>
           </div>
         </section>
 
         <Faq items={faq} t={t} />
 
-        <section className="sr-closing" aria-label={t.cleanAnother}>
-          <a className="sr-primary" href="#tool">{t.cleanAnother}</a>
-          {secondary ? <a className="sr-secondary" href={secondary.href}>{secondary.label}</a> : null}
-        </section>
+        {start && cta ? <Closing section={start} cta={{ label: cta.label }} href={cta.href} /> : null}
       </main>
       <SiteFooter config={config} />
     </>

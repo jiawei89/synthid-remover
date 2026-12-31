@@ -1,307 +1,199 @@
 {
-  "title": "Synthid Remover Pro – Plans & Pricing",
-  "description": "Plans for Synthid Remover: the free in-browser tool for images, Pro for batch, video and audio work, and a one-time 20-file pack. See exactly what each plan includes.",
+  "title": "Pricing – Synthid Remover",
+  "description": "The browser cleaner is free today. Pro, Studio and the Batch Pass add batch runs, bigger files and video — prices, limits and the plan comparison, all in the open.",
   "h1": "Synthid Remover pricing",
-  "heroText": "Synthid Remover is free to use for images, straight in your browser. The plans below are for people who work with more files at once or with video and audio, and for anyone who prefers a one-time purchase to a subscription.",
+  "heroText": "The image cleaner is free for one image at a time. The paid plans for batch work — agencies clearing a content library, studios shipping sets of AI visuals, shops listing dozens of product renders — are open now. The prices and limits below are what checkout charges: pick a plan and check out in your browser.",
   "ctas": [
     {
-      "label": "Start free in your browser",
-      "href": "/",
-      "primary": true,
-      "action": "link"
+      "label": "Choose your plan",
+      "href": "#plans",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "intro",
-      "title": "Which plan fits your work",
-      "body": "Every plan below runs the same removal engine. The difference is how many files you can push through it and which file types it covers."
-    },
-    {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick a plan, pay through checkout, and start using it right away.",
+      "body": "The free tool on the home page is live today. Paid plans are monthly or yearly, billed through Stripe, and every plan has its own buy button below.",
       "items": [
         {
-          "title": "Free",
-          "body": "For images you clean now and then. Scan for SynthID, C2PA and EXIF/XMP signals, strip all metadata, repair the visible corner watermark, and download at original resolution — no upload, no account, no sign-up."
+          "title": "Pro — $1 for your first month, then $7 a month",
+          "body": "For regular users. **$1** for your first month (new customers, one time), then the regular **$7** a month. Up to 20 images per job. Cancel anytime."
         },
         {
-          "title": "Pro",
-          "body": "$7 a month. Work in batches of up to 50 images per job, and process video and audio: 60 video minutes and 30 audio minutes each month, files up to 500 MB. New customers pay $1 for their first month, then $7 a month."
+          "title": "Pro yearly — $70 a year",
+          "body": "The same 20 images per job as monthly Pro, at $70 a year. Counting what a new customer actually pays — $1 for the first month, then 11 × $7 — monthly Pro costs $78 in year one, so yearly saves **$8 in the first year**. From year two, against the regular **$7** monthly rate ($84 a year, no intro offer), it saves **$14 a year** (about 17%). Billed once a year."
         },
         {
-          "title": "Pro yearly",
-          "body": "$70 a year — the same Pro entitlements (50-image batches, 60 video minutes and 30 audio minutes a month, 500 MB files) for the equivalent of $5.83 a month, 17% less than paying monthly. Billed $70 once a year."
+          "title": "Studio — $15 a month",
+          "body": "For teams and high-volume work. Up to 100 images per job. Cancel anytime."
         },
         {
-          "title": "20-File Pack",
-          "body": "$4.99 once. Covers 20 files with up to 10 video minutes per file, files up to 500 MB. For a single project — a set of images or a short video — without a subscription."
+          "title": "Studio yearly — $150 a year",
+          "body": "The same 100 images per job as monthly Studio, at $150 a year, billed up front for the whole year."
+        },
+        {
+          "title": "Batch Pass — $9 once",
+          "body": "A one-time pass for a single project: up to 50 images per job. It lasts 30 days and never renews."
         }
-      ],
-      "ctas": [
-        {
-          "label": "Get Pro — $1 first month",
-          "primary": true,
-          "action": "checkout",
-          "product": "pro",
-          "provider": "stripe"
-        },
-        {
-          "label": "Get Pro yearly",
-          "primary": false,
-          "action": "checkout",
-          "product": "pro-yearly",
-          "provider": "stripe"
-        },
-        {
-          "label": "Buy the 20-File Pack",
-          "primary": false,
-          "action": "checkout",
-          "product": "pack-20",
-          "provider": "stripe"
-        }
-      ],
-      "table": {
-        "caption": "What each plan costs",
-        "columns": [
-          "Plan",
-          "Price",
-          "Billing period"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "plan-free",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$7/month",
-              "Monthly"
-            ],
-            "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "$70/year",
-              "Yearly"
-            ],
-            "status": "working",
-            "recordKey": "plan-pro-yearly",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "20-File Pack",
-              "$4.99",
-              "One-time"
-            ],
-            "status": "working",
-            "recordKey": "plan-pack-20",
-            "observedAt": "2026-12-31"
-          }
-        ],
-        "lastCheckedAt": "2026-12-31"
-      }
+      ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "The rows below are the only places the plans differ.",
+      "title": "What differs between the plans",
+      "body": "The only rows that change between plans are these.",
       "table": {
-        "caption": "Plan differences",
+        "caption": "Plan comparison — every paid plan handles files up to 100 MB and 100 megapixels, and video clips up to 60 seconds",
         "columns": [
-          "",
-          "Free",
-          "Pro (monthly or yearly)",
-          "20-File Pack"
+          "What changes",
+          "Free tool",
+          "Pro",
+          "Studio",
+          "Batch Pass"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$7/month or $70/year",
-              "$4.99 once"
+              "Images per job",
+              "1",
+              "20",
+              "100",
+              "50"
             ],
             "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "Batch images per job",
-              "1 at a time",
-              "50",
-              "20 files total"
-            ],
-            "status": "working",
-            "recordKey": "cmp-batch",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "Video minutes",
-              "—",
-              "60 per month",
-              "10 per file"
-            ],
-            "status": "working",
-            "recordKey": "cmp-video",
-            "observedAt": "2026-12-31"
-          },
-          {
-            "cells": [
-              "Audio minutes",
-              "—",
-              "30 per month",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "cmp-audio",
-            "observedAt": "2026-12-31"
+            "observedAt": "2026-12-20"
           },
           {
             "cells": [
               "Max file size",
-              "Images only",
-              "500 MB",
-              "500 MB"
+              "50 MB",
+              "100 MB",
+              "100 MB",
+              "100 MB"
             ],
             "status": "working",
-            "recordKey": "cmp-size",
-            "observedAt": "2026-12-31"
+            "observedAt": "2026-12-20"
           },
           {
             "cells": [
-              "Account needed",
-              "No",
-              "Yes",
-              "No"
+              "Max resolution",
+              "40 MP",
+              "100 MP",
+              "100 MP",
+              "100 MP"
             ],
             "status": "working",
-            "recordKey": "cmp-account",
-            "observedAt": "2026-12-31"
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Video clip length",
+              "—",
+              "60 seconds",
+              "60 seconds",
+              "60 seconds"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Billing",
+              "free tool",
+              "monthly or yearly",
+              "monthly or yearly",
+              "$9 once, 30 days"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-20"
           }
-        ],
-        "lastCheckedAt": "2026-12-31"
+        ]
       }
     },
     {
-      "id": "trust",
-      "title": " ",
-      "body": "Verified payment methods, processed over an encrypted connection. Your card details never touch this site."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered plainly.",
+      "table": {
+        "caption": "Billing facts at a glance — every charge carries the 7-day refund promise",
+        "columns": [
+          "Plan",
+          "Billing",
+          "Cancelling"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$1 first month for new customers, then $7 a month or $70 a year",
+              "Any time in the billing portal; stops the next charge"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$15 a month or $150 a year",
+              "Any time in the billing portal; stops the next charge"
+            ]
+          },
+          {
+            "cells": [
+              "Batch Pass",
+              "$9 once for 30 days",
+              "None needed — it never renews"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
     {
+      "question": "When do paid plans open?",
+      "answer": "Today — the free tool is live, and checkout for Pro, Studio and the Batch Pass is open. Pick a plan above, pay through Stripe, and your allowance is on your account the moment you sign in."
+    },
+    {
       "question": "How does the $1 first month work?",
-      "answer": "New Pro customers pay $1 for their first month instead of the regular $7. From the second month the plan renews at $7 a month until you cancel. The offer applies to new customers only and is applied automatically at checkout — no code needed."
+      "answer": "New customers pay $1 for the first month of Pro, once, from the day it opens. From the second month the plan renews at the regular $7 monthly rate unless you cancel before the first period ends. The offer does not apply to yearly Pro, Studio or the Batch Pass."
     },
     {
-      "question": "Can I cancel my subscription?",
-      "answer": "Yes, any time. Your plan stays active until the end of the period you have already paid for, and it simply does not renew after that. Cancelling does not delete anything you have already downloaded."
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime, from the billing portal: open [Manage subscription](/api/pay/portal) here on the pricing page, or the same link from the account menu after you sign in. Cancelling stops the next charge, and your plan stays active until the end of the period you have already paid for. The Batch Pass needs no cancelling: it is a one-time payment that simply expires after 30 days."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Refund requests are handled by the site's owner. Write through the [contact form](/contact/) with the email you paid from and what went wrong, and read the [refund policy](/refund/) for how refunds are decided before you subscribe."
+      "question": "Do you offer refunds?",
+      "answer": "Yes — every charge carries a 7-day refund promise. If a plan does not work for you, contact us through the form on our contact page within 7 days of the charge and we refund it in full."
     },
     {
-      "question": "What does Pro actually add over the free tool?",
-      "answer": "Throughput and file types. The free tool handles one image at a time in your browser; Pro takes batches of up to 50 images per job, plus 60 video minutes and 30 audio minutes a month, with files up to 500 MB."
+      "question": "How do I pay?",
+      "answer": "All plans check out through Stripe with a credit or debit card. Your card details go to Stripe, not to us — the site never sees or stores them."
     },
     {
-      "question": "Do I have to accept any use restrictions?",
-      "answer": "The [acceptable use policy](/acceptable-use/) applies on every plan, free or paid: process only files you have the rights to. Subscriptions and purchases also fall under the [terms of service](/terms/)."
+      "question": "What happens to my files?",
+      "answer": "The cleaning runs in your browser, so your images never leave your device on any plan, free or paid. There is no server-side copy to delete because none is ever created."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Synthid Remover Pro",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "url": "https://synthid-remover.online/pricing/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "7.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "7.00",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "billingIncrement": 1,
-              "unitText": "MONTH"
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "70.00",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "70.00",
-              "priceCurrency": "USD",
-              "billingDuration": 1,
-              "billingIncrement": 1,
-              "unitText": "YEAR"
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "20-File Pack",
-            "price": "4.99",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
         "@type": "FAQPage",
+        "dateModified": "2026-12-30",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the $1 first month work?",
+            "name": "Can I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "New Pro customers pay $1 for their first month instead of the regular $7. From the second month the plan renews at $7 a month until you cancel. The offer applies to new customers only and is applied automatically at checkout."
+              "text": "Yes, anytime, in the billing portal — the Manage or cancel link on this page. Cancelling stops the next charge and your plan stays active until the end of the paid period."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel my subscription?",
+            "name": "How do I pay?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, any time. Your plan stays active until the end of the period you have already paid for, and it simply does not renew after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refund requests are handled by the site's owner. Write through the contact form with the email you paid from and what went wrong, and read the refund policy for how refunds are decided before you subscribe."
+              "text": "All plans check out through Stripe with a credit or debit card."
             }
           }
         ]

@@ -26,9 +26,11 @@ function normalizePath(p: string): string {
 
 const PLAN_NAMES: Record<string, string> = {
   free: "Free",
-  pro: "Pro",
+  "pro-monthly": "Pro",
   "pro-annual": "Pro",
-  "pack-20": "20-File Pack",
+  "studio-monthly": "Studio",
+  "studio-annual": "Studio",
+  "batch-pass": "Batch Pass",
 };
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
@@ -57,9 +59,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </a>
             ))}
           </nav>
-          <div className="sr-header-account">
-            <AccountArea planName={planNameFor} pricingHref="/pricing/" />
-          </div>
+          <AccountArea planName={planNameFor} pricingHref="/pricing/" />
           <HeaderNav links={nav} menuLabel={t.menu} closeLabel={t.closeMenu} account={<AccountArea layout="list" planName={planNameFor} pricingHref="/pricing/" />} />
         </div>
       </header>

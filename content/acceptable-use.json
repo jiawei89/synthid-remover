@@ -1,75 +1,75 @@
 {
   "title": "Acceptable Use – Synthid Remover",
-  "description": "What you may and may not do with Synthid Remover: use it on images you have the right to modify, and never to mislead about an image's origin.",
-  "h1": "Acceptable Use",
-  "heroText": "Synthid Remover strips AI metadata and repairs visible watermarks from images you have the right to modify. This page states where that permission ends.",
-  "ctas": [
-    {
-      "label": "Open the tool",
-      "href": "/",
-      "primary": true,
-      "action": "link"
-    }
-  ],
+  "description": "What you may and may not do with Synthid Remover. Use it on images and audio you made or have the rights to, and keep it that way.",
+  "h1": "Acceptable use",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-you-may-do",
+      "id": "what-this-is",
+      "title": "What this policy covers",
+      "body": "Synthid Remover strips metadata, content credentials and AI watermark signals from files. This page sets the one rule that governs that power: you may clean only files you made or have the right to change. The full legal terms live in our [terms of service](/terms/). Not sure what a cleaned file still carries? The [Reverse SynthID](/reverse-synthid/) guide walks the public checks."
+    },
+    {
+      "id": "allowed",
       "title": "What you may do",
-      "body": "Use the tool on images you created or have permission to edit. Typical jobs: cleaning your own Gemini-generated images before publishing, removing an invisible watermark from your own AI outputs, or stripping metadata from photos you took.",
+      "body": "The tool exists so that people can publish their own work the way they intend. That includes:",
       "items": [
         {
-          "title": "Your own generations",
-          "body": "Images you made with an AI tool under terms that let you edit or export them."
+          "title": "Your own AI images",
+          "body": "You generated an image in Gemini or a similar model, it carries a made with AI flag you did not choose, and you want your own picture back without it."
         },
         {
-          "title": "Licensed or owned material",
-          "body": "Images you hold rights to, including client work you are authorized to prepare."
+          "title": "The visible corner mark",
+          "body": "A Gemini corner watermark sits on your own export. Cleaning it from your own file before you post it is the tool's core job."
+        },
+        {
+          "title": "Your own audio",
+          "body": "An audio watermark embedded in a track you generated with an AI music tool, cleaned from the file you hold the rights to."
+        },
+        {
+          "title": "Privacy cleanup",
+          "body": "Removing EXIF and XMP metadata, such as GPS location, from photos you took, before you share them."
         }
       ]
     },
     {
-      "id": "what-you-may-not-do",
+      "id": "not-allowed",
       "title": "What you may not do",
-      "body": "Do not use Synthid Remover to deceive anyone about where an image came from.",
+      "body": "The rule is simple, and the [image remover](/remove-synthid-from-image/) is built for the allowed side of it:",
       "items": [
         {
-          "title": "Misrepresentation",
-          "body": "Presenting an AI-generated image as a real photograph in news, evidence, insurance claims, or product reviews."
+          "title": "Someone else's work",
+          "body": "Do not remove watermarks, content credentials or rights metadata from a file you did not create and do not hold rights to. A watermark is often the only sign of who made a picture."
         },
         {
-          "title": "Other people's work",
-          "body": "Altering images you have no rights to, including copyrighted work, watermarked stock previews, or ID documents."
+          "title": "Misrepresenting origin",
+          "body": "Do not use a cleaned file to claim a synthetic image is a real photograph where that deception harms someone, or to pass someone else's work off as yours."
         },
         {
-          "title": "Impersonation",
-          "body": "Passing an edited image off as someone else's statement, endorsement, or record."
+          "title": "Illegal content",
+          "body": "Do not process material that is illegal where you live, or use a cleaned file for defamation, fraud or harassment."
+        },
+        {
+          "title": "Circumvention at scale",
+          "body": "Do not automate the tool to strip provenance from large volumes of files you did not make, such as a publisher's archive."
         }
       ]
     },
     {
       "id": "enforcement",
-      "title": "If use crosses the line",
-      "body": "We cannot watch what you do in your own browser, but we will suspend accounts that use the paid plans for the purposes above and will respond to valid legal requests. Report abuse through our contact page."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Is removing an AI watermark legal?",
-      "answer": "It depends on the image and the purpose. Cleaning metadata from your own AI-generated images before normal use is a routine edit. Removing provenance marks from someone else's image, or to mislead about its origin, is not something this tool is for, and may violate the rights of the image's owner."
-    },
-    {
-      "question": "Does the tool report who used it?",
-      "answer": "No. Images are processed in your browser and never uploaded, so the site has no record of your files or how you used the tool."
+      "title": "If you break the rules",
+      "body": "We cannot see what you process, because files stay in your browser and are never uploaded. What we can do is refuse service: accounts used against this policy can be closed, and paid plans cancelled without refund beyond what the [refund policy](/refund/) promises. If you are unsure whether your use is allowed, ask us through the [contact page](/contact/) before you rely on it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Acceptable Use",
+    "@type": "Article",
+    "headline": "Acceptable use",
+    "dateModified": "2026-12-20",
     "publisher": {
       "@type": "Organization",
-      "name": "Synthid Remover",
-      "url": "https://synthid-remover.online/"
+      "name": "Synthid Remover"
     }
   }
 }

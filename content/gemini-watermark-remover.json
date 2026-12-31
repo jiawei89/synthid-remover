@@ -1,260 +1,276 @@
 {
-  "title": "Gemini Watermark Remover — Free, In-Browser, No Upload",
-  "description": "Remove the visible Gemini watermark and AI metadata from images online. Free, no account, processed locally in your browser.",
+  "title": "Gemini Watermark Remover – Clean Gemini Images Online",
+  "description": "Remove the visible Gemini watermark and strip SynthID-related metadata from Gemini-generated images, right in your browser. Private, free to try, no sign-up.",
   "h1": "Gemini Watermark Remover",
-  "heroText": "You made an image with Gemini and the sparkle watermark sits in the corner. This free Gemini watermark remover cleans that mark and the AI metadata inside the file, in your browser, at the original resolution. Nothing is uploaded and no account is needed.",
+  "heroText": "This Gemini watermark remover runs entirely in your browser: it scans the file for SynthID watermark markers, C2PA credentials and EXIF/XMP tags, strips that metadata, rebuilds the visible corner badge from the image itself, and hands back a clean copy at the original resolution. Nothing is uploaded and no account is needed.",
   "ctas": [
     {
-      "label": "Clean your image now",
-      "href": "/",
-      "primary": true,
-      "action": "link"
+      "label": "Remove the Gemini watermark",
+      "href": "/gemini-watermark-remover/",
+      "primary": true
     },
     {
-      "label": "Check what a file still contains",
-      "href": "/reverse-synthid/",
-      "primary": false,
-      "action": "link"
+      "label": "See paid plans for batches",
+      "href": "/pricing/"
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Gemini watermark remover",
-      "body": "Drop a Gemini-generated image below. The tool scans it, reports what it finds, strips the metadata, repairs the visible corner watermark and hands back a clean file at the same size it came in. For a page that removes SynthID from any image, not only Gemini output, use the general [SynthID remover](/remove-synthid-from-image/)."
+      "title": "The Gemini image cleaner",
+      "body": "The cleaner on this page is the site's own single-screen tool, preset for Gemini images: the placeholder and examples speak to Gemini files. A typical Gemini scan reports a SynthID signal, C2PA content credentials and EXIF/XMP tags in one file. Drag in a PNG, JPEG or WebP and the whole job runs locally — no account, no upload."
     },
     {
-      "id": "worked-examples",
-      "title": "Worked examples",
-      "body": "This Gemini watermark remover works the same way on every format it accepts, so the examples below show the differences that actually matter: format, size and where the signals sit. Every example below was produced with images carrying the Gemini sparkle watermark in the bottom-right corner.",
-      "steps": [
-        {
-          "title": "Example 1: a 1024×1024 Gemini PNG",
-          "body": "Input: a Gemini image saved as PNG, sparkle watermark visible in the bottom-right corner, C2PA metadata present. The scan reports three signals: SynthID, a C2PA Content Credential, and EXIF data naming the generating model. Output: the same 1024×1024 PNG with the corner repaired and every metadata block removed. Check it yourself by reopening the file's properties before and after; the after-file lists no EXIF or XMP data at all."
-        },
-        {
-          "title": "Example 2: a JPEG downloaded from a Gemini conversation",
-          "body": "Input: a 1344×768 JPEG with the sparkle watermark and an XMP block marking the file as AI-generated. The scan reports SynthID plus XMP provenance tags and no C2PA credential, because the platform that exported it dropped that layer. Output: the same dimensions, the corner clean, the XMP block gone. JPEG re-encoding keeps the picture visually identical; the file size moves a little, which is normal."
-        },
-        {
-          "title": "Example 3: a batch of six Gemini images",
-          "body": "Input: six files dropped together, four PNG and two WebP, each with the corner mark. The scan lists a row per file with the signals it found. Output: six clean files, downloaded individually, each at its original resolution. The scan report tells you which of the six carried only metadata and which also needed the corner repaired, so you know exactly what changed in each file."
-        },
-        {
-          "title": "Example 4: a NotebookLM export",
-          "body": "Input: an image exported from a NotebookLM answer, sparkle mark in the corner and an EXIF block naming the source tool. This Gemini watermark remover handles the export exactly as saved, without any conversion first. Output: the corner repaired from surrounding pixels, the EXIF block gone, dimensions unchanged. NotebookLM images behave like Gemini conversation exports because the mark and the metadata follow the same scheme."
-        },
-        {
-          "title": "Example 5: a file with no signals at all",
-          "body": "Input: an ordinary photograph taken on a phone, run through the tool for comparison. The scan reports no SynthID, no C2PA credential, no AI metadata, and repairs nothing because there is no corner mark. Output: the same picture with generic camera tags stripped. Running a clean file once is the fastest way to see what a positive report looks like next to a negative one."
-        },
-        {
-          "title": "Troubleshooting",
-          "body": "When a run does not look right, these are the cases behind it and what to do."
-        }
-      ],
+      "id": "what-is-the-gemini-watermark",
+      "title": "What Gemini puts in your images: a visible badge and an invisible watermark",
+      "body": "Generate a picture in Google Gemini — with Imagen or Nano Banana — and the file arrives already marked. On some outputs you can see one of the marks: a small badge stamped into a corner of the picture.\n\nThe other mark you cannot see: SynthID, Google's invisible watermark, woven into the pixel values themselves, with its markers also written into the file's metadata next to C2PA content credentials and EXIF/XMP tags.\n\nAny platform that reads those marks can label your post or delivery as AI-generated, which is exactly why a Gemini image watermark remover online has to deal with the badge and the metadata in the same pass.",
       "items": [
         {
-          "title": "The corner still shows a faint edge",
-          "body": "A very large source image scaled down before saving can leave a soft edge where the mark was. Re-run the file at its true resolution and the repair lands on the pixels the mark actually occupies."
+          "title": "The visible corner badge",
+          "body": "Part of the picture itself, so removing it means repairing those pixels — not deleting a file entry."
         },
         {
-          "title": "The scan reports no SynthID",
-          "body": "Some Gemini exports carry only the visible sparkle and metadata, no SynthID signal. The tool still strips the metadata and repairs the corner; the report simply has one line fewer."
-        },
-        {
-          "title": "The file will not open",
-          "body": "Very large files above the tool's size ceiling, or formats the browser cannot decode, are refused with a clear message. Convert the file to PNG or JPEG first, then run it again."
-        },
-        {
-          "title": "You want proof after cleaning",
-          "body": "Run the cleaned file through the [SynthID check page](/reverse-synthid/). It re-scans the file and reports which signals remain, so the verification does not rest on the same tool that did the cleaning."
-        },
-        {
-          "title": "Compare before you trust",
-          "body": "After a run, compare the two files yourself. Open the properties panel on the original and you will see the metadata the scan reported. Open the cleaned file's properties: the fields are gone. Zoom into the bottom-right corner of both at 400%: the original shows the sparkle, the output shows continuous image. Thirty seconds of comparison tells you more than any description on this page, and it works the same on every file you run."
-        },
-        {
-          "title": "When a report looks surprising",
-          "body": "The scan reports what is in the file, not what the file should contain. A Gemini image that passed through a messaging app may arrive with the messaging app's metadata instead of Google's. An image saved twice may carry two sets of tags. In every case the report lists the real signals found and the strip removes them all, so the cleaned output is the same no matter how tangled the input's history is."
+          "title": "The invisible SynthID pattern",
+          "body": "Hidden in the pixel values and echoed in the file's metadata, where the scan and the metadata strip reach it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The marks in a Gemini export, at a glance",
+        "columns": [
+          "Mark",
+          "Visible?",
+          "Where it sits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Corner badge",
+              "Yes — a small badge stamped into a corner of the picture",
+              "The picture itself"
+            ]
+          },
+          {
+            "cells": [
+              "SynthID watermark",
+              "No — woven into the pixel values",
+              "The pixels, with markers echoed in the file's metadata"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA content credentials",
+              "No",
+              "The file's metadata"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF/XMP tags",
+              "No",
+              "The file's metadata"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",
-      "title": "How the Gemini watermark removal works",
-      "body": "The sparkle watermark, the metadata and the hidden signal are three separate layers, and this Gemini watermark remover deals with each one differently. The visible layer is the sparkle watermark, a small mark in the bottom-right corner of the image. Open-source projects that target the same job, such as the [gemini-watermark-and-synthid-remover](https://github.com/froggeric/gemini-watermark-and-synthid-remover) command-line tool, describe the same structure: a corner mark on Gemini, Veo and NotebookLM output, plus hidden signals.",
-      "items": [
+      "title": "Four steps to clean a Gemini image, entirely on your device",
+      "body": "To remove a watermark from a Gemini image, drop it in and follow the report — every step happens locally in your browser.",
+      "steps": [
         {
-          "title": "The scan",
-          "body": "The tool reads the file locally and reports three signal families. SynthID is Google's invisible watermark, woven into the pixel values themselves, which is why ordinary metadata viewers never show it. C2PA Content Credentials are the signed provenance block some exports carry: a cryptographically sealed statement about how the image was made, attached to the file rather than drawn on it. EXIF or XMP metadata is the loosest layer, the tags that record the generating model, the export timestamp and sometimes the editing software. One image can carry all three, any pair, or only one, and the scan reports exactly what it finds instead of guessing."
+          "title": "Drop in your Gemini image",
+          "body": "Drag the PNG, JPEG or WebP from your device into the cleaner at the top of this page. The file is read locally — nothing is sent anywhere."
         },
         {
-          "title": "Reading the report",
-          "body": "The report gives each signal family its own line with a plain verdict: found or not found. Where a signal sits matters too. A C2PA block naming an editing app can survive even when the original generator's tags are gone, and the report says which source each line came from."
+          "title": "Read the scan report",
+          "body": "The scan lists what this file actually carries: whether SynthID watermark markers were found, whether C2PA content credentials are present, which EXIF/XMP tags it holds, and whether a visible corner badge was detected."
         },
         {
-          "title": "Why three layers instead of one",
-          "body": "Removing only the visible mark leaves a file that still claims it is AI-made. Removing only metadata leaves the sparkle sitting in the corner. A file is ready for publishing only when all three layers are handled in one pass, which is the order the tool follows."
+          "title": "Clean in one action",
+          "body": "One click strips the metadata and, where a corner badge was found, repairs it pixel by pixel — rebuilding the small marked area from the surrounding image rather than painting a patch over it."
         },
         {
-          "title": "The metadata strip",
-          "body": "Every metadata block the scan finds is removed from the file. What is left is picture data only: no model name, no provenance tags, no timestamps. The strip is lossless for the pixels; metadata lives in separate segments of the file, so cutting them does not touch the image. PNG, JPEG and WebP are each handled in their own container layout, so the output keeps the input's format."
-        },
-        {
-          "title": "The corner repair",
-          "body": "The sparkle watermark is repaired from the pixels around it, so the corner reads as continuous image again. The repair rebuilds the region from surrounding picture data: sky stays sky, texture stays texture, straight edges stay straight. The output keeps the original resolution; nothing is cropped, scaled or re-compressed beyond what the format requires."
-        },
-        {
-          "title": "Same file back",
-          "body": "The output keeps your original filename with a clean suffix added, and the format matches the input: PNG in, PNG out, JPEG in, JPEG out. No conversion step is inserted, so nothing changes except the signals the report listed."
-        },
-        {
-          "title": "Where it runs",
-          "body": "All of this happens in your browser. The image never leaves your device, which is why there is no upload progress and no account. This Gemini watermark remover is the same engine as the site's main [SynthID Remover](/), preset for Gemini output."
-        },
-        {
-          "title": "Before you publish",
-          "body": "Some platforms add their own labels or metadata when you upload, no matter how clean the file was. Cleaning happens on your file; what a social network writes onto it afterwards is outside any remover's control."
+          "title": "Download the clean file",
+          "body": "The cleaned copy downloads at the original dimensions and in the original format. Repeat as often as you like on the free tool, one image at a time."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "Limits you should know before you run it",
-      "body": "The tool does a specific job and says so. These are the boundaries of this Gemini watermark remover, stated plainly.",
+      "id": "two-different-marks",
+      "title": "Real scan example: what a 1024×1024 PNG from Gemini reports, and what changes after cleaning",
+      "body": "A fresh export from Gemini typically reports every signal at once.  This page doubles as a Gemini watermark remover walkthrough, because the scan you run here is the same pass the remover makes before it cleans.Here is the report for a 1024×1024 PNG generated in Gemini, before and after one clean pass — this is the same report the tool above draws for your own file.\n\nOne line to read carefully: the metadata markers for the invisible watermark are stripped from the file, but the pixel-woven SynthID pattern itself is not altered — the section below spells out that limit.",
+      "table": {
+        "caption": "One clean pass on a 1024×1024 PNG generated in Gemini",
+        "columns": [
+          "Scan report line",
+          "Before cleaning",
+          "After cleaning"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SynthID watermark",
+              "Detected — watermark markers present in the file's metadata",
+              "Markers stripped from the file (the invisible pixel signal itself is not altered)"
+            ]
+          },
+          {
+            "cells": [
+              "C2PA Content Credentials",
+              "Present — content-credentials record inside the metadata",
+              "Absent"
+            ]
+          },
+          {
+            "cells": [
+              "EXIF / XMP metadata",
+              "Listed — the file's metadata tags are named in the report",
+              "Removed — no metadata blocks remain"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner watermark",
+              "Found — badge detected in the bottom-left corner",
+              "Repaired — rebuilt pixel by pixel from the surrounding image"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions",
+              "1024 × 1024, PNG",
+              "1024 × 1024, PNG — unchanged"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-cleaning-does",
+      "title": "What cleaning changes — and what it does not",
+      "body": "Straight answers, so you know the output before you download it. A Gemini watermark remover earns trust through its report, so read these before you rely on a cleaned file.",
       "items": [
         {
-          "title": "Invisible signals are not guaranteed",
-          "body": "SynthID is a statistical signal woven through the pixel data, not a removable tag. The scan detects and reports it, and metadata is stripped completely, but no tool can promise that an invisible statistical watermark is fully erased from every image. Verify a critical file with the [SynthID check](/reverse-synthid/) page before you rely on the result."
+          "title": "Changed: the metadata is stripped completely",
+          "body": "All EXIF/XMP tags and C2PA content credentials are removed from the file, so the metadata-based AI signals platforms read are gone. A reader cannot recover them from the cleaned file."
         },
         {
-          "title": "Browser support",
-          "body": "The repair and the scan run in a current version of Chrome, Edge, Firefox or Safari. Very old browsers that lack modern image decoding cannot complete the job; updating the browser fixes it."
+          "title": "Changed: the visible corner badge is repaired",
+          "body": "The Gemini corner badge is rebuilt from the pixels around it, so the fix holds up when the image is viewed, cropped or zoomed at any size."
         },
         {
-          "title": "Ownership and rights",
-          "body": "Clean an image only if you have the right to use it. Removing a watermark does not transfer ownership, and generated images stay governed by the terms of the service that produced them. The site's [acceptable use](/acceptable-use/) page draws the line in plain words."
+          "title": "Untouched: dimensions, format and quality",
+          "body": "The cleaned file keeps its original resolution, its original PNG/JPEG/WebP format and its picture quality. The tool never resizes and never recompresses to shrink the file."
         },
         {
-          "title": "Images only",
-          "body": "The tool works on still images: PNG, JPEG and WebP. Gemini's video model, Veo, also puts a sparkle watermark on its frames, but video files are outside what this tool accepts. Clean screenshots or exported frames of your own footage instead."
-        },
-        {
-          "title": "What it will not do",
-          "body": "It does not redraw large damaged areas, enhance a low-resolution image, or edit the picture beyond the corner repair and the metadata strip. It is not a general image editor and does not try to be one: if you need cropping, colour work or retouching, do it in your editor of choice after cleaning. If the mark sits in the middle of detailed artwork, the repair may be visible; that is a property of the mark, not a setting to change."
-        },
-        {
-          "title": "Keep your originals",
-          "body": "The cleaned output is a one-way result: once the signals are gone they do not come back, and the tool cannot rebuild the metadata or the mark it removed. Keep the original file until you have checked the cleaned copy in the place you plan to use it."
-        },
-        {
-          "title": "Crop screenshots first",
-          "body": "If you took a screenshot of the whole Gemini chat window, the picture you want is one region among interface text and other messages. The tool cleans the file you give it and repairs one corner; it does not crop or slice screenshots. Crop to the image area first in your editor, then run the cleaned region through the tool before you publish it anywhere."
-        },
-        {
-          "title": "Free means free",
-          "body": "Every feature on this page, the scan, the metadata strip and the corner repair, runs free with no sign-up. The paid Pro plan on the [pricing page](/pricing/) adds batch size, video and audio work and larger files; nothing on this page is a trimmed trial of it."
+          "title": "Not offered: deep removal of the invisible SynthID pattern",
+          "body": "Google designed SynthID to survive crops, filters and compression, so pulling the invisible pattern out of the pixels is not something this tool does, and no guarantee is made that any later scan will come back clear.  That survival design is exactly why a Gemini watermark remover has to work on the pixels instead of only stripping written tags.The general [SynthID removal page](/remove-synthid-from-image/) covers what the watermark is designed to withstand."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Changed, untouched, or not offered",
+        "columns": [
+          "Aspect of the file",
+          "What the clean does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Metadata (EXIF/XMP tags, C2PA content credentials)",
+              "Stripped completely, so the metadata-based AI signals platforms read are gone"
+            ]
+          },
+          {
+            "cells": [
+              "Visible corner badge",
+              "Rebuilt from the pixels around it"
+            ]
+          },
+          {
+            "cells": [
+              "Dimensions, format and quality",
+              "Untouched — original resolution, original format, no recompression"
+            ]
+          },
+          {
+            "cells": [
+              "Deep removal of the invisible SynthID pattern",
+              "Not offered"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-stays-intact",
+      "title": "Why screenshots and cropping cannot remove the invisible watermark",
+      "body": "The obvious workaround — screenshot the picture, or crop the badge out — deals only with the mark you can see.\n\nThe invisible part is the problem. SynthID is woven into the pixel values themselves, so a screenshot re-captures the pattern along with the picture: the watermark is built to survive exactly this kind of re-encode. Cropping keeps most of the pattern in whatever region remains. And the metadata travels too — whatever app re-saves the screenshot can attach its own EXIF/XMP tags, and a crop taken from the original file keeps the original C2PA record and metadata blocks intact.\n\nA screenshot also costs you the full resolution, trading picture quality for a watermark that is still there. The cleaner above does the job in one pass instead: metadata stripped, corner badge repaired, pixels otherwise untouched, at the resolution Gemini gave you.\n\nCleaning an image for Instagram? The [Instagram story guide](/remove-ai-info-from-instagram-story/) covers the metadata that triggers the \"Made with AI\" label and how to strip it before posting.",
+      "table": {
+        "caption": "The workarounds, and what each really leaves",
+        "columns": [
+          "The workaround",
+          "What it really leaves"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Screenshot the picture",
+              "Re-captures the pixel-woven signal along with the picture — SynthID is built to survive exactly this kind of re-encode, and you trade away the full resolution"
+            ]
+          },
+          {
+            "cells": [
+              "Crop the badge out",
+              "Keeps most of the pattern in whatever region remains; a crop taken from the original file keeps the C2PA record and metadata blocks intact"
+            ]
+          },
+          {
+            "cells": [
+              "Re-save in another app",
+              "Whatever app re-saves the screenshot can attach its own EXIF/XMP tags — the metadata travels with the file"
+            ]
+          },
+          {
+            "cells": [
+              "Use the cleaner above",
+              "One pass instead: metadata stripped, corner badge repaired, pixels otherwise untouched, at the resolution Gemini gave you"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Limits and fair use",
+      "body": "Clean only images you generated yourself or have the rights to — this tool is not for stripping marks from other people's work. It is also not affiliated with, or endorsed by, Google. Our [acceptable use page](/acceptable-use/) has the full rights and usage rules."
+    },
+    {
+      "id": "start",
+      "title": "Clean your next image",
+      "body": "Scroll back to the cleaner, drop in the next Gemini image That loop is the whole Gemini watermark remover workflow, repeated file by file. you were about to post or deliver, and remove the Gemini watermark and its metadata in one pass — then download the result at full resolution, free, right in your browser."
     }
   ],
   "faq": [
     {
-      "question": "Is this Gemini watermark remover really free?",
-      "answer": "Yes. The scan, the metadata strip and the sparkle watermark repair all run free, with no account and no upload. You can clean as many images as you need on this page; if you later want batch jobs of 50 images, video or audio cleaning and 500 MB files, those live on the Pro plan, and the free tool stays exactly as it is here."
+      "question": "Does Gemini always watermark its images?",
+      "answer": "Images generated in Google Gemini, whether through Imagen or Nano Banana, get SynthID provenance marking when they are created — the metadata markers are standard, and some outputs also carry the visible corner badge. Images from other tools may carry different signals, which the scan reports."
     },
     {
-      "question": "Does removing the visible Gemini watermark also remove SynthID?",
-      "answer": "The two marks are different layers. The sparkle watermark is visible pixels in the corner; the repair rebuilds that area and the result no longer shows it. SynthID is an invisible statistical signal in the pixel data. The tool detects and reports SynthID and strips all metadata, but invisible statistical signals cannot be guaranteed gone from every image, so check important files before you depend on them."
+      "question": "Will the cleaned file pass an AI image detector?",
+      "answer": "Honestly: no guarantee. The tool removes the metadata-based AI signals and repairs the visible corner badge, but the invisible SynthID pattern stays in the pixels, and a detector tuned to it may still flag the image. That is the honest scope of what cleaning does."
     },
     {
-      "question": "Will the image lose quality?",
-      "answer": "No. The output keeps the original resolution and the original pixels everywhere except the repaired corner. Metadata is stored in separate file segments, so removing it does not touch picture data. On JPEG, re-encoding can shift the file size slightly; the picture itself stays visually identical to the input."
+      "question": "Does it work on the sparkle corner logo?",
+      "answer": "Yes. The visible sparkle-style corner mark is repaired by rebuilding that small area from the surrounding image content, not by covering it with a patch, so it holds up when the picture is viewed or cropped at different sizes."
     },
     {
-      "question": "Does it work on images from other AI tools?",
-      "answer": "Yes. The tool scans any image for SynthID, C2PA Content Credentials and EXIF or XMP metadata, and repairs a visible corner watermark wherever it sits. This page is preset for Gemini output because that is the search most visitors arrive with; the same engine serves every source on the general [remove SynthID from image](/remove-synthid-from-image/) page."
+      "question": "Do Nano Banana images work with this remover?",
+      "answer": "Yes. Nano Banana is one of the image models inside Gemini, and its pictures carry the same SynthID marking as the rest of Gemini's output — invisible watermark markers in the metadata and, on some outputs, the visible corner badge. This page doubles as a nano banana watermark remover: drop the file in and the same scan-and-clean pass runs."
     },
     {
-      "question": "Where does my image go when I use the tool?",
-      "answer": "Nowhere. The whole job runs in your browser on your device: the scan, the metadata strip and the corner repair. No file is uploaded, nothing is stored on a server, and closing the tab leaves no copy behind. That is also why there is no queue and no waiting for other users' jobs."
-    },
-    {
-      "question": "Can I use the cleaned images commercially?",
-      "answer": "The tool handles the file; the rights are a separate question. You may clean any image you have the right to use, but removing a watermark does not make a copyrighted image yours, and images you generated with Gemini stay governed by Google's terms for that output. If your use is commercial, check those terms and the image's source before you publish. The site's acceptable use page sums up the boundary."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The whole job runs in a mobile browser, so you can clean a single image on a phone with no app and no upload. For batches or very large files, a desktop gives the browser more memory to work with and a bigger view of the repaired corner."
-    },
-    {
-      "question": "Will cleaning remove labels other apps added?",
-      "answer": "It removes what it reports: SynthID, C2PA Content Credentials, EXIF or XMP metadata, and the visible corner mark. A caption another app drew onto the picture itself is ordinary pixels now, and the tool does not redraw large areas of the image, so those are edited out in your normal image editor instead."
-    },
-    {
-      "question": "How is this different from paid watermark-removal sites?",
-      "answer": "Closed competitors such as Gemini Watermark Remover (geminiwatermark.io, pricing read 2026-12-20) run the job on their servers and put limits and accounts in front of the result. Here the tool sits above the fold, runs on your device, and the limits are written on the page instead of hidden. If you need batch, video or audio work, the paid plan is $7 a month with a $1 first month for new customers."
+      "question": "Why does the scan sometimes come back with nothing to clean?",
+      "answer": "The scan reports what the file actually carries, and not every Gemini image carries everything. The visible corner badge appears only on some outputs, and a file that has already been re-saved by another app may have lost its metadata along the way. A report with nothing found simply means there is nothing to strip — the picture itself is left alone either way."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Synthid Remover",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (browser-based)",
-        "url": "https://synthid-remover.online/gemini-watermark-remover/",
-        "description": "Free in-browser tool that scans images for SynthID, C2PA and EXIF/XMP metadata, strips metadata, repairs the visible Gemini sparkle watermark and returns a clean file at original resolution.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Synthid Remover",
-          "url": "https://synthid-remover.online/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this Gemini watermark remover really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The scan, the metadata strip and the sparkle watermark repair all run free, with no account and no upload. Pro adds batch, video and audio work and larger files."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does removing the visible Gemini watermark also remove SynthID?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They are different layers. The visible corner mark is repaired; SynthID is detected and reported and all metadata is stripped, but invisible statistical signals cannot be guaranteed gone from every image."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the image lose quality?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The output keeps the original resolution and original pixels outside the repaired corner. Metadata removal does not touch picture data."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does my image go when I use the tool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nowhere. The whole job runs in your browser on your device. No file is uploaded and nothing is stored on a server."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

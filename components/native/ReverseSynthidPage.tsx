@@ -1,20 +1,16 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { StackSection, Faq, RichBody, ThreeSignalFigure } from "@/components/site/blocks";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { Band, Faq, Closing, RichBody } from "@/components/site/blocks";
+import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
 
-// The reverse-check page: the visitor wants to verify, not clean. Row one
-// puts the three signals and the step-by-step check beside the drawn
-// three-layer figure; row two pairs the honest limits with when to re-check.
-// The closing action hands the reader to the cleaner at the end.
-export default function ReverseSynthidPage({ content, config }: NativeRouteProps) {
+// The reverse-checking guide: content only, no tool. Same chrome, hero and
+// band family as the tool pages; the copy renders verbatim, the closing
+// action points back at the homepage scanner that does the local pass.
+export default function ReverseSynthidPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
-  const byId = new Map<string, PageSection>(content.sections.map((s) => [s.id, s]));
-  const signals = byId.get("three-signals");
-  const check = byId.get("how-to-check");
-  const limits = byId.get("limits");
-  const when = byId.get("when");
+  const modified = route.lastModified;
+  const start = content.sections.find((s) => s.id === "start");
+  const flow = content.sections.filter((s) => s.id !== "start");
   const faq = content.faq ?? [];
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
 
@@ -25,30 +21,16 @@ export default function ReverseSynthidPage({ content, config }: NativeRouteProps
         <section className="sr-hero">
           <h1 className="sr-hero-head">{content.h1}</h1>
           {content.heroText ? <div className="sr-hero-intro"><RichBody body={content.heroText} /></div> : null}
+          {modified ? (
+            <p className="sr-doc-date">
+              <time dateTime={modified}>{formatMessage(t.docUpdated, { date: modified })}</time>
+            </p>
+          ) : null}
         </section>
 
-        <section className="sr-section">
-          <div className="sr-cols">
-            <div className="sr-stack">
-              {signals ? <StackSection section={signals} t={t} /> : null}
-              {check ? <StackSection section={check} t={t} /> : null}
-            </div>
-            <div className="sr-aside">
-              <ThreeSignalFigure caption="A scan reads all three layers at once: the file's metadata block, the visible corner mark, and the invisible pixel pattern SynthID leaves behind." />
-            </div>
-          </div>
-        </section>
-
-        <section className="sr-section">
-          <div className="sr-cols">
-            <div className="sr-stack">
-              {limits ? <StackSection section={limits} t={t} /> : null}
-            </div>
-            <div className="sr-aside">
-              {when ? <StackSection section={when} t={t} /> : null}
-            </div>
-          </div>
-        </section>
+        {flow.map((section) => (
+          <Band key={section.id} section={section} t={t} id={section.id} />
+        ))}
 
         <section className="sr-section" aria-label="Related pages">
           <div className="sr-band">
@@ -67,9 +49,7 @@ export default function ReverseSynthidPage({ content, config }: NativeRouteProps
 
         <Faq items={faq} t={t} />
 
-        <section className="sr-closing" aria-label={cta.label}>
-          <a className="sr-primary" href={cta.href}>{cta.label}</a>
-        </section>
+        {start && cta ? <Closing section={start} cta={{ label: cta.label }} href={cta.href} /> : null}
       </main>
       <SiteFooter config={config} />
     </>
